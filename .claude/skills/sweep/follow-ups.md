@@ -22,28 +22,16 @@ Each item says what was found, where, and what the next step would be.
 
 - Where: `CLAUDE.md` (step 4), `.claude/skills/test/SKILL.md`, `tests/WRITING-CASES.md`,
   `.claude/agents/case-writer.md`, `.claude/agents/fixer.md`, `tests/catalog/README.md`; the
-  201 `Ruling:` fields in the catalog's entries.
+  201 `Ruling:` fields in the catalog's entries, about 90 of which end "The app already does
+  this." or "The app does this since 1.10.0." (the README's definition of the field no longer
+  asks for that); the same sentence inside two cases of `start-and-session.md` (the lines
+  "Ruling R27" and "Ruling R22").
 - Found: Rich ruled on 2026-11-25 that `rulings.md` is a record of triage decisions and the
   catalog entries are the spec. The file is marked so, but those instructions still send
   workers to it as the authority, and its wording has drifted from the entries (R12 "up to
   three short lines" where four show; R49's corner-shots clause, which can't happen).
 - Next step: a proposal for Rich to agree: where a new decision on behavior is written from now
   on, what the `Ruling:` fields become, and the rewording of each instruction file.
-
-### F-05 Bug and future-state mentions in the catalog
-
-- Where: lines that say "fails until", "The app differs today" or name a bug in
-  `tests/catalog/photo-view.md`, `start-and-session.md`, `storage-and-settings.md` and the
-  catalog's `README.md`; the `test.fail(true, 'BUG-0NN')` marks and PER-39's known-slips list.
-- Found: Rich said on 2026-11-25 that a test says only what it tests: no deadline, no plan and
-  no bug. Only PER-39's ruling line was changed. The marks that keep a run green while a bug is
-  open rest on the opposite idea.
-- Rich ruled on 2026-11-25 (`/sweep followup`): the marks too. A test says what failed; the
-  run's report gives a pass count and a fail count; in triage each failure is checked against
-  the bugs already reported, and one that is an accepted bug is closed there.
-- Next step: a proposal for Rich to agree: the marks and PER-39's known-slips list removed,
-  the catalog's bug sentences removed, what the run's summary shows, what triage does with a
-  failure that is a known bug, and what a release preflight needs in place of "0 failed".
 
 ### F-07 Trim `CLAUDE.md`
 

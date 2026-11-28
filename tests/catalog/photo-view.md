@@ -214,7 +214,7 @@ On a fail, record: the row number, what you saw instead, a screenshot.
 
 ## VIEW-04 Pinch to zoom
 
-Two fingers on the photo zoom and pan it together, held at the point between the fingers. A two-finger tap in which a finger shifts by a pixel is not a pinch: it leaves the photo exactly as it was, still fitted if it was fitted (BUG-306: today it counts as a pinch).
+Two fingers on the photo zoom and pan it together, held at the point between the fingers. A two-finger tap in which a finger shifts by a pixel is not a pinch: it leaves the photo exactly as it was, still fitted if it was fitted.
 
 - Risk: high
 - Check: script, touch
@@ -260,7 +260,6 @@ On a fail, record: the row number, what you saw instead, a screenshot.
 ### VIEW-04.3 A two-finger tap in which a finger shifts by 1 px moves nothing   [auto: phone]
 Script only
 Stand-in: the script puts two dispatched fingers down and moves one of them exactly 1 px. No person can hold a finger's shift to 1 px.
-It fails until BUG-306 is fixed: today the shift counts as a pinch.
 
 Before you start:
 - Device and browser: a phone-width window, 390 × 844 px, with touch
@@ -467,7 +466,7 @@ On a fail, record: the row number, what you saw instead, a screenshot.
 
 ## VIEW-09 Drag to pan
 
-Dragging an empty part of the photo moves it. A press that moves 4 px or less is not a drag: it leaves the photo exactly as it was, still fitted if it was fitted. Past 4 px the photo follows the finger from where it was pressed. On a computer, a zoom made with the wheel while the mouse button is held is kept when the drag starts (BUG-308: today the photo jumps back to the place it had when it was pressed). The cases prove a 60 px drag, a tap that wobbles by 2 px, a drag that starts with a 2 px move, and a wheel zoom made before a mouse drag.
+Dragging an empty part of the photo moves it. A press that moves 4 px or less is not a drag: it leaves the photo exactly as it was, still fitted if it was fitted. Past 4 px the photo follows the finger from where it was pressed. On a computer, a zoom made with the wheel while the mouse button is held is kept when the drag starts. The cases prove a 60 px drag, a tap that wobbles by 2 px, a drag that starts with a 2 px move, and a wheel zoom made before a mouse drag.
 
 - Risk: high
 - Check: script, touch
@@ -536,7 +535,6 @@ Pass: every row's result is seen.
 On a fail, record: the row number, what you saw instead, a screenshot.
 
 ### VIEW-09.4 A wheel zoom made while the mouse button is held is kept when the drag starts   [auto: desktop]
-It fails until BUG-308 is fixed: today the photo jumps back to the place it had when it was pressed.
 
 Before you start:
 - Device and browser: a wide window, 1280 × 800 px, with a mouse and a mouse wheel

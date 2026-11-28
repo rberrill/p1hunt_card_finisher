@@ -10,7 +10,7 @@ argument-hint: "[X.Y.Z]"
 **Stop and ask** if Rich hasn't said go in this conversation, or if any of these is not true (the `test` skill):
 
 - the newest checklist in `tests/checklists/` is for the build being released (no app file changed since), is filled in, and its result is Pass;
-- every open row in `tests/bugs.md` has a Decision that begins "Open for now" (Rich reviewed it and accepted it for this release, whether or not it says when it will be fixed): none reads "Fix" or "Not reviewed". A row closed as not a bug does not count;
+- every row in `tests/bugs.md` has a Decision that begins "Open for now" (Rich reviewed it and accepted it for this release, whether or not it says when it will be fixed): none reads "Fix" or "Not reviewed";
 - `tests/catalog/find-out.md` has no item a case in this release is waiting on.
 
 ## Branches
@@ -29,15 +29,18 @@ Edits Rich makes on GitHub's website go on `main`, never on `release`.
 - The working tree is clean.
 - `release` is an ancestor of `main`: `git merge-base --is-ancestor origin/release HEAD`. If not, stop and ask; something was committed to `release`.
 - `node tests/selftest.js` passes.
-- The full run passes (from `tests/`: `CARD_FINISHER_FULL=1 npx playwright test`): no unexpected failure. Note its totals for the tag message.
+- The full run is done (from `tests/`: `CARD_FINISHER_FULL=1 npx playwright test`) and every failure is triaged (below; Rich, 2026-11-28: a run is not held to 0 failed, since an accepted bug's case fails in every run). Note its totals for the tag message: passed, failed, skipped.
 - Privacy audit: `git diff --stat vPREV..HEAD` and `git ls-files`. Nothing local-only is tracked (`CLAUDE.local.md`, `archive/`, `tests/runs/`, `tests/node_modules/`, `.claude/settings.local.json`), and every new file is meant to be public.
 
 ### Triage the failures
 
-A failure in the full run is sorted before the report: defect, test fault or flaky. That
-goes to `triage-tester` in batches of at most 8 failing case runs, never one brief with
-every failure (Rich, 2026-11-24; how the batches are made is in the `test` skill, under
-Agents). Triage fixes nothing and changes no test.
+A failure in the full run is sorted before the report: an accepted bug (a row in
+`tests/bugs.md` that reads "Open for now", failing the way the row says), or a defect, a test
+fault or flaky. The main session matches the failures to the rows first (the `test` skill,
+"Running the cases"); what matches no accepted row goes to `triage-tester` in batches of at
+most 8 failing case runs, never one brief with every failure (Rich, 2026-11-24; how the
+batches are made is in the `test` skill, under Agents). Triage fixes nothing and changes no
+test.
 
 Before the first batch, move the full run's folder into `tests/runs/kept/`: the reporter
 keeps only the newest ten run folders, and the triage re-runs push the full run out
@@ -45,7 +48,7 @@ keeps only the newest ten run folders, and the triage re-runs push the full run 
 
 ### Rich decides what happens next
 
-Running `/release` is Rich's go for the preflight, not for the tag (Rich, 2026-11-24). When the preflight is done, **stop and report**: the selftest, the full run's totals, each failure with what it is and where, and anything the branch and privacy checks found. Then wait. He chooses:
+Running `/release` is Rich's go for the preflight, not for the tag (Rich, 2026-11-24). When the preflight is done, **stop and report**: the selftest, the full run's totals (passed, failed, skipped), each failure with what it is and where (the accepted bugs by their row, then the rest), any open row that passed, and anything the branch and privacy checks found. Then wait. He chooses:
 
 - **go on** with the release as it is;
 - **accept** a failure as a bug and go on: it gets a row in `tests/bugs.md` with the Decision "Open for now", and the tag's message lists it;
@@ -78,8 +81,9 @@ Release X.Y.Z
 
 <one line: what this release is>
 
-Verified: selftest n/n; full run n case runs, 0 failed (Chromium and WebKit; phone, small
-phone, desktop, file://). Phone checklist tests/checklists/<file> passed on the UAT site
+Verified: selftest n/n; full run n case runs, n passed, n failed, n skipped (Chromium and
+WebKit; phone, small phone, desktop, file://); every failure is a bug open at release,
+below. Phone checklist tests/checklists/<file> passed on the UAT site
 (iPhone Safari; Rich, YYYY-MM-DD).
 
 Open at release (Rich's decision): <BUG ids and severities, or none>

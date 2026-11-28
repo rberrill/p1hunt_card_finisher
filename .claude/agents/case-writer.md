@@ -28,10 +28,11 @@ Rules:
   (`tests/automation/support/app.js` and any file other specs import): add, never rename or
   remove an export. Say in your report what you added.
 - Never edit `js/`, `css/` or `index.html`. When the app doesn't do what a ruling in
-  `tests/catalog/rulings.md` says, write the case to the ruling, mark its test
-  `test.fail(true, 'BUG-0NN')` and add a row to `tests/bugs.md` in the range you were given,
+  `tests/catalog/rulings.md` says, write the case to the ruling and its test like any other:
+  it fails, and says what failed. Add a row to `tests/bugs.md` in the range you were given,
   with a Severity from the definitions at the top of that file and the Decision "Not
-  reviewed".
+  reviewed". No `test.fail`, and nothing in the case or the test about the bug, a deadline
+  or a plan (Rich, 2026-11-25).
 - Never invent a behavior or a wording. Words on screen come from the code today or from
   `tests/catalog/wording.md`. A behavior nobody has ruled on gets a `Flag:` line and goes in
   your report as a question for Rich; something only an iPhone can settle goes in
@@ -46,7 +47,8 @@ Rules:
 - Do not commit, push or publish.
 
 Done means: `node tests/selftest.js` passes; your area's spec passes, twice in a row
-(`--repeat-each 2`); the catalog check reports nothing for your area.
+(`--repeat-each 2`), except the cases that fail for an open row in `tests/bugs.md`, each
+named in your report with its row; the catalog check reports nothing for your area.
 
 Report: what you changed and why, the run's totals, new cases and their marks, bug rows,
 find-out items, questions for Rich, every file changed, and anything you left undone.

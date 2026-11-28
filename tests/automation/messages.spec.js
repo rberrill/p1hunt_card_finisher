@@ -2701,7 +2701,7 @@ test('MSG-82.2 With the waiting side\'s corners crossed, Export names the side t
     await check('The corner lines cross', async () => {
       await expectStatus(page, PERSPECTIVE_STATUS, CROSSED, 'error');
     });
-    // Not switchTo: a switch that stops part-way (BUG-034) would time out in its detection wait.
+    // Not switchTo: if the switch stopped part-way, switchTo would time out in its detection wait.
     await hand.tap(sideButton(page, 'front'));
     await page.waitForFunction(() => !window.__straightener.app.isSwitching);
     // Plain readings: a switch that stops part-way fails at once rather than waiting.

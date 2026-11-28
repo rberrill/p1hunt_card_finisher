@@ -2879,7 +2879,7 @@ const LOW_CONFIDENCE_LINK = 'index.html?detect.minConfidence=1';
 const CLAMPED_LINK = 'index.html?maxOutputPx=1000';
 
 // True when the line above the controls is back at rest (no message; NUDGE and a handle's
-// name), read once: the known-defect cases compare without waiting.
+// name), read once, for a case that compares without the wait of a retrying expect.
 async function isNudgeLineNow(page) {
   const isStatusHidden = await statusLine(page).isHidden();
   const label = await page.locator('#perspectiveLine .line-label').textContent();
@@ -3261,19 +3261,6 @@ test('PER-38.2 The Debug overlay switch adds no undo step after a hand-placed co
 const ACCURACY_TIMEOUT_MS = 240000;
 // The error recorded when a photo has no candidate at all, as PER-39 records it (%).
 const NO_CANDIDATE_PCT = 99;
-// Photos known to miss their rules, by browser engine, each with its bug. They play the part
-// test.fail plays for a whole case, photo by photo, so the other photos stay gated: a listed
-// photo must miss, and the case fails the moment it is found again.
-const KNOWN_SLIPS = {
-  chromium: {
-    '02_black_flat_black': 'BUG-065',
-  },
-  webkit: {
-    'IMG_9216': 'BUG-240',
-    '02_black_flat_black': 'BUG-065',
-    '07_dark_flat_black': 'BUG-240',
-  },
-};
 
 // Opens one sample through the app's file input, as Open does, and measures its detection
 // against the hand-placed corners: the corners as they landed (the top pick), then after each
@@ -3344,21 +3331,19 @@ test('PER-39.1 Every sample photo is detected within its own baseline [desktop] 
     console.log(`${browserName}\n${report}`);
     // Every photo gets its verdict, so a run shows each one that slipped, not just the first.
     const failures = [];
-    const knownSlips = KNOWN_SLIPS[browserName];
     for (const photo of measured) {
       const baseline = BASELINE[photo.name];
       const isHeld = isTopPickHeld(photo.topPct, baseline.top)
         && isBestHeld(photo.bestPct, baseline.best);
-      const bug = knownSlips[photo.name];
-      const measuredText = `${photo.name} (${groupOf(baseline.top)}): "Detecting…" came and went; `
-        + `top pick ${photo.topPct.toFixed(2)}% against ${baseline.top}%, best of 3 `
+      const numbers = `top pick ${photo.topPct.toFixed(2)}% against ${baseline.top}%, best of 3 `
         + `${photo.bestPct.toFixed(2)}% against ${baseline.best}%`;
-      const expected = bug
-        ? `${measuredText}; a known defect (${bug}), so it misses its rules until that is fixed`
-        : `${measuredText}, within its rules`;
+      const expected = `${photo.name} (${groupOf(baseline.top)}): "Detecting…" came and went; `
+        + `${numbers}, within its rules`;
+      // Each failure's own text names the photo and its numbers, so the run's summary says
+      // which photos slipped.
       await check(expected, async () => {
-        expect(photo.sawDetecting).toBe(true);
-        expect(isHeld, bug ? `${bug} is fixed: remove it from KNOWN_SLIPS` : '').toBe(!bug);
+        expect(photo.sawDetecting, `${photo.name}: "Detecting…" was not seen`).toBe(true);
+        expect(isHeld, `${photo.name} is outside its rules: ${numbers}`).toBe(true);
       }).catch(error => failures.push(error));
     }
     expect(failures.map(String)).toEqual([]);

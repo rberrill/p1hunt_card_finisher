@@ -2456,8 +2456,6 @@ Detection puts the corners on the card's own outer edge, not on the slab, stand,
 Script only
 Stand-in: the script reads where the corners landed in the photo's own pixels and measures them against hand-placed corners kept in a file of the tests (tests/automation/support/detection-baselines.js), 22 photos in a row, in Chrome's engine and in Safari's (WebKit). A person can't read a corner's place to the pixel, and nothing on the screen shows the hand-placed corners.
 
-Known defects, each expected to miss until it is fixed, while every other photo is held to its rules: in both engines the card in 02_black_flat_black.JPEG is not found (BUG-065); in WebKit only, IMG_9216.JPEG's top pick and 07_dark_flat_black.JPEG's best of 3 land further from the card's corners than their baselines allow (BUG-240).
-
 Before you start:
 - Device and browser: a computer; a wide window, 1280 × 800 px; Chrome's engine and WebKit, one run in each
 - Build: the build under test

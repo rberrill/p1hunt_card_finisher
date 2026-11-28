@@ -33,9 +33,10 @@ function readResults(runDir) {
 function resultLines(results) {
   return results.map(result => {
     const eyeCount = result.verdicts.filter(verdict => verdict.status === 'eye').length;
-    const failed = result.verdicts.find(verdict => verdict.status === 'fail');
-    const detail = failed ? `step ${failed.step}: ${failed.found}` : '';
-    const note = [result.bug, detail].filter(Boolean).join(' ');
+    // Every failed verdict is listed: a case that goes on after a failure (PER-39.1, one
+    // verdict per photo) can have several.
+    const note = result.verdicts.filter(verdict => verdict.status === 'fail')
+      .map(verdict => `step ${verdict.step}: ${verdict.found}`).join('; ');
     const verdictText = `${result.verdicts.length}${eyeCount ? ` (${eyeCount} to judge)` : ''}`;
     return `| ${result.caseId} | ${result.target} | ${result.status} | ${verdictText} `
       + `| ${(result.durationMs / 1000).toFixed(1)} s | ${note.replace(/\|/g, '/')} |`;
@@ -45,12 +46,10 @@ function resultLines(results) {
 // The whole summary file's text.
 function summaryText(runDir, results, wallClockMs) {
   const { version, commit, isDirty } = buildInfo(root);
-  const knownCount = results.filter(result => result.status === 'known defect').length;
   // A case skipped on purpose (one only Chromium can run, in WebKit) is not a failure.
   const skippedCount = results.filter(result => result.status === 'skipped').length;
-  const notFailed = ['passed', 'known defect', 'skipped'];
-  const failedCount = results.filter(result => !notFailed.includes(result.status)).length;
-  const passedCount = results.length - failedCount - knownCount - skippedCount;
+  const passedCount = results.filter(result => result.status === 'passed').length;
+  const failedCount = results.length - passedCount - skippedCount;
   const screenshots = filesUnder(path.join(runDir, 'evidence'));
   const megabytes = filesUnder(runDir)
     .reduce((total, file) => total + fs.statSync(file).size, 0) / BYTES_PER_MB;
@@ -60,7 +59,7 @@ function summaryText(runDir, results, wallClockMs) {
     '',
     `- **Build:** ${version}, commit ${commit}${isDirty ? ' with uncommitted changes' : ''}`,
     `- **Result:** ${passedCount} passed, ${failedCount} failed, ${skippedCount} skipped, `
-      + `${knownCount} known defects, of ${results.length} case runs`,
+      + `of ${results.length} case runs`,
     `- **Time:** ${(wallClockMs / 1000).toFixed(1)} s wall clock`,
     `- **Evidence:** ${screenshots.length} screenshots; the run folder is `
       + `${megabytes.toFixed(1)} MB`,

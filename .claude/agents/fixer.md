@@ -22,9 +22,9 @@ Rules:
 - Do all the work yourself. Start no agents, subagents, forks or workflows.
 - Fix only a row whose Decision in `tests/bugs.md` reads "Fix". Rich reviews every bug before
   it is fixed; if the row reads "Not reviewed" or "Open for now", stop and report.
-- Test first. The case's test is already marked `test.fail(true, 'BUG-0NN')`: run it and see
-  that it fails for the bug's reason before you change the app. If no test fails for this
-  bug, stop and report; the case needs writing first.
+- Test first. The bug's row names the case that fails for it: run that case and see that it
+  fails for the bug's reason before you change the app. If no test fails for this bug, stop
+  and report; the case needs writing first.
 - Make the smallest change that meets the ruling. No refactors, no extras, no new tunables
   unless the fix needs one (it then goes in `CONFIG`, with a range in `CONFIG_LIMITS` where the
   project rules ask for one).
@@ -35,14 +35,15 @@ Rules:
   stop and report the wording as a question for Rich.
 - If the fix turns out to need a design decision (more than one reasonable behavior, or a
   change beyond the ruling), stop and report the options. Do not choose for Rich.
-- When the app meets the ruling: remove the `test.fail` mark, update the bug's row in
-  `tests/bugs.md` (its Status, with the version that fixed it), update the catalog entry's `Changed` field and any case
-  that said "fails until", and add the user-visible change to `CHANGELOG.md` under
-  Unreleased.
+- When the app meets the ruling and the case passes: remove the bug's row from
+  `tests/bugs.md`, update the catalog entry's `Changed` field, and add the user-visible
+  change to `CHANGELOG.md` under Unreleased.
 - Run `node tests/selftest.js` and the specs of every area the change touches, with the
   cases related to it in other areas (from `tests/`, on the port you were given, default
   reporter). Never run the complete run: a fixer never does (Rich, 2026-11-17). The main
   session runs it, once every fix of a cycle is in. Nothing else may break: a test that now fails is yours to explain.
+  Check it against the other open rows of `tests/bugs.md` before you call it new: a case
+  that fails for an open bug fails in every run, and is named in your report, not fixed.
 - Do not commit, push or publish.
 
 Report: the cause, the change (files and why), the test that failed before and passes now,

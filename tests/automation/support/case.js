@@ -40,17 +40,6 @@ function waitForStill(page) {
   })).catch(() => {});
 }
 
-// How a case run ended, for the results file. A case marked test.fail(true, 'BUG-0NN') that
-// fails is a known defect, not a failure; if it passes, the defect is fixed and the mark is
-// stale, which Playwright reports as a failure.
-function outcomeOf(testInfo) {
-  const mark = testInfo.annotations.find(annotation => annotation.type === 'fail');
-  const bug = mark && mark.description ? mark.description : '';
-  if (testInfo.expectedStatus !== 'failed') return { status: testInfo.status, bug };
-  const status = testInfo.status === 'failed' ? 'known defect' : 'fixed, remove the mark';
-  return { status, bug };
-}
-
 // Builds the recorder for one case in one browser target. kind: 'auto' (the assertion
 // decides) or 'eye' (a person judges the screenshot).
 function makeRecorder(page, testInfo, verdicts, errors) {
@@ -99,7 +88,9 @@ function writeResult(testInfo, verdicts) {
     caseId,
     title: testInfo.title,
     target: testInfo.project.name,
-    ...outcomeOf(testInfo),
+    // No case is marked as expected to fail: a case that fails is a failure, whatever the
+    // cause, and triage says whether it is a bug already in tests/bugs.md.
+    status: testInfo.status,
     durationMs: Math.round(testInfo.duration),
     verdicts,
   };

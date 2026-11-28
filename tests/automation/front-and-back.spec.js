@@ -2392,7 +2392,7 @@ test('PAIR-37.3 When the other side\'s corners are crossed, the line says which 
     await expect(page.getByText(CROSSED_MESSAGE)).toBeVisible();
     expect(await page.evaluate(() => window.__straightener.app.geometry.ok)).toBe(false);
   });
-  // Not switchTo: a switch that stops part-way (BUG-034) would time out in its detection wait.
+  // Not switchTo: if the switch stopped part-way, switchTo would time out in its detection wait.
   await hand.tap(sideButton(page, 'front'));
   await page.waitForFunction(() => {
     const app = window.__straightener.app;

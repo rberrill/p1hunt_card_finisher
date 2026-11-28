@@ -464,8 +464,6 @@ test('VIEW-04.3 A two-finger tap in which a finger shifts by 1 px moves nothing 
   page,
   check,
 }, testInfo) => {
-  // Today any movement of a pinch's fingers zooms and pans, and marks the view as moved.
-  test.fail(true, 'BUG-306');
   const hand = await startOn(page, testInfo);
   const fitButton = page.locator('#btnFit');
   await goToStep(page, 'crop', hand);
@@ -489,7 +487,7 @@ test('VIEW-04.3 A two-finger tap in which a finger shifts by 1 px moves nothing 
   await nextFrames(page);
   await check('the photo has not moved or changed size; Fit to screen is still not in the top '
     + 'bar', async () => {
-    // A plain comparison first, so the known defect fails at once.
+    // A plain comparison first: it fails at once, without the wait of a retrying expect.
     expect(await viewNow(page)).toEqual(fitted);
     await expect(fitButton).toBeHidden();
   });
@@ -790,9 +788,6 @@ test('VIEW-09.3 A tap that wobbles by 2 px moves nothing; a drag that goes on pa
 
 test('VIEW-09.4 A wheel zoom made while the mouse button is held is kept when the drag starts '
   + '[desktop]', async ({ page, check }, testInfo) => {
-  // Today the drag rebuilds the pan from the view at the press: the wheel's size is kept, but
-  // the photo jumps to the place it had when pressed, plus the drag.
-  test.fail(true, 'BUG-308');
   await startOn(page, testInfo);
   // The middle of the photo is on the card, far from its corner handles, so a press there pans.
   const middle = await photoMiddle(page);

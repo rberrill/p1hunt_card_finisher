@@ -1554,7 +1554,7 @@ Opening a file that can't be read as an image shows the red message "Couldn’t 
 - Changed: 1.10.0
 - Anchors: `#fileInput`, "Couldn’t read that file as an image."
 - Source: `js/app/state.js` (`openFile`); `js/app/adapters.js` (`ImageSource.load`)
-- Ruling: R31. A failed open changes nothing: the photo that was open goes on being saved for Resume. The app does this from 1.10.0 (BUG-001, fixed; its case is STA-22.3).
+- Ruling: R31. A failed open changes nothing: the photo that was open goes on being saved for Resume. Its case is STA-22.3.
 - Cases: 3
 
 The file that isn't an image: not-a-photo.JPEG from tests/fixtures/ (a line of text, named like a photo).
