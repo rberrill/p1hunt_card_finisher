@@ -193,7 +193,7 @@ The question is never asked for **Original**, nor when the file is already at or
 - Changed: 1.10.0
 - Anchors: `#exportSize`, `CONFIG.export.allowUpscale`
 - Source: `js/app/export.js` (`offeredUpscale`, `isUpscaleBigger`); `js/app/pair.js` (`pairUpscaleOffer`)
-- Ruling: R37, widened 16 November. The Upscale question is asked only when **Yes** would save a bigger file than **No**, so not with upscaling already switched on from a link, nor where a canvas cap leaves no room to enlarge. The app does this since 1.10.0.
+- Ruling: R37, widened 16 November. The Upscale question is asked only when **Yes** would save a bigger file than **No**, so not with upscaling already switched on from a link, nor where a canvas cap leaves no room to enlarge.
 - Cases: 4
 
 ### UPS-04.1 Original never asks   [auto: phone]
@@ -271,7 +271,7 @@ For a pair saved **Together**, it is asked when the joined image's long edge is 
 - Changed: 1.10.0
 - Anchors: `#pairOutput`, "The image is ", " px at the photos’ resolution."
 - Source: `js/app/pair.js` (`pairUpscaleOffer`, `togetherLayout`, `encodeTogether`); `js/app/export.js` (`isUpscaleBigger`); `js/engine.js` (`pairLayout`)
-- Ruling: R37, widened 16 November. The Upscale question is asked only when **Yes** would save a bigger file than **No**: where a canvas cap leaves no room to enlarge the joined image, no question is asked. The app does this since 1.10.0. Only a link that lowers a cap brings this about with the sample photos.
+- Ruling: R37, widened 16 November. The Upscale question is asked only when **Yes** would save a bigger file than **No**: where a canvas cap leaves no room to enlarge the joined image, no question is asked. Only a link that lowers a cap brings this about with the sample photos.
 - Cases: 2
 
 ### UPS-05.1 Together asks about the joined image, and Yes fits its long edge to the size   [auto: phone]
@@ -316,7 +316,7 @@ For a pair saved **Separately**, it is asked when either side's file is under th
 - Changed: 1.10.0
 - Anchors: `#pairOutput`, "The front is ", " px and the back ", " px at the photo’s resolution."
 - Source: `js/app/pair.js` (`pairUpscaleOffer`, `separatelyUpscaleText`, `encodeSeparately`, `renderSideInto`); `js/app/export.js` (`isUpscaleBigger`)
-- Ruling: R50. The question names only the side **Yes** would upscale ("The front is W × H px at the photo’s resolution.", approved wording, tests/catalog/wording.md); both only when both are under the size. The app does this since 1.10.0. R37, widened 16 November. The Upscale question is asked only when **Yes** would save a bigger file than **No**. The app does this since 1.10.0.
+- Ruling: R50. The question names only the side **Yes** would upscale ("The front is W × H px at the photo’s resolution.", approved wording, tests/catalog/wording.md); both only when both are under the size. R37, widened 16 November. The Upscale question is asked only when **Yes** would save a bigger file than **No**.
 - Cases: 3
 
 ### UPS-06.1 Separately names both sides, and Yes gives each the size   [auto: phone]

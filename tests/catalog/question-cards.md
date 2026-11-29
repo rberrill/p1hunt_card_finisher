@@ -18,7 +18,7 @@ Every question shows in the same box over the photo: a title, one line of text, 
 - Changed: none
 - Anchors: `#pairPrompt`, `#btnPromptFirst`, `#btnPromptSecond`, `#btnPromptCancel`
 - Source: `js/app/parts/alert-card.js` (`buildAlertCard`, `updateAlertCard`, `showAlert`); `js/app/pair.js` (`promptCard`, `showPrompt`)
-- Ruling: R65. The New photo question's title and its first button both read **New photo**. The app already does this.
+- Ruling: R65. The New photo question's title and its first button both read **New photo**.
 - Cases: 2
 
 ### QCD-01.1 The Upscale question: a title, a line, two choices side by side and Cancel beneath   [auto: phone]

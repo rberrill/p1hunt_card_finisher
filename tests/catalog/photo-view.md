@@ -13,7 +13,7 @@ Each view of the photo starts fitted to the photo area, with 24 px of space arou
 - Changed: 1.10.0
 - Anchors: `#view`, `#btnFit`
 - Source: `js/app/view.js` (`fitView`, `currentView`, `fitCurrent`)
-- Ruling: R90. Each step fits its own way, whatever came before. The app does this since 1.10.0.
+- Ruling: R90. Each step fits its own way, whatever came before.
 - Cases: 4
 
 ### VIEW-01.1 The photo opens fitted, with 24 px around it   [auto: phone]
@@ -102,7 +102,7 @@ Zoom and pan are kept separately for four views: Perspective's photo; the correc
 - Changed: none
 - Anchors: `#view`, `#btnFit`
 - Source: `js/app/view.js` (`currentView`, `togetherView`, `viewKey`); `js/app/pair.js` (`setPairOutput`)
-- Ruling: R53. A pair's joined preview is fitted again when **Together** or **Separately** is chosen: the picture changes shape. The app already does this.
+- Ruling: R53. A pair's joined preview is fitted again when **Together** or **Separately** is chosen: the picture changes shape.
 - Cases: 2
 
 ### VIEW-02.1 Perspective keeps its zoom; Rotate and Crop share theirs   [auto: phone]
@@ -154,7 +154,7 @@ A view that is still fitted refits when the window changes size and after edits;
 - Changed: none
 - Anchors: `#view`, `#btnFit`
 - Source: `js/app/view.js` (`resizeCanvas`, `currentView`); `js/app/state.js` (`stateChanged`); `js/app/shell.js` (`setTab`)
-- Ruling: R91. Zoom is kept on Perspective and on Rotate and Crop, and dropped on Levels, Overlay and Export. The app already does this.
+- Ruling: R91. Zoom is kept on Perspective and on Rotate and Crop, and dropped on Levels, Overlay and Export.
 - Cases: 3
 
 ### VIEW-03.1 A fitted photo refits when the window changes size; a zoomed one stays   [auto: desktop]
@@ -223,7 +223,7 @@ Two fingers on the photo zoom and pan it together, held at the point between the
 - Changed: none
 - Anchors: `#view`
 - Source: `js/app/input.js` (`onPointerDown`, `startPinch`, `pinchView`, `onPointerMove`)
-- Ruling: R84. On Overlay the photo is locked: with no logo placed, every touch and the wheel do nothing. The app already does this.
+- Ruling: R84. On Overlay the photo is locked: with no logo placed, every touch and the wheel do nothing.
 - Cases: 3
 
 ### VIEW-04.1 Two fingers zoom the photo about the point between them   [auto: phone, webkit]
@@ -290,7 +290,7 @@ Putting a second finger down during a one-finger drag ends that drag, keeping wh
 - Changed: 1.10.0
 - Anchors: `#view`
 - Source: `js/app/input.js` (`onPointerDown`, `startPinch`, `endGesture`)
-- Ruling: R8. A second finger while a Levels pick is armed cancels that press without picking, and the pick stays armed. The app does this since 1.10.0.
+- Ruling: R8. A second finger while a Levels pick is armed cancels that press without picking, and the pick stays armed.
 - Cases: 2
 
 ### VIEW-05.1 A second finger ends a corner drag, keeping it, and zooms   [auto: phone, webkit]
@@ -395,7 +395,7 @@ The mouse wheel zooms about the cursor (faster with Ctrl held, which is what a t
 - Changed: none
 - Anchors: `#view`
 - Source: `js/app/input.js` (`onWheel`); `js/app/view.js` (`zoomAt`); `js/app/main.js` (`bindCanvasInput`)
-- Ruling: R84. On Overlay the photo is locked: with no logo placed, every touch and the wheel do nothing. The app already does this.
+- Ruling: R84. On Overlay the photo is locked: with no logo placed, every touch and the wheel do nothing.
 - Cases: 2
 
 ### VIEW-07.1 The wheel zooms about the cursor, faster with Ctrl, and the page doesn't scroll   [auto: desktop]
@@ -475,7 +475,7 @@ Dragging an empty part of the photo moves it. A press that moves 4 px or less is
 - Changed: 1.10.0
 - Anchors: `#view`
 - Source: `js/app/input.js` (`panGesture`, `onPointerMove`, `DRAG_THRESHOLD_PX`, `onWheel`)
-- Ruling: R84. On Overlay the photo is locked: with no logo placed, every touch and the wheel do nothing. The app already does this.
+- Ruling: R84. On Overlay the photo is locked: with no logo placed, every touch and the wheel do nothing.
 - Cases: 4
 
 ### VIEW-09.1 Dragging an empty part of the photo moves it   [auto: phone, webkit]
@@ -563,7 +563,7 @@ A double tap or double click on an empty part of the photo fits it again: two qu
 - Changed: 1.10.0
 - Anchors: `#view`, `#btnFindCard`
 - Source: `js/app/input.js` (`onPointerUp`, `checkDoubleTap`); `js/app/view.js` (`fitCurrent`)
-- Ruling: R10. On Levels, a press that showed the before-and-after compare is never a tap. The app does this since 1.10.0.
+- Ruling: R10. On Levels, a press that showed the before-and-after compare is never a tap.
 - Cases: 7
 
 ### VIEW-10.1 A double tap fits the photo again   [auto: phone, webkit]
@@ -803,7 +803,7 @@ While the corners cross or fold inward, every step after Perspective shows "Fix 
 - Changed: 1.10.0
 - Anchors: "Fix the corners in Perspective first.", "Fix the corners first.", "’s corners in Perspective first.", `#view`
 - Source: `js/app/view.js` (`draw`, `fixCornersWords`, `drawTogether`, `drawMessage`); `js/app/pair.js` (`pairFixWords`)
-- Ruling: R82. On Perspective itself the words read "Fix the corners first." (approved wording, tests/catalog/wording.md); elsewhere they stay "Fix the corners in Perspective first." The app does this since 1.10.0. R98. The photo area names the side too, "Fix the back’s corners in Perspective first." (or the front’s); "Fix the corners of both sides in Perspective first." only when both sides' corners are invalid. With a pair open on Export, the line under the photo names the side to fix in the same words whichever side is open ("Fix the back’s corners in Perspective first.", the front’s, or "Fix the corners of both sides in Perspective first."), so the photo area and the line always say the same (wording approved by Rich, tests/catalog/wording.md). The app does this since 1.10.0.
+- Ruling: R82. On Perspective itself the words read "Fix the corners first." (approved wording, tests/catalog/wording.md); elsewhere they stay "Fix the corners in Perspective first." R98. The photo area names the side too, "Fix the back’s corners in Perspective first." (or the front’s); "Fix the corners of both sides in Perspective first." only when both sides' corners are invalid. With a pair open on Export, the line under the photo names the side to fix in the same words whichever side is open ("Fix the back’s corners in Perspective first.", the front’s, or "Fix the corners of both sides in Perspective first."), so the photo area and the line always say the same (wording approved by Rich, tests/catalog/wording.md).
 - Cases: 3
 
 ### VIEW-14.1 With the corners crossed, the later steps show a message, for a person to judge   [eye]

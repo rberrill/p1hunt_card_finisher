@@ -89,7 +89,7 @@ Before a photo is open, nothing that needs a photo is offered.
 - Changed: 1.10.0
 - Anchors: `#topBarHost`, `#tabBarHost`, `#panel`, `#btnFit`
 - Source: `css/app.css` (the shell's phone and wide blocks, `#debugPanel`); `js/app/shell.js` (`syncUI`, `syncFitButton`)
-- Ruling: R51. On the start screen the tuning panel never covers **Open photo** or the Resume box (this entry's case proves Open photo; DEV-06.5 the Resume box). The backtick key may still open it with no photo open. The app does this since 1.10.0.
+- Ruling: R51. On the start screen the tuning panel never covers **Open photo** or the Resume box (this entry's case proves Open photo; DEV-06.5 the Resume box). The backtick key may still open it with no photo open.
 - Cases: 3
 
 ### STA-03.1 On a phone, nothing but the start screen shows   [auto: phone]
@@ -152,7 +152,7 @@ When the page loads and a whole saved session (the photo and its edits) is on th
 - Changed: none
 - Anchors: `#resume`, `#btnResume`, `#btnFresh`
 - Source: `js/app/start-screen.js` (`offerResume`, `hideResume`); `js/app/adapters.js` (`Session.peek`); `js/app/main.js` (`init`); `js/app/state.js` (`openFile`)
-- Ruling: R27. The Resume card is not a question box: it has no fade, does not keep Tab inside it and does not return focus. The app already does this.
+- Ruling: R27. The Resume card is not a question box: it has no fade, does not keep Tab inside it and does not return focus.
 - Cases: 3
 
 ### STA-04.1 After a reload the card offers Resume and never resumes by itself   [auto: phone, webkit]
@@ -190,7 +190,7 @@ Pass: every row's result is seen.
 On a fail, record: the row number, what you saw instead, a screenshot.
 
 ### STA-04.3 The Tab key moves on out of the card   [auto: desktop, webkit]
-Ruling R27: the card is not a question box, so it does not keep the Tab key inside it. The app already does this.
+Ruling R27: the card is not a question box, so it does not keep the Tab key inside it.
 
 Before you start:
 - Device and browser: a computer with a keyboard; a wide window
@@ -442,7 +442,7 @@ Resume applies the saved edits only if there are any and their saved width and h
 - Changed: 1.10.0
 - Anchors: `#btnResume`, "Resumed where you left off.", "Full edit history could not be restored, your photo has been opened fresh."
 - Source: `js/app/state.js` (`openFile`), `js/app/start-screen.js` (`resumeSession`)
-- Ruling: R23. A size mismatch shows the amber message "Full edit history could not be restored, your photo has been opened fresh." (wording approved by Rich, 16 November 2026). Rich, 2026-11-19: the same message shows when Resume finds no usable saved edits at all for the photo (the record is missing or holds none), for a single photo or the open side of a pair, so a Resume that opens fresh always says so. The app does this since 1.10.0.
+- Ruling: R23. A size mismatch shows the amber message "Full edit history could not be restored, your photo has been opened fresh." (wording approved by Rich, 16 November 2026). Rich, 2026-11-19: the same message shows when Resume finds no usable saved edits at all for the photo (the record is missing or holds none), for a single photo or the open side of a pair, so a Resume that opens fresh always says so.
 - Cases: 4
 
 ### STA-08.1 A size mismatch says the photo was opened fresh   [auto: phone]
@@ -537,7 +537,7 @@ After a resume, card detection still runs. Corners that a person or a search pla
 - Changed: 1.10.0
 - Anchors: `#btnResume`, `#toolCandidate`
 - Source: `js/app/state.js` (`openFile`, `areCornersAtStart`, `runDetect`, `noteDetectedCorners`)
-- Ruling: R6. Clear the number and the confidence when the corners are moved by hand. With no number showing (corners moved by hand, also after Resume), the next tap on Candidate goes to 1/N, the best pick. The app does this since 1.10.0. R101. Corners still exactly on the starting rectangle are placed by the search on Resume, with no undo step; corners anywhere else are kept. The app does this since 1.10.0.
+- Ruling: R6. Clear the number and the confidence when the corners are moved by hand. With no number showing (corners moved by hand, also after Resume), the next tap on Candidate goes to 1/N, the best pick. R101. Corners still exactly on the starting rectangle are placed by the search on Resume, with no undo step; corners anywhere else are kept.
 - Cases: 3
 
 ### STA-09.1 Resume keeps corners placed by hand   [auto: phone, webkit]
@@ -610,7 +610,7 @@ A resumed photo that had a logo gets its logo image back: from the logo stored w
 - Changed: 1.10.0
 - Anchors: `#btnResume`, "The logo isn’t loaded. Open the Overlay step and add it again."
 - Source: `js/app/overlay.js` (`ensureOverlayImage`, `keepPhotoOverlayStored`); `js/app/state.js` (`openFile`)
-- Ruling: R22. **Remove** leaves the photo's logo in storage, so Undo after a resume can bring it back. The app already does this. R35. Whatever logo Undo can bring back stays stored, so after Resume the photo exports as it looked: a logo that Undo, a pair's side switch (PAIR-40.2) or **Delete saved** leaves on the photo, and that is neither the photo's stored logo nor the saved one, becomes the photo's stored logo. The app does this since 1.10.0.
+- Ruling: R22. **Remove** leaves the photo's logo in storage, so Undo after a resume can bring it back. R35. Whatever logo Undo can bring back stays stored, so after Resume the photo exports as it looked: a logo that Undo, a pair's side switch (PAIR-40.2) or **Delete saved** leaves on the photo, and that is neither the photo's stored logo nor the saved one, becomes the photo's stored logo.
 - Cases: 5
 
 To add a logo: on the Overlay step, tap **Add logo** (or **Replace logo** when a logo is on the photo) and choose the file. The logos are the app's own icons, from the icons/ folder of the build: icon.svg and apple-touch-icon.png.
@@ -639,7 +639,7 @@ Pass: every row's result is seen.
 On a fail, record: the row number, what you saw instead, a screenshot.
 
 ### STA-10.2 Remove and Undo after a resume bring the logo back   [auto: phone, webkit]
-Ruling R22: **Remove** leaves the photo's logo stored, so Undo after a resume can bring it back. The app already does this.
+Ruling R22: **Remove** leaves the photo's logo stored, so Undo after a resume can bring it back.
 
 Before you start:
 - Device and browser: any; a phone-width or a wide window, in a private window, with downloads saved to a folder
@@ -792,7 +792,7 @@ If Resume fails for any other reason, a red message shows "Couldn’t resume." a
 - Changed: 1.10.0
 - Anchors: `#btnResume`, "Couldn’t resume."
 - Source: `js/app/start-screen.js` (`resumeSession`)
-- Ruling: R24. The message is the fixed "Couldn’t resume." (wording approved by Rich, 16 November 2026: the short form, with no advice), and the error's detail always goes to the console. The app does this since 1.10.0.
+- Ruling: R24. The message is the fixed "Couldn’t resume." (wording approved by Rich, 16 November 2026: the short form, with no advice), and the error's detail always goes to the console.
 - Cases: 1
 
 ### STA-12.1 Resume that fails names no browser error   [auto: desktop]
@@ -931,7 +931,7 @@ The edits are saved straight away when the page is hidden or left (switching app
 - Changed: 1.10.0
 - Anchors: `#btnDownload`, `#btnCornerDownload`, `#btnSaveEdits`, `CONFIG.session.enabled`
 - Source: `js/app/main.js` (`bindWindowEvents`); `js/app/export.js` (`deliverExport`, `saveEdits`); `js/app/corner-shots.js` (`deliverCornerShots`); `js/app/pair.js` (`deliverPair`)
-- Ruling: R36. Edits are saved sooner after each change (about 0.1 s), with the save on close kept as a backstop. The app does this since 1.10.0.
+- Ruling: R36. Edits are saved sooner after each change (about 0.1 s), with the save on close kept as a backstop.
 - Cases: 5
 
 ### STA-15.2 A change survives switching apps on an iPhone   [phone]
@@ -1184,7 +1184,7 @@ A newly opened photo starts on Perspective with fresh edits. The undo history, e
 - Changed: none
 - Anchors: `#btnUndo`, `#btnFindCard`, `#toolCandidate`, `#levelsPicks`
 - Source: `js/app/state.js` (`openFile`, `resetPhotoState`); `js/app/shell.js` (`setTab`)
-- Ruling: R89. Snap, Grid, **Debug overlay** and the Perspective and Rotate modes carry over to a new photo, but not over a reload. The app already does this.
+- Ruling: R89. Snap, Grid, **Debug overlay** and the Perspective and Rotate modes carry over to a new photo, but not over a reload.
 - Cases: 11
 
 ### STA-18.1 A new photo opens on Perspective with nothing to undo   [auto: phone]

@@ -13,7 +13,7 @@ The layout is chosen by the window's width alone: 760 px and narrower is the pho
 - Changed: none
 - Anchors: `#tabBarHost`, `#topBarSteps`, `.sheet-layer`, `#panel`
 - Source: `js/app/main.js` (`init`), `js/app/shell.js` (`placeLayout`, `closeSheets`)
-- Ruling: R70. A phone on its side wider than 760 px gets the wide layout. The app already does this.
+- Ruling: R70. A phone on its side wider than 760 px gets the wide layout.
 - Cases: 3
 
 ### LAY-01.1 760 px and narrower is the phone layout, wider the wide one   [auto: desktop, webkit]
@@ -421,7 +421,7 @@ When the device asks for reduced motion, animations stop and only fades are kept
 - Changed: none
 - Anchors: `.sheet-layer`, `.segment-thumb`, `.ruler-pointer`, `.progress-line`, `"Before levels"`
 - Source: `css/app.css` (the reduced motion block and each part's own), `js/app/parts/adjustment-line.js` (`isMotionReduced`), `js/app/parts/progress-line.js` (`updateProgressLine`), `js/app/overlay.js` (`aimRings`, `overlaySpotTap`)
-- Ruling: R71. Under reduced motion the **Before levels** badge still fades, the snap rings don't, and one fade is 60 ms. The app already does this.
+- Ruling: R71. Under reduced motion the **Before levels** badge still fades, the snap rings don't, and one fade is 60 ms.
 - Cases: 5
 
 That the logo jumps to a tapped ring under reduced motion is OVL-22.2; that the **Before levels** badge keeps its fade is LEV-17.2; that a question box only fades is QCD-09.1.
@@ -532,7 +532,7 @@ The app's agreed colors: the P1Hunt red (#e5322d) on its main actions, a solid w
 - Changed: none
 - Anchors: `CONFIG.theme.accent`, `CONFIG.theme.warn`, `CONFIG.theme.ink`, `CONFIG.theme.page`
 - Source: `css/app.css` (`:root`), `js/config.js` (`CONFIG.theme`), `js/app/core.js` (the theme written to the page at load)
-- Ruling: R43. The brand lines are guidance for new design, and a design Rich has agreed stands; so no case here holds the app to the brand lines (the checkerboard behind the saved logo's thumbnail is drawn with a gradient function, and stands). The app already does this. The six colors of the old layout left in the settings, and the comments that still say "one red", are code to tidy in the fix pass, not a behavior: no case checks them.
+- Ruling: R43. The brand lines are guidance for new design, and a design Rich has agreed stands; so no case here holds the app to the brand lines (the checkerboard behind the saved logo's thumbnail is drawn with a gradient function, and stands). The six colors of the old layout left in the settings, and the comments that still say "one red", are code to tidy in the fix pass, not a behavior: no case checks them.
 - Cases: 2
 
 ### LAY-11.1 The brand's colors, for a person to judge   [eye]
@@ -674,7 +674,7 @@ Turning the phone to landscape and back to portrait brings the layout back as it
 - Changed: none
 - Anchors: `#tabBarHost`, `#topBarSteps`, `#view`, `.control-area`
 - Source: `js/app/main.js` (`init`), `js/app/shell.js` (`placeLayout`), `js/app/view.js` (`resizeCanvas`)
-- Ruling: R70. A phone on its side wider than 760 px gets the wide layout. The app already does this.
+- Ruling: R70. A phone on its side wider than 760 px gets the wide layout.
 - Cases: 2
 
 ### LAY-14.1 Sideways and back, the layout is as it was   [auto: phone, webkit]

@@ -13,7 +13,7 @@ On Export, **Add back** keeps the open photo as the front, with its edits and un
 - Changed: 1.10.0
 - Anchors: `#btnAddBack`, "Keep this photo as the front and open the back", `#fileInput`
 - Source: `js/app/pair.js` (`startPair`, `receivePhoto`, `bindPair`), `js/app/export-controls.js` (`buildMoreRow`, `syncExportLock`)
-- Ruling: R17. While an export runs, Add back is dimmed with the save buttons (as are Size, Format, the options sheet's settings, Load edits, Undo and Redo); the tab bar stays live. The app does this since 1.10.0.
+- Ruling: R17. While an export runs, Add back is dimmed with the save buttons (as are Size, Format, the options sheet's settings, Load edits, Undo and Redo); the tab bar stays live.
 - Cases: 2
 
 ### PAIR-01.1 Add back keeps the front and opens the back   [auto: phone, webkit]
@@ -432,7 +432,7 @@ On a fail, record: the row number, what you saw instead, a screenshot.
 - Changed: 1.10.0
 - Anchors: `#sideSwitch`, `#btnUnpair`, `#btnDownload`, `#btnShare`, `#btnCornerDownload`, "Wait for the other side to open, then open the photo."
 - Source: `js/app/pair.js` (`setSwitching`, `startPair`, `switchSide`, `syncPair`, `receivePhoto`), `js/app/export-controls.js` (`syncSaveButtons`), `js/app/corner-shots.js` (`syncCornerShots`), `js/app/export.js` (`doExport`)
-- Ruling: R13. A photo opened while a side is opening says "Wait for the other side to open, then open the photo." (approved wording); the export wording stays for a running export. The app does this since 1.10.0.
+- Ruling: R13. A photo opened while a side is opening says "Wait for the other side to open, then open the photo." (approved wording); the export wording stays for a running export.
 - Cases: 5
 
 ### PAIR-09.1 While a side opens, the switch and save controls are greyed out   [auto: phone]
@@ -622,7 +622,7 @@ After **Unpair** the kept side is a single photo: its crop stays 5:7, the crop p
 - Changed: 1.10.0
 - Anchors: `#btnUnpair`, "Unpaired. The ", `#btnResume`
 - Source: `js/app/pair.js` (`unpair`, `clearPairSession`), `js/app/crop.js` (`pickCropPreset`, `syncCrop`)
-- Ruling: R25. Unpair waits until the kept side's photo is stored before saying "Unpaired", so a reload straight after resumes the kept side. The app does this since 1.10.0.
+- Ruling: R25. Unpair waits until the kept side's photo is stored before saying "Unpaired", so a reload straight after resumes the kept side.
 - Cases: 2
 
 ### PAIR-12.1 Unpair leaves a single photo, and Resume brings it back   [auto: phone, webkit]
@@ -677,7 +677,7 @@ On a fail, record: the row number, what you saw instead, a screenshot.
 - Changed: none
 - Anchors: `#pairPrompt`, "End the pair, or replace the side you’re on?", `#btnPromptFirst`, `#btnPromptSecond`
 - Source: `js/app/pair.js` (`receivePhoto`, `showPrompt`), `js/app/main.js` (`bindPhotoInput`)
-- Ruling: R65. The New photo question's title and its first button both read **New photo**. The app already does this.
+- Ruling: R65. The New photo question's title and its first button both read **New photo**.
 - Cases: 1
 
 ### PAIR-13.1 Open while paired asks: New photo, or replace the side you are on   [auto: phone]
@@ -951,7 +951,7 @@ On a fail, record: the row number, what you saw instead, a screenshot.
 - Changed: none
 - Anchors: `#toolSwap`
 - Source: `js/app/pair.js` (`swapPair`, `lockOtherCrop`), `js/app/crop.js` (`bindCrop`)
-- Ruling: Rich's settled decision (front and back pairs): **Swap** is an undo step for a single photo but not in a pair. The app already does this.
+- Ruling: Rich's settled decision (front and back pairs): **Swap** is an undo step for a single photo but not in a pair.
 - Cases: 1
 
 ### PAIR-20.1 Swap turns both sides, and Undo doesn't turn them back   [auto: phone]
@@ -991,7 +991,7 @@ The export settings (**Size**, **Format**, **Quality**, **Interpolation** and **
 - Changed: none
 - Anchors: `#exportSize`, `#exportFormat`, `#quality`, `#interp`, `#fill`
 - Source: `js/app/pair.js` (`applyPairRules`), `js/app/shell.js` (`resetStep`)
-- Ruling: R63. **Reset export settings** leaves Together / Separately and the corner-shots output as they are, and in a pair resets both sides. The app already does this.
+- Ruling: R63. **Reset export settings** leaves Together / Separately and the corner-shots output as they are, and in a pair resets both sides.
 - Cases: 3
 
 ### PAIR-21.1 Size, Format and Separately chosen on one side are the other side's too   [auto: phone]
@@ -1270,7 +1270,7 @@ A Together image larger than the browser's canvas limits scales both sides down 
 - Changed: 1.10.0
 - Anchors: `CONFIG.maxOutputArea`, `CONFIG.maxOutputPx`, "Scaled down to fit the ", " MP limit.", " px limit."
 - Source: `js/app/pair.js` (`togetherLayout`, `pairReadout`), `js/engine.js` (`pairLayout`, `pairScale`, `pairClampedBy`, `tighterClamp`), `js/app/export-controls.js` (`exportNotes`, `clampNote`, `limitWords`, `limitMegapixels`)
-- Ruling: R15. The note reads "Scaled down to fit the N MP limit." (approved wording; N the limit in millions of pixels, rounded down to a tenth). The app does this since 1.10.0. R47. The note gives the limit in force: 1 MP under `?maxOutputArea=1000000`, 16.7 MP normally. The app does this since 1.10.0. R102. The note names the limit that applied, "Scaled down to fit the 12000 px limit." with the long-side limit in force; the pair forms follow. For a pair saved Separately whose two sides were scaled down by different limits, the note reads "Both sides are scaled down to fit the size limits." Where the two limits tie exactly, the area limit is named (wording approved by Rich, tests/catalog/wording.md). The app does this since 1.10.0.
+- Ruling: R15. The note reads "Scaled down to fit the N MP limit." (approved wording; N the limit in millions of pixels, rounded down to a tenth). R47. The note gives the limit in force: 1 MP under `?maxOutputArea=1000000`, 16.7 MP normally. R102. The note names the limit that applied, "Scaled down to fit the 12000 px limit." with the long-side limit in force; the pair forms follow. For a pair saved Separately whose two sides were scaled down by different limits, the note reads "Both sides are scaled down to fit the size limits." Where the two limits tie exactly, the area limit is named (wording approved by Rich, tests/catalog/wording.md).
 - Cases: 2
 
 ### PAIR-27.1 A Together image over the canvas limit scales both cards down alike   [auto: phone, webkit]
@@ -1686,7 +1686,7 @@ If the open side's photo can't be read again after a pair's export (two tries), 
 - Changed: 1.10.0
 - Anchors: "The photo isn’t loaded after the last export. ", "Tap Front or Back to switch sides, then switch back."
 - Source: `js/app/pair.js` (`reloadOpenPhoto`, `runPairExport`), `js/app/export.js` (`renderWarped`, `adviceError`, `failureText`)
-- Ruling: R49. The six short lines stand for failures the app can't explain. A message whose fix the app knows keeps its advice ("The photo isn’t loaded after the last export. Tap Front or Back to switch sides, then switch back."). Rich, 2026-11-18: an export or corner-shots save that fails because the logo's image isn't loaded is one of these: it reads "The logo isn’t loaded. Open the Overlay step and add it again.", in place of the short line. The app does this since 1.10.0.
+- Ruling: R49. The six short lines stand for failures the app can't explain. A message whose fix the app knows keeps its advice ("The photo isn’t loaded after the last export. Tap Front or Back to switch sides, then switch back."). Rich, 2026-11-18: an export or corner-shots save that fails because the logo's image isn't loaded is one of these: it reads "The logo isn’t loaded. Open the Overlay step and add it again.", in place of the short line.
 - Cases: 1
 
 ### PAIR-36.1 When the open photo can't be read again, saving waits for a side switch   [auto: phone]
@@ -1723,7 +1723,7 @@ On Export the size line reads **W × H px · FORMAT** for Together, and **front 
 - Changed: 1.10.0
 - Anchors: `#exportReadout`, `#exportMessage`, `#pairOutput`, "’s corners in Perspective first.", " is scaled down to fit the ", " MP limit.", " px limit."
 - Source: `js/app/export-controls.js` (`syncExportReadouts`, `syncExportReadout`, `exportNotes`, `clampNote`, `limitWords`, `limitMegapixels`), `js/app/pair.js` (`pairReadout`, `togetherLayout`, `pairFixWords`)
-- Ruling: R14. For a pair saved Separately, the clamp note shows if either side is scaled down, and names that side when it is not the one on screen: "The back is scaled down to fit the 16.7 MP limit." (or "The front…"; "Both sides are scaled down to fit the 16.7 MP limit." when both are; approved wording). The app does this since 1.10.0. R26. When the waiting side's corners are invalid, the line reads "Fix the back’s corners in Perspective first." (or "Fix the front’s corners…"; approved wording) and Share, Download and Copy are dimmed. The app does this since 1.10.0. R47. The note gives the limit in force: 1 MP under `?maxOutputArea=1000000`, 16.7 MP normally. The app does this since 1.10.0. R98. The photo area names the side too, "Fix the back’s corners in Perspective first." (or the front’s); "Fix the corners of both sides in Perspective first." only when both sides' corners are invalid. With a pair open on Export, the line under the photo names the side to fix in the same words whichever side is open ("Fix the back’s corners in Perspective first.", the front’s, or "Fix the corners of both sides in Perspective first."), so the photo area and the line always say the same (wording approved by Rich, tests/catalog/wording.md). The app does this since 1.10.0. R102. The note names the limit that applied, "Scaled down to fit the 12000 px limit." with the long-side limit in force; the pair forms follow. For a pair saved Separately whose two sides were scaled down by different limits, the note reads "Both sides are scaled down to fit the size limits." Where the two limits tie exactly, the area limit is named (wording approved by Rich, tests/catalog/wording.md). The app does this since 1.10.0.
+- Ruling: R14. For a pair saved Separately, the clamp note shows if either side is scaled down, and names that side when it is not the one on screen: "The back is scaled down to fit the 16.7 MP limit." (or "The front…"; "Both sides are scaled down to fit the 16.7 MP limit." when both are; approved wording). R26. When the waiting side's corners are invalid, the line reads "Fix the back’s corners in Perspective first." (or "Fix the front’s corners…"; approved wording) and Share, Download and Copy are dimmed. R47. The note gives the limit in force: 1 MP under `?maxOutputArea=1000000`, 16.7 MP normally. R98. The photo area names the side too, "Fix the back’s corners in Perspective first." (or the front’s); "Fix the corners of both sides in Perspective first." only when both sides' corners are invalid. With a pair open on Export, the line under the photo names the side to fix in the same words whichever side is open ("Fix the back’s corners in Perspective first.", the front’s, or "Fix the corners of both sides in Perspective first."), so the photo area and the line always say the same (wording approved by Rich, tests/catalog/wording.md). R102. The note names the limit that applied, "Scaled down to fit the 12000 px limit." with the long-side limit in force; the pair forms follow. For a pair saved Separately whose two sides were scaled down by different limits, the note reads "Both sides are scaled down to fit the size limits." Where the two limits tie exactly, the area limit is named (wording approved by Rich, tests/catalog/wording.md).
 - Cases: 3
 
 ### PAIR-37.1 The size line gives the joined size, or the front's and the back's   [auto: phone]
@@ -1875,7 +1875,7 @@ The pair is stored for Resume: the open side as for any photo, plus the waiting 
 - Changed: 1.10.0
 - Anchors: `CONFIG.session.enabled`, `CONFIG.session.saveDelayMs`
 - Source: `js/app/pair.js` (`savePairSession`, `savePairSoon`); `js/app/overlay.js` (`keepPhotoOverlayStored`)
-- Ruling: R35. After Resume the photo exports as it looked: when a switch opens a side whose logo is neither the stored photo's logo nor the saved one, it becomes the stored photo's logo. The app does this since 1.10.0.
+- Ruling: R35. After Resume the photo exports as it looked: when a switch opens a side whose logo is neither the stored photo's logo nor the saved one, it becomes the stored photo's logo.
 - Cases: 2
 
 ### PAIR-40.1 Resume brings back the waiting side's edits, Levels changes, logo and the pair's orientation   [auto: phone, webkit]
@@ -1985,7 +1985,7 @@ A stored pair that is damaged or doesn't match its photo is dropped, and the ope
 - Changed: 1.10.0
 - Anchors: "The saved pair wasn’t valid, so it was reset. ", "This photo resumed on its own.", "Full edit history could not be restored, your photo has been opened fresh.", "Couldn’t read that file as an image."
 - Source: `js/app/pair.js` (`restorePair`, `isPairRecord`, `restoredSide`, `finishResume`), `js/app/state.js` (`openFile`), `js/app/start-screen.js` (`resumeSession`), `js/app/adapters.js` (`ImageSource.load`)
-- Ruling: R100. Resuming a pair whose two sides both have a saved size that no longer matches: only "Full edit history could not be restored, your photo has been opened fresh." shows. One rule covers every case: the pair-reset message shows only when the open photo came back with its edits; otherwise the message for what happened to the photo stands alone (the opened-fresh warning, or the read error). When only the open side opens fresh and the other side is fine, the pair is kept (AS-IS). The app does this since 1.10.0. R23. A size mismatch shows the amber message "Full edit history could not be restored, your photo has been opened fresh." Rich, 2026-11-19: the same message shows when Resume finds no usable saved edits at all for the photo (the record is missing or holds none), for a single photo or the open side of a pair, so a Resume that opens fresh always says so. The app does this since 1.10.0.
+- Ruling: R100. Resuming a pair whose two sides both have a saved size that no longer matches: only "Full edit history could not be restored, your photo has been opened fresh." shows. One rule covers every case: the pair-reset message shows only when the open photo came back with its edits; otherwise the message for what happened to the photo stands alone (the opened-fresh warning, or the read error). When only the open side opens fresh and the other side is fine, the pair is kept (AS-IS). R23. A size mismatch shows the amber message "Full edit history could not be restored, your photo has been opened fresh." Rich, 2026-11-19: the same message shows when Resume finds no usable saved edits at all for the photo (the record is missing or holds none), for a single photo or the open side of a pair, so a Resume that opens fresh always says so.
 - Cases: 9
 
 ### PAIR-42.1 A damaged stored pair is dropped, and the open side resumes alone   [auto: phone, webkit]
@@ -2182,7 +2182,7 @@ A side brought back by Resume has no detection results: the side that was open i
 - Changed: 1.10.0
 - Anchors: `#toolCandidate`, `#sideSwitch`
 - Source: `js/app/pair.js` (`switchSide`, `restoredSide`), `js/app/state.js` (`openFile`, `detectReopenedSide`, `areCornersAtStart`, `runDetect`)
-- Ruling: R101. Corners still exactly on the starting rectangle are placed by the search on Resume, with no undo step; corners anywhere else are kept. The app does this since 1.10.0.
+- Ruling: R101. Corners still exactly on the starting rectangle are placed by the search on Resume, with no undo step; corners anywhere else are kept.
 - Cases: 3
 
 ### PAIR-43.1 The first switch to a resumed side finds its card but leaves its corners alone   [auto: phone]

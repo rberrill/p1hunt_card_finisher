@@ -15,7 +15,7 @@ Drop an image file on the photo area to open it. Of several files dropped, the f
 - Changed: 1.10.0
 - Anchors: `#stage`, `.drag-over`, "Couldn’t read that file as an image."
 - Source: `js/app/adapters.js` (`ImageSource.bindDrop`, `ImageSource.isPhotoName`, `ImageSource.isHeic`, `ImageSource.load`), `js/app/main.js` (`bindPhotoInput`), `js/app/pair.js` (`receivePhoto`)
-- Ruling: R19. Each add is its own undo step; a drop accepts by extension like the picker. Rich, 2026-11-18: a photo dropped with no file type is also accepted by its name, on any step, as Open photo takes it; it must still decode as an image. The app does this since 1.10.0.
+- Ruling: R19. Each add is its own undo step; a drop accepts by extension like the picker. Rich, 2026-11-18: a photo dropped with no file type is also accepted by its name, on any step, as Open photo takes it; it must still decode as an image.
 - Cases: 6
 
 ### DND-01.1 A photo dropped on the photo area opens   [auto: desktop]
@@ -225,7 +225,7 @@ On the Overlay step with a photo open, a dropped or pasted image is added as the
 - Changed: 1.10.0
 - Anchors: `"Drop to add as the logo"`, `#overlayInput`, `"Wait for the export to finish, then open the photo."`
 - Source: `js/app/main.js` (`bindPhotoInput`), `js/app/adapters.js` (`ImageSource.bindDrop`, `ImageSource.isPhotoName`), `js/app/overlay.js` (`isLogoFile`, `addOverlayFile`, `place`), `js/app/pair.js` (`receivePhoto`)
-- Ruling: R18. A logo dropped or pasted on Overlay while one is placed is a replacement: it takes the old logo's position, width and opacity (a new logo of another shape keeps the old one's center and width, then is clamped inside the crop). The app does this since 1.10.0. R19. Each add is its own undo step; a drop accepts by extension like the picker. Rich, 2026-11-18: a photo dropped with no file type is also accepted by its name, on any step, as Open photo takes it; it must still decode as an image. The app does this since 1.10.0. R32. While an export is running a dropped or pasted logo is refused, with the message a dropped photo gets. The app does this since 1.10.0.
+- Ruling: R18. A logo dropped or pasted on Overlay while one is placed is a replacement: it takes the old logo's position, width and opacity (a new logo of another shape keeps the old one's center and width, then is clamped inside the crop). R19. Each add is its own undo step; a drop accepts by extension like the picker. Rich, 2026-11-18: a photo dropped with no file type is also accepted by its name, on any step, as Open photo takes it; it must still decode as an image. R32. While an export is running a dropped or pasted logo is refused, with the message a dropped photo gets.
 - Cases: 9
 
 ### DND-04.1 On Overlay, a dropped picture becomes the logo   [auto: desktop]
@@ -417,7 +417,7 @@ A photo dropped or pasted while an export runs is refused with a warning, **Wait
 - Changed: 1.10.0
 - Anchors: `"Wait for the export to finish, then open the photo."`, `"Wait for the other side to open, then open the photo."`
 - Source: `js/app/pair.js` (`receivePhoto`), `js/app/main.js` (`bindPhotoInput`)
-- Ruling: R13. While a side is opening the warning reads "Wait for the other side to open, then open the photo." (approved wording, tests/catalog/wording.md); the export wording stays for an export. The app does this since 1.10.0. R32. While an export is running a dropped or pasted logo is refused, with the message a dropped photo gets. The app does this since 1.10.0.
+- Ruling: R13. While a side is opening the warning reads "Wait for the other side to open, then open the photo." (approved wording, tests/catalog/wording.md); the export wording stays for an export. R32. While an export is running a dropped or pasted logo is refused, with the message a dropped photo gets.
 - Cases: 3
 
 ### DND-05.1 A photo dropped during an export is refused   [auto: desktop]

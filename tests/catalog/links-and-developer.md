@@ -194,7 +194,7 @@ A link with `?selftest` runs the engine's self-tests on the page and in the back
 - Changed: 1.10.0
 - Anchors: `"Self-tests: main "`, `", worker unavailable"`, `"[card-finisher] self-tests (main thread)"`, `"[card-finisher] self-tests (Web Worker)"`
 - Source: `js/app/main.js` (`runSelfTests`, `init`), `js/engine.js` (`selfTest`)
-- Ruling: R28. `?selftest=0` means off: the self-tests do not run. The app does this since 1.10.0.
+- Ruling: R28. `?selftest=0` means off: the self-tests do not run.
 - Cases: 2
 
 ### DEV-05.1 ?selftest runs the self-tests on the page and in the worker   [auto: phone]
@@ -237,7 +237,7 @@ The **Detection tuning** panel has a field for each number and on/off setting of
 - Changed: 1.10.0
 - Anchors: `#debugPanel`, `"Detection tuning"`, `CONFIG.detect.cannyLow`
 - Source: `js/app/debug-panel.js` (`toggleDebugPanel`, `buildDebugPanel`), `css/app.css` (`#debugPanel`, and `.start-screen` while the panel shows on a phone)
-- Ruling: R29. The tuning panel's fields may take values outside the safe ranges a link is held to; it is a tuning tool. The app already does this. R51. On the start screen the tuning panel never covers **Open photo** or the Resume box. The app does this since 1.10.0.
+- Ruling: R29. The tuning panel's fields may take values outside the safe ranges a link is held to; it is a tuning tool. R51. On the start screen the tuning panel never covers **Open photo** or the Resume box.
 - Cases: 5
 
 ### DEV-06.1 The panel has a field per detection setting, and a change detects again   [auto: phone]
@@ -338,7 +338,7 @@ The panel has a close button (tooltip **Close tuning**), **Copy CONFIG**, which 
 - Changed: 1.10.0
 - Anchors: `#debugClose`, `#debugCopy`, `#debugRun`, `"Clipboard blocked. CONFIG printed to the console."`
 - Source: `js/app/debug-panel.js` (`buildDebugPanel`)
-- Ruling: R60. The blocked-clipboard message is two sentences: "Clipboard blocked. CONFIG printed to the console." The app does this since 1.10.0.
+- Ruling: R60. The blocked-clipboard message is two sentences: "Clipboard blocked. CONFIG printed to the console."
 - Cases: 3
 
 ### DEV-07.1 Re-detect runs detection, and Close tuning closes the panel   [auto: phone]
@@ -433,7 +433,7 @@ Opening the tuning panel turns the **Debug overlay** on. If it was off and a pho
 - Changed: 1.10.0
 - Anchors: `#debugPanel`, `#debugOverlay`, `CONFIG.keys.debug`
 - Source: `js/app/debug-panel.js` (`toggleDebugPanel`); `js/app/state.js` (`detectForDebugOverlay`)
-- Ruling: R3. Opening the panel, which turns the debug overlay on, leaves corners placed by hand where they are and adds no undo step. The app does this since 1.10.0.
+- Ruling: R3. Opening the panel, which turns the debug overlay on, leaves corners placed by hand where they are and adds no undo step.
 - Cases: 2
 
 ### DEV-09.1 The backtick key opens the panel, turns Debug overlay on and fills the report   [auto: desktop]

@@ -157,7 +157,7 @@ Touches pass through a message to the photo beneath it. A long message is cut to
 - Changed: 1.10.0
 - Anchors: `#toast`, `.toast-text`
 - Source: `js/app/parts/toast.js` (`buildToast`, `setToastText`, `setToastLines`); `css/app.css` (the toast part)
-- Ruling: R99. Each sentence of a finished message is its own line, and a message of lines is never cut (Rich, 2026-11-18). The app does this since 1.10.0.
+- Ruling: R99. Each sentence of a finished message is its own line, and a message of lines is never cut (Rich, 2026-11-18).
 - Cases: 3
 
 ### MSG-04.1 A drag that starts on a message moves the photo beneath it   [auto: phone]
@@ -253,7 +253,7 @@ An information message, "Loading…", appears when any photo starts opening (Ope
 - Changed: none
 - Anchors: "Loading…"
 - Source: `js/app/state.js` (`openFile`)
-- Ruling: R75. A busy line is allowed while the app works, and all three wordings stay ("Loading…", "Opening the front…", "Detecting…"). The app already does this.
+- Ruling: R75. A busy line is allowed while the app works, and all three wordings stay ("Loading…", "Opening the front…", "Detecting…").
 - Cases: 1
 
 ### MSG-06.1 "Loading…" shows while a photo opens   [auto: phone]
@@ -341,7 +341,7 @@ An information message, "Resumed where you left off.", after **Resume**, when th
 - Changed: 1.10.0
 - Anchors: "Resumed where you left off.", "Full edit history could not be restored, your photo has been opened fresh.", `#btnResume`
 - Source: `js/app/state.js` (`openFile`); `js/app/start-screen.js` (`resumeSession`)
-- Ruling: R23. When the saved edits don't fit the stored photo, an amber warning reads "Full edit history could not be restored, your photo has been opened fresh." (wording approved by Rich, tests/catalog/wording.md). Rich, 2026-11-19: the same message shows when Resume finds no usable saved edits at all for the photo (the record is missing or holds none), for a single photo or the open side of a pair, so a Resume that opens fresh always says so. The app does this since 1.10.0.
+- Ruling: R23. When the saved edits don't fit the stored photo, an amber warning reads "Full edit history could not be restored, your photo has been opened fresh." (wording approved by Rich, tests/catalog/wording.md). Rich, 2026-11-19: the same message shows when Resume finds no usable saved edits at all for the photo (the record is missing or holds none), for a single photo or the open side of a pair, so a Resume that opens fresh always says so.
 - Cases: 2
 
 ### MSG-09.1 Resume says it resumed   [auto: phone]
@@ -388,7 +388,7 @@ An error message, for 6 seconds, when detection throws: "Detection failed." The 
 - Changed: 1.10.0
 - Anchors: "Detection failed."
 - Source: `js/app/state.js` (`runDetect`); `js/app/adapters.js` (`EngineWorker.call`)
-- Ruling: R24. The message reads "Detection failed.", with no advice, and the error's detail always goes to the console (wording approved by Rich, tests/catalog/wording.md). The app does this since 1.10.0.
+- Ruling: R24. The message reads "Detection failed.", with no advice, and the error's detail always goes to the console (wording approved by Rich, tests/catalog/wording.md).
 - Cases: 1
 
 ### MSG-11.1 A failed search says "Detection failed."   [auto: phone]
@@ -454,7 +454,7 @@ An error message, for 6 seconds, when anything else fails during **Resume**: "Co
 - Changed: 1.10.0
 - Anchors: "Couldn’t resume.", `#btnResume`
 - Source: `js/app/start-screen.js` (`resumeSession`)
-- Ruling: R24. The message reads "Couldn’t resume.", with no advice, and the error's detail always goes to the console (wording approved by Rich, tests/catalog/wording.md). The app does this since 1.10.0.
+- Ruling: R24. The message reads "Couldn’t resume.", with no advice, and the error's detail always goes to the console (wording approved by Rich, tests/catalog/wording.md).
 - Cases: 1
 
 ### MSG-13.1 A Resume that fails says "Couldn’t resume."   [auto: phone]
@@ -484,7 +484,7 @@ Opening the app with `?selftest` in its link runs the engine's self-tests and sh
 - Changed: 1.10.0
 - Anchors: "Self-tests: main ", ", worker unavailable"
 - Source: `js/app/main.js` (`runSelfTests`, `init`)
-- Ruling: R28. `?selftest=0` means off: no self-tests and no message. The app does this since 1.10.0.
+- Ruling: R28. `?selftest=0` means off: no self-tests and no message.
 - Cases: 2
 
 ### MSG-14.1 The self-test result, from a link   [auto: phone]
@@ -533,7 +533,7 @@ A warning, for 5 seconds, when **Auto** on Levels finds no white point, or the c
 - Changed: none
 - Anchors: "Couldn’t estimate levels from this image.", `#toolAutoLevels`
 - Source: `js/app/levels.js` (`autoLevelsDraft`, `renderSmall`)
-- Ruling: R64. This message explains a result that would otherwise look like a fault, so it needs no next step. The app already does this.
+- Ruling: R64. This message explains a result that would otherwise look like a fault, so it needs no next step.
 - Cases: 1
 
 ### MSG-15.1 Auto with nothing to go on   [auto: phone]
@@ -684,7 +684,7 @@ An information message after a single photo's **Download** or **Share**: "Photo 
 - Changed: 1.10.0
 - Anchors: `thing: 'Photo'`, `saved: 'downloaded'`, `shared: 'shared'`, `#btnDownload`, `#btnShare`
 - Source: `js/app/export.js` (`deliverExport`, `toastSaved`)
-- Ruling: R79. The message says what was exported and how (Rich): "THING ACTION: SIZE in N s." THING is "Photo", "Front and back", "Corner sheet" or "4 corner photos"; ACTION is "downloaded" or "shared". Copy reads "Photo copied (PNG)." (a pair's joined image: "Front and back copied (PNG)."). Rich, 2026-11-17: for a pair saved Separately SIZE is both files', front first ("748 × 1047 px and 771 × 1080 px"); for four corner photos it is one size and "each" ("1000 × 1000 px each"); while a refused share waits for **Share now**, ACTION is "ready" ("Photo ready: SIZE in N s. Tap Share now to open the share sheet."). The app does this since 1.10.0.
+- Ruling: R79. The message says what was exported and how (Rich): "THING ACTION: SIZE in N s." THING is "Photo", "Front and back", "Corner sheet" or "4 corner photos"; ACTION is "downloaded" or "shared". Copy reads "Photo copied (PNG)." (a pair's joined image: "Front and back copied (PNG)."). Rich, 2026-11-17: for a pair saved Separately SIZE is both files', front first ("748 × 1047 px and 771 × 1080 px"); for four corner photos it is one size and "each" ("1000 × 1000 px each"); while a refused share waits for **Share now**, ACTION is "ready" ("Photo ready: SIZE in N s. Tap Share now to open the share sheet.").
 - Cases: 2
 
 ### MSG-22.1 A single photo's Download says what it saved   [auto: phone]
@@ -735,7 +735,7 @@ An information message after a pair's **Download** or **Share** with **Together*
 - Changed: 1.10.0
 - Anchors: "Front and back", `pairSavedSize`, `#pairOutput`
 - Source: `js/app/pair.js` (`deliverPair`, `pairSavedSize`); `js/app/export.js` (`toastSaved`)
-- Ruling: R79. The message says what was exported and how (Rich): "THING ACTION: SIZE in N s." THING is "Photo", "Front and back", "Corner sheet" or "4 corner photos"; ACTION is "downloaded" or "shared". Copy reads "Photo copied (PNG)." (a pair's joined image: "Front and back copied (PNG)."). Rich, 2026-11-17: for a pair saved Separately SIZE is both files', front first ("748 × 1047 px and 771 × 1080 px"); for four corner photos it is one size and "each" ("1000 × 1000 px each"); while a refused share waits for **Share now**, ACTION is "ready" ("Photo ready: SIZE in N s. Tap Share now to open the share sheet."). The app does this since 1.10.0.
+- Ruling: R79. The message says what was exported and how (Rich): "THING ACTION: SIZE in N s." THING is "Photo", "Front and back", "Corner sheet" or "4 corner photos"; ACTION is "downloaded" or "shared". Copy reads "Photo copied (PNG)." (a pair's joined image: "Front and back copied (PNG)."). Rich, 2026-11-17: for a pair saved Separately SIZE is both files', front first ("748 × 1047 px and 771 × 1080 px"); for four corner photos it is one size and "each" ("1000 × 1000 px each"); while a refused share waits for **Share now**, ACTION is "ready" ("Photo ready: SIZE in N s. Tap Share now to open the share sheet.").
 - Cases: 1
 
 ### MSG-23.1 A pair's Together Download says so   [auto: phone]
@@ -766,7 +766,7 @@ An information message after a pair's **Download** or **Share** with **Separatel
 - Changed: 1.10.0
 - Anchors: "Front and back", `pairSavedSize`, `#pairOutput`
 - Source: `js/app/pair.js` (`deliverPair`, `pairSavedSize`); `js/app/export.js` (`toastSaved`)
-- Ruling: R79. The message says what was exported and how (Rich): "THING ACTION: SIZE in N s." THING is "Photo", "Front and back", "Corner sheet" or "4 corner photos"; ACTION is "downloaded" or "shared". Copy reads "Photo copied (PNG)." (a pair's joined image: "Front and back copied (PNG)."). Rich, 2026-11-17: for a pair saved Separately SIZE is both files', front first ("748 × 1047 px and 771 × 1080 px"); for four corner photos it is one size and "each" ("1000 × 1000 px each"); while a refused share waits for **Share now**, ACTION is "ready" ("Photo ready: SIZE in N s. Tap Share now to open the share sheet."). The app does this since 1.10.0.
+- Ruling: R79. The message says what was exported and how (Rich): "THING ACTION: SIZE in N s." THING is "Photo", "Front and back", "Corner sheet" or "4 corner photos"; ACTION is "downloaded" or "shared". Copy reads "Photo copied (PNG)." (a pair's joined image: "Front and back copied (PNG)."). Rich, 2026-11-17: for a pair saved Separately SIZE is both files', front first ("748 × 1047 px and 771 × 1080 px"); for four corner photos it is one size and "each" ("1000 × 1000 px each"); while a refused share waits for **Share now**, ACTION is "ready" ("Photo ready: SIZE in N s. Tap Share now to open the share sheet.").
 - Cases: 1
 
 ### MSG-24.1 A pair's Separately Download says so   [auto: phone]
@@ -801,7 +801,7 @@ An information message after **Download corners** or **Share corners** with **1 
 - Changed: 1.10.0
 - Anchors: "Corner sheet", `savedCorners`, `#btnCornerDownload`, `#btnCornerShare`, `CONFIG.cornerShots.upscaleTargetPx`
 - Source: `js/app/corner-shots.js` (`deliverCornerShots`, `savedCorners`); `js/app/export.js` (`toastSaved`)
-- Ruling: R79. The message says what was exported and how (Rich): "THING ACTION: SIZE in N s." THING is "Photo", "Front and back", "Corner sheet" or "4 corner photos"; ACTION is "downloaded" or "shared". Copy reads "Photo copied (PNG)." (a pair's joined image: "Front and back copied (PNG)."). Rich, 2026-11-17: for a pair saved Separately SIZE is both files', front first ("748 × 1047 px and 771 × 1080 px"); for four corner photos it is one size and "each" ("1000 × 1000 px each"); while a refused share waits for **Share now**, ACTION is "ready" ("Photo ready: SIZE in N s. Tap Share now to open the share sheet."). The app does this since 1.10.0.
+- Ruling: R79. The message says what was exported and how (Rich): "THING ACTION: SIZE in N s." THING is "Photo", "Front and back", "Corner sheet" or "4 corner photos"; ACTION is "downloaded" or "shared". Copy reads "Photo copied (PNG)." (a pair's joined image: "Front and back copied (PNG)."). Rich, 2026-11-17: for a pair saved Separately SIZE is both files', front first ("748 × 1047 px and 771 × 1080 px"); for four corner photos it is one size and "each" ("1000 × 1000 px each"); while a refused share waits for **Share now**, ACTION is "ready" ("Photo ready: SIZE in N s. Tap Share now to open the share sheet.").
 - Cases: 1
 
 ### MSG-25.1 Download corners with 1 sheet says so   [auto: phone]
@@ -834,7 +834,7 @@ An information message after **Download corners** or **Share corners** with **4 
 - Changed: 1.10.0
 - Anchors: "4 corner photos", " px each", `#btnCornerDownload`, `#btnCornerShare`, `CONFIG.cornerShots.upscaleTargetPx`
 - Source: `js/app/corner-shots.js` (`deliverCornerShots`, `savedCorners`); `js/app/export.js` (`toastSaved`)
-- Ruling: R79. The message says what was exported and how (Rich): "THING ACTION: SIZE in N s." THING is "Photo", "Front and back", "Corner sheet" or "4 corner photos"; ACTION is "downloaded" or "shared". Copy reads "Photo copied (PNG)." (a pair's joined image: "Front and back copied (PNG)."). Rich, 2026-11-17: for a pair saved Separately SIZE is both files', front first ("748 × 1047 px and 771 × 1080 px"); for four corner photos it is one size and "each" ("1000 × 1000 px each"); while a refused share waits for **Share now**, ACTION is "ready" ("Photo ready: SIZE in N s. Tap Share now to open the share sheet."). The app does this since 1.10.0.
+- Ruling: R79. The message says what was exported and how (Rich): "THING ACTION: SIZE in N s." THING is "Photo", "Front and back", "Corner sheet" or "4 corner photos"; ACTION is "downloaded" or "shared". Copy reads "Photo copied (PNG)." (a pair's joined image: "Front and back copied (PNG)."). Rich, 2026-11-17: for a pair saved Separately SIZE is both files', front first ("748 × 1047 px and 771 × 1080 px"); for four corner photos it is one size and "each" ("1000 × 1000 px each"); while a refused share waits for **Share now**, ACTION is "ready" ("Photo ready: SIZE in N s. Tap Share now to open the share sheet.").
 - Cases: 1
 
 ### MSG-26.1 Download corners with 4 photos says so   [auto: phone]
@@ -867,7 +867,7 @@ When the browser saves another format than the one chosen (Safari has no WebP en
 - Changed: 1.10.0
 - Anchors: " isn’t supported by this browser, so it was saved as ", `#exportFormat`
 - Source: `js/app/export.js` (`fallbackNote`, `toastSaved`); `js/app/core.js` (`toast`); `js/app/parts/toast.js` (`setToastLines`)
-- Ruling: R64. This message explains a result that would otherwise look like a fault, so it needs no next step. The app already does this. R99. Each sentence of a finished message is its own line, and a message of lines is never cut (Rich, 2026-11-18). The app does this since 1.10.0.
+- Ruling: R64. This message explains a result that would otherwise look like a fault, so it needs no next step. R99. Each sentence of a finished message is its own line, and a message of lines is never cut (Rich, 2026-11-18).
 - Cases: 2
 
 ### MSG-27.1 A format the browser couldn't save is named   [auto: phone]
@@ -922,7 +922,7 @@ When the browser refuses to share because the tap was too long ago (a slow expor
 - Changed: 1.10.0
 - Anchors: "Tap Share now to open the share sheet.", `pending: 'ready'`, `#btnShare`, `#btnCornerShare`
 - Source: `js/app/export.js` (`toastSaved`, `sharePending`); `js/app/corner-shots.js` (`shareCornerShots`); `js/app/core.js` (`toast`); `js/app/parts/toast.js` (`setToastLines`)
-- Ruling: R78. A message may say "Tap" on a wide screen. The app already does this. R79. The message says what was exported and how (Rich): "THING ACTION: SIZE in N s." THING is "Photo", "Front and back", "Corner sheet" or "4 corner photos"; ACTION is "downloaded" or "shared". Copy reads "Photo copied (PNG)." (a pair's joined image: "Front and back copied (PNG)."). Rich, 2026-11-17: for a pair saved Separately SIZE is both files', front first ("748 × 1047 px and 771 × 1080 px"); for four corner photos it is one size and "each" ("1000 × 1000 px each"); while a refused share waits for **Share now**, ACTION is "ready" ("Photo ready: SIZE in N s. Tap Share now to open the share sheet."). The app does this since 1.10.0. R99. Each sentence of a finished message is its own line, and a message of lines is never cut (Rich, 2026-11-18). The app does this since 1.10.0.
+- Ruling: R78. A message may say "Tap" on a wide screen. R79. The message says what was exported and how (Rich): "THING ACTION: SIZE in N s." THING is "Photo", "Front and back", "Corner sheet" or "4 corner photos"; ACTION is "downloaded" or "shared". Copy reads "Photo copied (PNG)." (a pair's joined image: "Front and back copied (PNG)."). Rich, 2026-11-17: for a pair saved Separately SIZE is both files', front first ("748 × 1047 px and 771 × 1080 px"); for four corner photos it is one size and "each" ("1000 × 1000 px each"); while a refused share waits for **Share now**, ACTION is "ready" ("Photo ready: SIZE in N s. Tap Share now to open the share sheet."). R99. Each sentence of a finished message is its own line, and a message of lines is never cut (Rich, 2026-11-18).
 - Cases: 3
 
 ### MSG-28.1 A refused share says to tap Share now   [auto: phone]
@@ -1002,7 +1002,7 @@ An information message after **Copy** puts a picture on the clipboard: "Photo co
 - Changed: 1.10.0
 - Anchors: "Photo copied (PNG).", "Front and back copied (PNG).", `#btnCopy`
 - Source: `js/app/export.js` (`runExport`); `js/app/pair.js` (`runPairExport`)
-- Ruling: R79. The message says what was exported and how (Rich): "THING ACTION: SIZE in N s." THING is "Photo", "Front and back", "Corner sheet" or "4 corner photos"; ACTION is "downloaded" or "shared". Copy reads "Photo copied (PNG)." (a pair's joined image: "Front and back copied (PNG)."). Rich, 2026-11-17: for a pair saved Separately SIZE is both files', front first ("748 × 1047 px and 771 × 1080 px"); for four corner photos it is one size and "each" ("1000 × 1000 px each"); while a refused share waits for **Share now**, ACTION is "ready" ("Photo ready: SIZE in N s. Tap Share now to open the share sheet."). The app does this since 1.10.0.
+- Ruling: R79. The message says what was exported and how (Rich): "THING ACTION: SIZE in N s." THING is "Photo", "Front and back", "Corner sheet" or "4 corner photos"; ACTION is "downloaded" or "shared". Copy reads "Photo copied (PNG)." (a pair's joined image: "Front and back copied (PNG)."). Rich, 2026-11-17: for a pair saved Separately SIZE is both files', front first ("748 × 1047 px and 771 × 1080 px"); for four corner photos it is one size and "each" ("1000 × 1000 px each"); while a refused share waits for **Share now**, ACTION is "ready" ("Photo ready: SIZE in N s. Tap Share now to open the share sheet.").
 - Cases: 2
 
 ### MSG-29.1 Copy says what it put on the clipboard   [auto: phone]
@@ -1049,7 +1049,7 @@ An error message, for 6 seconds, when **Copy** fails for a reason the app can't 
 - Changed: 1.10.0
 - Anchors: "Copy failed.", `#btnCopy`
 - Source: `js/app/export.js` (`runExport`); `js/app/pair.js` (`runPairExport`)
-- Ruling: R24. The message reads "Copy failed.", with no advice, and the error's detail always goes to the console (wording approved by Rich, tests/catalog/wording.md). The app does this since 1.10.0.
+- Ruling: R24. The message reads "Copy failed.", with no advice, and the error's detail always goes to the console (wording approved by Rich, tests/catalog/wording.md).
 - Cases: 1
 
 ### MSG-30.1 A failed Copy says "Copy failed."   [auto: phone]
@@ -1083,7 +1083,7 @@ An error message, for 6 seconds, when **Download** or **Share** fails for a reas
 - Changed: 1.10.0
 - Anchors: "Export failed.", "Encoding failed (image too large for this browser?)"
 - Source: `js/app/export.js` (`runExport`, `failureText`, `toBlob`, `exportGeometry`); `js/app/pair.js` (`exportPair`, `runPairExport`, `renderSideInto`)
-- Ruling: R24. The message reads "Export failed.", with no advice, and the error's detail always goes to the console (wording approved by Rich, tests/catalog/wording.md). The app does this since 1.10.0. R49. The six short lines stand for failures the app can't explain. A message whose fix the app knows keeps its advice ("The photo isn’t loaded after the last export. Tap Front or Back to switch sides, then switch back."). Rich, 2026-11-18: an export or corner-shots save that fails because the logo's image isn't loaded is one of these: it reads "The logo isn’t loaded. Open the Overlay step and add it again.", in place of the short line. The app does this since 1.10.0.
+- Ruling: R24. The message reads "Export failed.", with no advice, and the error's detail always goes to the console (wording approved by Rich, tests/catalog/wording.md). R49. The six short lines stand for failures the app can't explain. A message whose fix the app knows keeps its advice ("The photo isn’t loaded after the last export. Tap Front or Back to switch sides, then switch back."). Rich, 2026-11-18: an export or corner-shots save that fails because the logo's image isn't loaded is one of these: it reads "The logo isn’t loaded. Open the Overlay step and add it again.", in place of the short line.
 - Cases: 1
 
 ### MSG-31.1 A failed Download says "Export failed."   [auto: phone]
@@ -1117,7 +1117,7 @@ An error message, for 6 seconds, when the share sheet fails for any reason other
 - Changed: 1.10.0
 - Anchors: "Share failed.", `#btnShare`
 - Source: `js/app/export.js` (`shareFiles`)
-- Ruling: R24. The message reads "Share failed.", with no advice, and the error's detail always goes to the console (wording approved by Rich, tests/catalog/wording.md). The app does this since 1.10.0.
+- Ruling: R24. The message reads "Share failed.", with no advice, and the error's detail always goes to the console (wording approved by Rich, tests/catalog/wording.md).
 - Cases: 1
 
 ### MSG-32.1 A failed share says "Share failed."   [auto: phone]
@@ -1282,7 +1282,7 @@ An error message, for 6 seconds, when the edits file was saved for a photo of an
 - Changed: 1.10.0
 - Anchors: "These edits are for a ", " photo; this one is "
 - Source: `js/app/export.js` (`loadEdits`)
-- Ruling: R58. "W × H" and "N px" in every message. The app does this since 1.10.0.
+- Ruling: R58. "W × H" and "N px" in every message.
 - Cases: 1
 
 ### MSG-37.1 Edits for a photo of another size   [auto: phone]
@@ -1317,7 +1317,7 @@ When the edits file's photo name differs but the size matches, the edits are app
 - Changed: 1.10.0
 - Anchors: "”; sizes match.", "another photo"
 - Source: `js/app/export.js` (`loadEdits`, `shownEditsName`); `js/app/core.js` (`shortText`, `toast`); `js/app/parts/toast.js` (`setToastLines`)
-- Ruling: R12. One combined warning, up to three short lines (WORDING). Rich, 2026-11-18: the message stays the warning's usual 5 seconds, however many lines it has. Rich, 2026-11-18: on a phone, choosing an edits file closes Export's options sheet, so the message has the whole photo area. The app does this since 1.10.0. R48. They apply to every load: "Edits loaded." plus each line that applies. A load with no problem shows "Edits loaded." alone, as a white information message (Rich, 2026-11-17). The app does this since 1.10.0. R97. Load edits' "Saved for “NAME”; sizes match." when the edits file holds no photo name: AS-IS (Rich, 2026-11-18): NAME reads another photo, giving "Saved for “another photo”; sizes match." The app already does this.
+- Ruling: R12. One combined warning, up to three short lines (WORDING). Rich, 2026-11-18: the message stays the warning's usual 5 seconds, however many lines it has. Rich, 2026-11-18: on a phone, choosing an edits file closes Export's options sheet, so the message has the whole photo area. R48. They apply to every load: "Edits loaded." plus each line that applies. A load with no problem shows "Edits loaded." alone, as a white information message (Rich, 2026-11-17). R97. Load edits' "Saved for “NAME”; sizes match." when the edits file holds no photo name: AS-IS (Rich, 2026-11-18): NAME reads another photo, giving "Saved for “another photo”; sizes match."
 - Cases: 3
 
 ### MSG-38.1 Edits saved for a file of another name   [auto: phone]
@@ -1395,7 +1395,7 @@ When a setting in the edits file wasn't valid and fell back to its default, the 
 - Changed: 1.10.0
 - Anchors: "Reset, not valid: "
 - Source: `js/app/export.js` (`loadEdits`)
-- Ruling: R12. One combined warning, up to three short lines (WORDING). Rich, 2026-11-18: the message stays the warning's usual 5 seconds, however many lines it has. Rich, 2026-11-18: on a phone, choosing an edits file closes Export's options sheet, so the message has the whole photo area. The app does this since 1.10.0. R48. They apply to every load: "Edits loaded." plus each line that applies. A load with no problem shows "Edits loaded." alone, as a white information message (Rich, 2026-11-17). The app does this since 1.10.0.
+- Ruling: R12. One combined warning, up to three short lines (WORDING). Rich, 2026-11-18: the message stays the warning's usual 5 seconds, however many lines it has. Rich, 2026-11-18: on a phone, choosing an edits file closes Export's options sheet, so the message has the whole photo area. R48. They apply to every load: "Edits loaded." plus each line that applies. A load with no problem shows "Edits loaded." alone, as a white information message (Rich, 2026-11-17).
 - Cases: 1
 
 ### MSG-39.1 Settings in the edits file that were reset   [auto: phone]
@@ -1430,7 +1430,7 @@ When the logo inside the edits file can't be used, the edits are applied without
 - Changed: 1.10.0
 - Anchors: "Logo left out; it couldn’t be read."
 - Source: `js/app/export.js` (`loadEdits`); `js/app/overlay.js` (`overlayFromEdits`)
-- Ruling: R12. One combined warning, up to three short lines (WORDING). Rich, 2026-11-18: the message stays the warning's usual 5 seconds, however many lines it has. Rich, 2026-11-18: on a phone, choosing an edits file closes Export's options sheet, so the message has the whole photo area. The app does this since 1.10.0. R48. They apply to every load: "Edits loaded." plus each line that applies. A load with no problem shows "Edits loaded." alone, as a white information message (Rich, 2026-11-17). The app does this since 1.10.0. R59. Messages say "logo"; R12's line becomes "Logo left out; it couldn’t be read." Button names are not touched. The app does this since 1.10.0.
+- Ruling: R12. One combined warning, up to three short lines (WORDING). Rich, 2026-11-18: the message stays the warning's usual 5 seconds, however many lines it has. Rich, 2026-11-18: on a phone, choosing an edits file closes Export's options sheet, so the message has the whole photo area. R48. They apply to every load: "Edits loaded." plus each line that applies. A load with no problem shows "Edits loaded." alone, as a white information message (Rich, 2026-11-17). R59. Messages say "logo"; R12's line becomes "Logo left out; it couldn’t be read." Button names are not touched.
 - Cases: 1
 
 ### MSG-40.1 A logo in the edits file that can't be read   [auto: phone]
@@ -1494,7 +1494,7 @@ A warning, for 5 seconds, when **Copy CONFIG** can't reach the clipboard and pri
 - Changed: 1.10.0
 - Anchors: "Clipboard blocked. CONFIG printed to the console.", `#debugCopy`
 - Source: `js/app/debug-panel.js` (`buildDebugPanel`)
-- Ruling: R60. The blocked-clipboard message is two sentences: "Clipboard blocked. CONFIG printed to the console." The app does this since 1.10.0.
+- Ruling: R60. The blocked-clipboard message is two sentences: "Clipboard blocked. CONFIG printed to the console."
 - Cases: 1
 
 ### MSG-42.1 Copy CONFIG with the clipboard blocked   [auto: desktop]
@@ -1527,7 +1527,7 @@ A warning, for 5 seconds, when a logo is added but the browser won't store it fo
 - Changed: 1.10.0
 - Anchors: "This logo works on this photo, but it can’t be saved in this browser."
 - Source: `js/app/overlay.js` (`saveToBrowser`)
-- Ruling: R59. Messages say "logo" where they said "overlay"; button names are not touched. The app does this since 1.10.0. R64. This message explains a result that would otherwise look like a fault, so it needs no next step. The app already does this.
+- Ruling: R59. Messages say "logo" where they said "overlay"; button names are not touched. R64. This message explains a result that would otherwise look like a fault, so it needs no next step.
 - Cases: 1
 
 ### MSG-43.1 A logo the browser won't keep   [auto: phone]
@@ -1559,7 +1559,7 @@ An information message while the other side of a pair is decoded after a tap on 
 - Changed: none
 - Anchors: "Opening the ", `#sideSwitch`
 - Source: `js/app/pair.js` (`switchSide`)
-- Ruling: R75. A busy line is allowed while the app works, and all three wordings stay ("Loading…", "Opening the front…", "Detecting…"). The app already does this.
+- Ruling: R75. A busy line is allowed while the app works, and all three wordings stay ("Loading…", "Opening the front…", "Detecting…").
 - Cases: 1
 
 ### MSG-44.1 "Opening the front…" while the front opens   [auto: phone]
@@ -1592,7 +1592,7 @@ An information message after **Keep front** or **Keep back** in the Unpair quest
 - Changed: 1.10.0
 - Anchors: "Unpaired. The ", " is a single photo now.", `#btnUnpair`
 - Source: `js/app/pair.js` (`unpair`)
-- Ruling: R25. The kept side's photo is stored before the message shows, so a reload at that moment resumes the right photo. The app does this since 1.10.0.
+- Ruling: R25. The kept side's photo is stored before the message shows, so a reload at that moment resumes the right photo.
 - Cases: 1
 
 ### MSG-45.1 Unpair says which side is kept   [auto: phone]
@@ -1622,7 +1622,7 @@ A warning, for 5 seconds, when a photo arrives (picker, drop or paste) while an 
 - Changed: 1.10.0
 - Anchors: "Wait for the export to finish, then open the photo.", "Wait for the other side to open, then open the photo."
 - Source: `js/app/pair.js` (`receivePhoto`)
-- Ruling: R13. During a side switch the warning reads "Wait for the other side to open, then open the photo."; during an export the wording stays (wording approved by Rich, tests/catalog/wording.md). The app does this since 1.10.0.
+- Ruling: R13. During a side switch the warning reads "Wait for the other side to open, then open the photo."; during an export the wording stays (wording approved by Rich, tests/catalog/wording.md).
 - Cases: 2
 
 ### MSG-46.1 A photo opened during an export is refused   [auto: phone]
@@ -1675,7 +1675,7 @@ A warning, for 8 seconds, when the open side's photo can't be decoded again afte
 - Changed: 1.10.0
 - Anchors: "The photo isn’t loaded after the last export. ", "Tap Front or Back to switch sides, then switch back."
 - Source: `js/app/pair.js` (`runPairExport`, `reloadOpenPhoto`); `js/app/export.js` (`renderWarped`, `adviceError`, `failureText`)
-- Ruling: R78. A message may say "Tap" on a wide screen. The app already does this. R49. The six short lines stand for failures the app can't explain. A message whose fix the app knows keeps its advice ("The photo isn’t loaded after the last export. Tap Front or Back to switch sides, then switch back."). Rich, 2026-11-18: an export or corner-shots save that fails because the logo's image isn't loaded is one of these: it reads "The logo isn’t loaded. Open the Overlay step and add it again.", in place of the short line. The app does this since 1.10.0.
+- Ruling: R78. A message may say "Tap" on a wide screen. R49. The six short lines stand for failures the app can't explain. A message whose fix the app knows keeps its advice ("The photo isn’t loaded after the last export. Tap Front or Back to switch sides, then switch back."). Rich, 2026-11-18: an export or corner-shots save that fails because the logo's image isn't loaded is one of these: it reads "The logo isn’t loaded. Open the Overlay step and add it again.", in place of the short line.
 - Cases: 1
 
 ### MSG-47.1 The photo isn't loaded after a pair's export   [auto: phone]
@@ -1710,7 +1710,7 @@ A warning, for 6 seconds, after **Resume** when the stored pair or its other pho
 - Changed: 1.10.0
 - Anchors: "The saved pair wasn’t valid, so it was reset. ", "This photo resumed on its own."
 - Source: `js/app/pair.js` (`restorePair`, `finishResume`), `js/app/state.js` (`openFile`), `js/app/start-screen.js` (`resumeSession`)
-- Ruling: R100. Resuming a pair whose two sides both have a saved size that no longer matches: only "Full edit history could not be restored, your photo has been opened fresh." shows. One rule covers every case: the pair-reset message shows only when the open photo came back with its edits; otherwise the message for what happened to the photo stands alone (the opened-fresh warning, or the read error). When only the open side opens fresh and the other side is fine, the pair is kept (AS-IS). Its cases are PAIR-42.3 to PAIR-42.9. The app does this since 1.10.0.
+- Ruling: R100. Resuming a pair whose two sides both have a saved size that no longer matches: only "Full edit history could not be restored, your photo has been opened fresh." shows. One rule covers every case: the pair-reset message shows only when the open photo came back with its edits; otherwise the message for what happened to the photo stands alone (the opened-fresh warning, or the read error). When only the open side opens fresh and the other side is fine, the pair is kept (AS-IS). Its cases are PAIR-42.3 to PAIR-42.9.
 - Cases: 1
 
 ### MSG-48.1 A saved pair that couldn't be rebuilt   [auto: phone]
@@ -1742,7 +1742,7 @@ An error message, for 6 seconds, when corner shots can't be rendered or saved fo
 - Changed: 1.10.0
 - Anchors: "Corner shots failed."
 - Source: `js/app/corner-shots.js` (`renderAndSave`)
-- Ruling: R24. The message reads "Corner shots failed.", with no advice, and the error's detail always goes to the console (wording approved by Rich, tests/catalog/wording.md). The app does this since 1.10.0.
+- Ruling: R24. The message reads "Corner shots failed.", with no advice, and the error's detail always goes to the console (wording approved by Rich, tests/catalog/wording.md).
 - Cases: 1
 
 ### MSG-50.1 Failed corner shots say "Corner shots failed."   [auto: phone]
@@ -1865,7 +1865,7 @@ For the engine's remaining faults ("Corners are missing or invalid.", "Could not
 - Changed: 1.10.0
 - Anchors: "Fix the corners first.", "Corners are missing or invalid.", "Could not solve the perspective for these corners.", "Crop is empty.", "Transform is not invertible."
 - Source: `js/app/perspective.js` (`perspectiveStatus`, `faultText`, `logGeometryNote`); `js/engine.js` (`Quad.validate`, `computeGeometry`)
-- Ruling: R81. The screen shows "Fix the corners in Perspective first." (on Perspective itself, "Fix the corners first.", R82) in place of the engine's words, which go to the console. The app does this since 1.10.0.
+- Ruling: R81. The screen shows "Fix the corners in Perspective first." (on Perspective itself, "Fix the corners first.", R82) in place of the engine's words, which go to the console.
 - Cases: 1
 
 ### MSG-54.1 The engine's other corner faults   [auto: phone]
@@ -1900,7 +1900,7 @@ While a detection runs, the row above Perspective's controls reads "Detecting…
 - Changed: none
 - Anchors: "Detecting…", `#perspectiveStatus`
 - Source: `js/app/state.js` (`runDetect`); `js/app/perspective.js` (`perspectiveStatus`)
-- Ruling: R75. A busy line is allowed while the app works, and all three wordings stay ("Loading…", "Opening the front…", "Detecting…"). The app already does this.
+- Ruling: R75. A busy line is allowed while the app works, and all three wordings stay ("Loading…", "Opening the front…", "Detecting…").
 - Cases: 1
 
 ### MSG-55.1 "Detecting…" while a search runs   [auto: phone]
@@ -1930,7 +1930,7 @@ When the detected card in use scores under 50% confidence, the row above Perspec
 - Changed: 1.10.0
 - Anchors: "Low confidence (", "%). Check the corners.", `CONFIG.detect.minConfidence`
 - Source: `js/app/perspective.js` (`perspectiveStatus`, `syncPerspectiveReadouts`); `js/app/state.js` (`noteDetectedCorners`)
-- Ruling: R7. The warning clears after the first corner move, by drag or nudge. Once a move has cleared the message it stays away until detection runs again, even if Undo puts the corners back. The app does this since 1.10.0.
+- Ruling: R7. The warning clears after the first corner move, by drag or nudge. Once a move has cleared the message it stays away until detection runs again, even if Undo puts the corners back.
 - Cases: 1
 
 ### MSG-56.1 Low confidence   [auto: phone]
@@ -1959,7 +1959,7 @@ After a detection run finds no card, the row above Perspective's controls reads 
 - Changed: 1.10.0
 - Anchors: "Nothing detected. Drag the corners into place.", `#perspectiveStatus`
 - Source: `js/app/perspective.js` (`perspectiveStatus`); `js/app/state.js` (`runDetect`, `noteDetectedCorners`)
-- Ruling: R7. The warning clears after the first corner move, by drag or nudge. Once a move has cleared the message it stays away until detection runs again, even if Undo puts the corners back. The app does this since 1.10.0. R77. When a search the user started finds no card, only the line above the controls says so ("Nothing detected. Drag the corners into place."); the pop-up goes. The app does this since 1.10.0.
+- Ruling: R7. The warning clears after the first corner move, by drag or nudge. Once a move has cleared the message it stays away until detection runs again, even if Undo puts the corners back. R77. When a search the user started finds no card, only the line above the controls says so ("Nothing detected. Drag the corners into place."); the pop-up goes.
 - Cases: 3
 
 ### MSG-57.1 Nothing detected   [auto: phone]
@@ -2028,7 +2028,7 @@ When the perspective-corrected frame would be larger than the 12000 px cap, the 
 - Changed: 1.10.0
 - Anchors: "Corrected frame clamped to ", " px on the long side.", `CONFIG.maxOutputPx`
 - Source: `js/app/perspective.js` (`logGeometryNote`, `perspectiveStatus`)
-- Ruling: R76. The line goes; the fact goes to the console. The app does this since 1.10.0.
+- Ruling: R76. The line goes; the fact goes to the console.
 - Cases: 1
 
 ### MSG-58.1 A corrected frame over the cap is noted in the console only   [auto: phone]
@@ -2087,7 +2087,7 @@ On Overlay, when the logo file is larger than the limit, the row above the contr
 - Changed: 1.10.0
 - Anchors: " MB. The logo limit is ", `#overlayStatus`, `CONFIG.overlay.maxBytes`
 - Source: `js/app/overlay.js` (`addOverlayFile`, `logoLimitText`, `setMessage`, `syncOverlay`)
-- Ruling: R59. Messages say "logo" where they said "overlay"; button names are not touched. The app does this since 1.10.0. R83. Rich, 2026-11-18: a limit under 1 MB reads in KB ("up to 64 KB."), and one of 1 MB or more in MB with at most one decimal ("5 MB", "1.5 MB"), in the hint and in the too-big refusal alike. The app does this since 1.10.0.
+- Ruling: R59. Messages say "logo" where they said "overlay"; button names are not touched. R83. Rich, 2026-11-18: a limit under 1 MB reads in KB ("up to 64 KB."), and one of 1 MB or more in MB with at most one decimal ("5 MB", "1.5 MB"), in the hint and in the too-big refusal alike.
 - Cases: 1
 
 ### MSG-60.1 A logo file over the size limit   [auto: phone]
@@ -2369,7 +2369,7 @@ On Overlay with no logo placed and no file error, the row above the controls rea
 - Changed: 1.10.0
 - Anchors: "Add a logo or watermark: PNG, WebP, JPG or SVG, up to ", `#overlayHintLine`, `CONFIG.overlay.maxBytes`
 - Source: `js/app/overlay.js` (`overlayHint`, `logoLimitText`, `buildOverlayControls`, `syncOverlay`)
-- Ruling: R11. With invalid corners, **Add logo**, **Use saved overlay** and **Replace logo** are dimmed and this row reads "Fix the corners in Perspective first." The app does this since 1.10.0. R83. The hint gives the logo size limit in force, which a link can lower. Rich, 2026-11-18: a limit under 1 MB reads in KB ("up to 64 KB."), and one of 1 MB or more in MB with at most one decimal ("5 MB", "1.5 MB"), in the hint and in the too-big refusal alike. The app does this since 1.10.0.
+- Ruling: R11. With invalid corners, **Add logo**, **Use saved overlay** and **Replace logo** are dimmed and this row reads "Fix the corners in Perspective first." R83. The hint gives the logo size limit in force, which a link can lower. Rich, 2026-11-18: a limit under 1 MB reads in KB ("up to 64 KB."), and one of 1 MB or more in MB with at most one decimal ("5 MB", "1.5 MB"), in the hint and in the too-big refusal alike.
 - Cases: 1
 
 ### MSG-70.1 Overlay's hint with no logo placed   [auto: phone]
@@ -2427,7 +2427,7 @@ Under Export's size line, with an amber warning mark, when the output (or a pair
 - Changed: 1.10.0
 - Anchors: "Scaled down to fit the ", " is scaled down to fit the ", "Both sides are scaled down to fit the ", "Both sides are scaled down to fit the size limits.", " MP limit.", " px limit.", `#exportMessage`, `CONFIG.maxOutputArea`, `CONFIG.maxOutputPx`
 - Source: `js/app/export-controls.js` (`exportNotes`, `clampNote`, `limitWords`, `limitMegapixels`, `syncExportReadouts`); `js/app/pair.js` (`pairReadout`, `togetherLayout`); `js/engine.js` (`outputSize`, `pairLayout`, `tighterClamp`)
-- Ruling: R14 and R15. The note reads "Scaled down to fit the 16.7 MP limit." (16.7 MP, rounded down). For a pair saved Separately it shows when either side is scaled down, and names the side when it is not the one on screen: "The front is scaled down to fit the 16.7 MP limit." (or "The back…"), or "Both sides are scaled down to fit the 16.7 MP limit." (wording approved by Rich, tests/catalog/wording.md). The app does this since 1.10.0. R64. This message explains a result that would otherwise look like a fault, so it needs no next step. The app already does this. R47. The note gives the limit in force: 1 MP under `?maxOutputArea=1000000`, 16.7 MP normally. The app does this since 1.10.0. R102. The note names the limit that applied, "Scaled down to fit the 12000 px limit." with the long-side limit in force; the pair forms follow. For a pair saved Separately whose two sides were scaled down by different limits, the note reads "Both sides are scaled down to fit the size limits." Where the two limits tie exactly, the area limit is named (wording approved by Rich, tests/catalog/wording.md). The app does this since 1.10.0.
+- Ruling: R14 and R15. The note reads "Scaled down to fit the 16.7 MP limit." (16.7 MP, rounded down). For a pair saved Separately it shows when either side is scaled down, and names the side when it is not the one on screen: "The front is scaled down to fit the 16.7 MP limit." (or "The back…"), or "Both sides are scaled down to fit the 16.7 MP limit." (wording approved by Rich, tests/catalog/wording.md). R64. This message explains a result that would otherwise look like a fault, so it needs no next step. R47. The note gives the limit in force: 1 MP under `?maxOutputArea=1000000`, 16.7 MP normally. R102. The note names the limit that applied, "Scaled down to fit the 12000 px limit." with the long-side limit in force; the pair forms follow. For a pair saved Separately whose two sides were scaled down by different limits, the note reads "Both sides are scaled down to fit the size limits." Where the two limits tie exactly, the area limit is named (wording approved by Rich, tests/catalog/wording.md).
 - Cases: 10
 
 ### MSG-72.1 The canvas-limit note says 16.7 MP   [auto: phone]
@@ -2626,7 +2626,7 @@ Under Export's size line, with an amber warning mark, when Format is **JPEG** an
 - Changed: none
 - Anchors: "JPEG has no transparency; empty areas will be white.", `#exportMessage`, `#exportFormat`
 - Source: `js/app/export-controls.js` (`exportNotes`, `syncExportReadouts`)
-- Ruling: R16. **Copy** with JPEG and a Transparent fill copies a PNG with white corners, as this note and **Download** say. The app already does this.
+- Ruling: R16. **Copy** with JPEG and a Transparent fill copies a PNG with white corners, as this note and **Download** say.
 - Cases: 1
 
 ### MSG-73.1 Export's JPEG transparency note   [auto: phone]
@@ -2657,7 +2657,7 @@ In the Corner shots sheet, when the corner shots can't be made for a card whose 
 - Changed: 1.10.0
 - Anchors: "the card is too small", "fix the corners in Perspective first", `#cornerReadout`, `#btnCornerShare`, `#btnCornerDownload`
 - Source: `js/app/corner-shots.js` (`readout`, `syncCornerShots`, `currentShots`); `js/engine.js` (`cornerShots`)
-- Ruling: R20. Both save buttons are dimmed, and the size line ends "· the card is too small" when that is the reason, "· fix the corners in Perspective first" for any other (wording approved by Rich, tests/catalog/wording.md). The app does this since 1.10.0.
+- Ruling: R20. Both save buttons are dimmed, and the size line ends "· the card is too small" when that is the reason, "· fix the corners in Perspective first" for any other (wording approved by Rich, tests/catalog/wording.md).
 - Cases: 2
 
 ### MSG-74.1 Corner shots that can't be made give the real reason   [auto: phone]
@@ -2763,7 +2763,7 @@ For a pair with **Separately** chosen, the question box's text names only the si
 - Changed: 1.10.0
 - Anchors: "The front is ", " px and the back ", " px at the photo’s resolution.", `#pairPrompt`
 - Source: `js/app/pair.js` (`pairUpscaleOffer`, `separatelyUpscaleText`, `exportPair`); `js/app/export.js` (`askUpscale`, `isUpscaleBigger`)
-- Ruling: R50. The question names only the side **Yes** would upscale ("The front is W × H px at the photo’s resolution.", approved wording, tests/catalog/wording.md); both only when both are under the size. The app does this since 1.10.0.
+- Ruling: R50. The question names only the side **Yes** would upscale ("The front is W × H px at the photo’s resolution.", approved wording, tests/catalog/wording.md); both only when both are under the size.
 - Cases: 2
 
 ### MSG-77.1 The Upscale question for a pair saved Separately   [auto: phone]
@@ -2878,7 +2878,7 @@ Open, drop or paste while a pair is open asks, in the question box, "New photo" 
 - Changed: none
 - Anchors: "End the pair, or replace the side you’re on?", "Replace ", `#pairPrompt`, `#btnPromptSecond`
 - Source: `js/app/pair.js` (`receivePhoto`, `showPrompt`)
-- Ruling: R65. The New photo question's title and its first button both read **New photo**. The app already does this.
+- Ruling: R65. The New photo question's title and its first button both read **New photo**.
 - Cases: 1
 
 ### MSG-80.1 The New photo question box   [auto: phone]
@@ -2908,7 +2908,7 @@ When the corners are invalid, "Fix the corners in Perspective first." is drawn i
 - Changed: 1.10.0
 - Anchors: "Fix the corners in Perspective first.", "Fix the corners first."
 - Source: `js/app/view.js` (`draw`, `fixCornersWords`, `drawMessage`)
-- Ruling: R82. On Perspective itself the words read "Fix the corners first." (approved wording, tests/catalog/wording.md); elsewhere they stay "Fix the corners in Perspective first." The app does this since 1.10.0.
+- Ruling: R82. On Perspective itself the words read "Fix the corners first." (approved wording, tests/catalog/wording.md); elsewhere they stay "Fix the corners in Perspective first."
 - Cases: 1
 
 ### MSG-81.1 "Fix the corners in Perspective first." on the photo, for a person to judge   [eye]
@@ -2939,7 +2939,7 @@ On Export for a pair, when a side's corners are invalid, the size line under the
 - Changed: 1.10.0
 - Anchors: "Fix the corners of both sides in Perspective first.", "’s corners in Perspective first."
 - Source: `js/app/pair.js` (`pairFixWords`); `js/app/view.js` (`drawTogether`, `fixCornersWords`, `drawMessage`); `js/app/export-controls.js` (`syncExportReadouts`, `syncSaveButtons`)
-- Ruling: R26. With the waiting side's corners invalid, Export's size line reads "Fix the back’s corners in Perspective first." (or "Fix the front’s corners…") and **Share**, **Download** and **Copy** are dimmed (wording approved by Rich, tests/catalog/wording.md). The app does this since 1.10.0. R98. The photo area names the side too, "Fix the back’s corners in Perspective first." (or the front’s); "Fix the corners of both sides in Perspective first." only when both sides' corners are invalid. With a pair open on Export, the line under the photo names the side to fix in the same words whichever side is open ("Fix the back’s corners in Perspective first.", the front’s, or "Fix the corners of both sides in Perspective first."), so the photo area and the line always say the same (wording approved by Rich, tests/catalog/wording.md). The app does this since 1.10.0.
+- Ruling: R26. With the waiting side's corners invalid, Export's size line reads "Fix the back’s corners in Perspective first." (or "Fix the front’s corners…") and **Share**, **Download** and **Copy** are dimmed (wording approved by Rich, tests/catalog/wording.md). R98. The photo area names the side too, "Fix the back’s corners in Perspective first." (or the front’s); "Fix the corners of both sides in Perspective first." only when both sides' corners are invalid. With a pair open on Export, the line under the photo names the side to fix in the same words whichever side is open ("Fix the back’s corners in Perspective first.", the front’s, or "Fix the corners of both sides in Perspective first."), so the photo area and the line always say the same (wording approved by Rich, tests/catalog/wording.md).
 - Cases: 5
 
 ### MSG-82.1 The words in place of the joined image, for a person to judge   [eye]
@@ -3145,7 +3145,7 @@ Levels' sheet, titled "Levels tips" on a phone, is its tips: three paragraphs on
 - Changed: 1.10.0
 - Anchors: `#levelsSheet`, "Levels tips", "Hold the photo to compare with no levels. Clear, then Apply, removes levels."
 - Source: `js/app/levels.js` (`buildLevelsSheet`)
-- Ruling: R74. On a wide screen Levels shows one heading, "Tips and keys", holding the tips then the keys. The app does this since 1.10.0.
+- Ruling: R74. On a wide screen Levels shows one heading, "Tips and keys", holding the tips then the keys.
 - Cases: 1
 
 ### MSG-86.1 Levels' tips   [auto: phone]
@@ -3203,7 +3203,7 @@ On a fail, record: the row number, what you saw instead, a screenshot.
 - Changed: 1.10.0
 - Anchors: `#exportTips`, "Share’s Save Image puts the photo in Photos.", "Next card shows once these edits are exported."
 - Source: `js/app/export-controls.js` (`buildExportControls`); `js/app/parts/sheet.js` (`buildTipsRow`, `buildTipHint`)
-- Ruling: R62. The Next card tip need not mention the wait while **Share now** is pending. The app already does this. R61. Export's last tip, which nearly repeats the hint under **Save edits** and **Load edits**, goes; the hint stays. The app does this since 1.10.0.
+- Ruling: R62. The Next card tip need not mention the wait while **Share now** is pending. R61. Export's last tip, which nearly repeats the hint under **Save edits** and **Load edits**, goes; the hint stays.
 - Cases: 1
 
 ### MSG-88.1 Export's tips   [auto: phone]
@@ -3234,7 +3234,7 @@ The Corner shots sheet says "Close-ups of the card’s four corners, at the phot
 - Changed: none
 - Anchors: "Close-ups of the card’s four corners", "A small JSON file. Re-open the same photo, load it, and the export is identical.", `#editsPairHint`
 - Source: `js/app/corner-shots.js` (`buildCornerShotsControls`); `js/app/export-controls.js` (`buildEditsGroup`); `js/app/pair.js` (`syncPair`)
-- Ruling: R61. The hint under **Save edits** and **Load edits** stays; Export's last tip, which nearly repeats it, goes. The app does this since 1.10.0.
+- Ruling: R61. The hint under **Save edits** and **Load edits** stays; Export's last tip, which nearly repeats it, goes.
 - Cases: 3
 
 ### MSG-89.1 The Corner shots sheet's hint   [auto: phone]
@@ -3294,7 +3294,7 @@ Under the heading "Tips and keys", each step except Export adds one paragraph of
 - Changed: none
 - Anchors: `.sheet-keys`, "Tips and keys", "F fits; 1 to 6 change step.", "Shift keeps the aspect in Free."
 - Source: `js/app/parts/sheet.js` (`buildTipsRow`); `js/app/levels.js` (`buildLevelsSheet`); `js/app/perspective.js` (`buildPerspectiveSheet`); `js/app/overlay.js` (`buildOverlayControls`)
-- Ruling: R54. The help line needn't say the photo needs the focus first. R68. Perspective's help may say "arrows" for the on-screen pad and for the keys. The app already does this.
+- Ruling: R54. The help line needn't say the photo needs the focus first. R68. Perspective's help may say "arrows" for the on-screen pad and for the keys.
 - Cases: 1
 
 ### MSG-90.1 Keyboard help on a wide screen   [auto: desktop]
@@ -3326,7 +3326,7 @@ Every control without visible text has a name a screen reader announces: **Open 
 - Changed: none
 - Anchors: `#btnOpen`, `#btnFit`, "Fit to screen (F)", "Redo (Shift+Ctrl/Cmd+Z)"
 - Source: `js/app/parts/top-bar.js` (`buildTopBar`, `buildIconButton`); `js/app/parts/adjustment-line.js` (`buildControlArea`); `js/app/parts/sheet.js` (`buildSheet`); `js/app/perspective.js` (`buildNudgeRow`); `js/app/corner-shots.js` (`buildThumbnails`); `js/app/debug-panel.js` (`buildDebugPanel`)
-- Ruling: R66. **Redo**'s tooltip names only Shift+Ctrl/Cmd+Z. The app already does this.
+- Ruling: R66. **Redo**'s tooltip names only Shift+Ctrl/Cmd+Z.
 - Cases: 4
 
 ### MSG-91.1 Controls without words have names for screen readers   [auto: phone]
@@ -3488,7 +3488,7 @@ An information message when **Load edits** has applied a file with nothing wrong
 - Changed: none
 - Anchors: "Edits loaded."
 - Source: `js/app/export.js` (`loadEdits`)
-- Ruling: R48. They apply to every load: "Edits loaded." plus each line that applies. A load with no problem shows "Edits loaded." alone, as a white information message (Rich, 2026-11-17). The app does this since 1.10.0.
+- Ruling: R48. They apply to every load: "Edits loaded." plus each line that applies. A load with no problem shows "Edits loaded." alone, as a white information message (Rich, 2026-11-17).
 - Cases: 1
 
 ### MSG-93.1 A loaded edits file says so   [auto: phone]
@@ -3523,7 +3523,7 @@ An error message, for 6 seconds, when **Download**, **Share** or **Copy** can't 
 - Changed: none
 - Anchors: "The logo isn’t loaded. Open the Overlay step and add it again.", `adviceError`, `failureText`
 - Source: `js/app/overlay.js` (`compositeOverlay`); `js/app/export.js` (`adviceError`, `failureText`, `runExport`); `js/app/pair.js` (`runPairExport`)
-- Ruling: R49. The six short lines stand for failures the app can't explain. A message whose fix the app knows keeps its advice ("The photo isn’t loaded after the last export. Tap Front or Back to switch sides, then switch back."). Rich, 2026-11-18: an export or corner-shots save that fails because the logo's image isn't loaded is one of these: it reads "The logo isn’t loaded. Open the Overlay step and add it again.", in place of the short line. The app does this since 1.10.0.
+- Ruling: R49. The six short lines stand for failures the app can't explain. A message whose fix the app knows keeps its advice ("The photo isn’t loaded after the last export. Tap Front or Back to switch sides, then switch back."). Rich, 2026-11-18: an export or corner-shots save that fails because the logo's image isn't loaded is one of these: it reads "The logo isn’t loaded. Open the Overlay step and add it again.", in place of the short line.
 - Cases: 1
 
 ### MSG-94.1 An export whose logo isn't loaded says how to get it back   [auto: phone]

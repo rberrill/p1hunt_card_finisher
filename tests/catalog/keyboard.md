@@ -13,7 +13,7 @@ Ctrl+Z (Cmd+Z on a Mac) undoes the last edit, as **Undo** does. While an export 
 - Changed: 1.10.0
 - Anchors: `CONFIG.keys.undo`, `#btnUndo`, `"Undo (Ctrl/Cmd+Z)"`
 - Source: `js/app/input.js` (`onKeyDown`, `keyMatches`), `js/app/state.js` (`undo`)
-- Ruling: R32. The undo and redo keys do nothing while an export is running. The app does this since 1.10.0.
+- Ruling: R32. The undo and redo keys do nothing while an export is running.
 - Cases: 2
 
 ### KEY-01.1 Ctrl+Z undoes the last edit   [auto: desktop]
@@ -65,7 +65,7 @@ Shift+Ctrl+Z (Shift+Cmd+Z on a Mac), or Ctrl+Y (Cmd+Y), redoes, as **Redo** does
 - Changed: 1.10.0
 - Anchors: `CONFIG.keys.redo`, `CONFIG.keys.redoAlt`, `#btnRedo`, `"Redo (Shift+Ctrl/Cmd+Z)"`
 - Source: `js/app/input.js` (`onKeyDown`, `keyMatches`), `js/app/state.js` (`redo`)
-- Ruling: R32. The undo and redo keys do nothing while an export is running. The app does this since 1.10.0. R66. **Redo**'s tooltip names only Shift+Ctrl/Cmd+Z. The app already does this.
+- Ruling: R32. The undo and redo keys do nothing while an export is running. R66. **Redo**'s tooltip names only Shift+Ctrl/Cmd+Z.
 - Cases: 2
 
 ### KEY-02.1 Shift+Ctrl+Z and Ctrl+Y redo   [auto: desktop]
@@ -322,7 +322,7 @@ On the Levels step, holding C shows the photo without levels, with the **Before 
 - Changed: 1.10.0
 - Anchors: `key:C`, `CONFIG.keys.compare`, `"Before levels"`
 - Source: `js/app/input.js` (`onPhotoKey`), `js/app/main.js` (`bindWindowEvents`), `js/app/levels.js` (`setCompare`, `hasLevelsToCompare`)
-- Ruling: R9. C compares only while the photo on screen shows levels: with no draft and no applied levels, or with levels applied and **Clear** tapped but not applied, it does nothing. The app does this since 1.10.0.
+- Ruling: R9. C compares only while the photo on screen shows levels: with no draft and no applied levels, or with levels applied and **Clear** tapped but not applied, it does nothing.
 - Cases: 2
 
 ### KEY-07.1 Holding C on Levels shows the photo before levels   [auto: desktop]
@@ -371,7 +371,7 @@ On Perspective, while the photo has the keyboard focus, Tab and Shift+Tab step t
 - Changed: 1.10.0
 - Anchors: `key:Tab`, `#view`, `.is-keyboard-focus`
 - Source: `js/app/input.js` (`onPhotoKey`, `stepHandleByTab`, `onCanvasFocus`)
-- Ruling: R2. While Preview is on, the keys do nothing to the handles. The app does this since 1.10.0. R54. Tab or Shift+Tab into the photo keeps the handle selected before, and the keyboard help needn't say the photo needs the focus first. The app already does this.
+- Ruling: R2. While Preview is on, the keys do nothing to the handles. R54. Tab or Shift+Tab into the photo keeps the handle selected before, and the keyboard help needn't say the photo needs the focus first.
 - Cases: 3
 
 ### KEY-08.1 Tab steps through the eight handles once the photo has the focus   [auto: desktop]
@@ -448,7 +448,7 @@ The photo shows a 2 px white ring when the keyboard brought focus to it, and non
 - Changed: none
 - Anchors: `#view`, `.is-keyboard-focus`
 - Source: `js/app/input.js` (`onPointerDown`, `stepHandleByTab`), `css/app.css` (`#view:focus-visible`)
-- Ruling: R41. After Tab puts the ring on the photo, a click on the photo leaves the ring, which means the keyboard is acting on the photo. The app already does this.
+- Ruling: R41. After Tab puts the ring on the photo, a click on the photo leaves the ring, which means the keyboard is acting on the photo.
 - Cases: 2
 
 ### KEY-09.1 The photo shows a white ring when the keyboard brings the focus, not a click   [auto: desktop, webkit]
@@ -499,7 +499,7 @@ On Perspective, the arrow keys move the selected handle by 1 photo pixel, or 10 
 - Changed: 1.10.0
 - Anchors: `key:ArrowLeft`, `key:ArrowUp`, `CONFIG.keys.nudge`, `CONFIG.keys.nudgeShift`
 - Source: `js/app/input.js` (`onPhotoKey`, `moveHandleBy`)
-- Ruling: R2. While Preview is on, the keys do nothing to the handles. The app does this since 1.10.0. R67. An arrow key moves a corner 1 photo pixel (10 with Shift) with no magnifier; the on-screen arrows move it 1 screen pixel and show the magnifier. The app already does this.
+- Ruling: R2. While Preview is on, the keys do nothing to the handles. R67. An arrow key moves a corner 1 photo pixel (10 with Shift) with no magnifier; the on-screen arrows move it 1 screen pixel and show the magnifier.
 - Cases: 2
 
 ### KEY-10.1 The arrow keys move the selected handle; a side moves straight; one undo step   [auto: desktop]
@@ -685,7 +685,7 @@ On the phone layout, Escape closes an open options sheet.
 - Changed: none
 - Anchors: `key:Escape`, `.sheet-layer`
 - Source: `js/app/input.js` (`onKeyDown`), `js/app/shell.js` (`closeSheets`)
-- Ruling: R69. Escape closes a phone sheet and nothing else: not **Tap to find card**, not a Levels pick. The app already does this.
+- Ruling: R69. Escape closes a phone sheet and nothing else: not **Tap to find card**, not a Levels pick.
 - Cases: 1
 
 ### KEY-15.1 In the phone layout, Escape closes an options sheet but leaves a pick armed   [auto: phone]

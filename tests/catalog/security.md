@@ -177,7 +177,7 @@ When **Load edits** reads a file, every field is checked; a malformed field is r
 - Changed: 1.10.0
 - Anchors: `#btnLoadEdits`, `"Reset, not valid: "`
 - Source: `js/app/export.js` (`loadEdits`), `js/app/state.js` (`cleanState`), `js/engine.js` (`sanitizeState`)
-- Ruling: R12. One combined warning, up to three short lines (WORDING). Rich, 2026-11-18: the message stays the warning's usual 5 seconds, however many lines it has. Rich, 2026-11-18: on a phone, choosing an edits file closes Export's options sheet, so the message has the whole photo area. The app does this since 1.10.0. R48. They apply to every load: "Edits loaded." plus each line that applies. A load with no problem shows "Edits loaded." alone, as a white information message (Rich, 2026-11-17). The app does this since 1.10.0.
+- Ruling: R12. One combined warning, up to three short lines (WORDING). Rich, 2026-11-18: the message stays the warning's usual 5 seconds, however many lines it has. Rich, 2026-11-18: on a phone, choosing an edits file closes Export's options sheet, so the message has the whole photo area. R48. They apply to every load: "Edits loaded." plus each line that applies. A load with no problem shows "Edits loaded." alone, as a white information message (Rich, 2026-11-17).
 - Cases: 1
 
 ### SEC-05.1 A malformed field is reset and named, the rest is applied   [auto: phone]
@@ -251,7 +251,7 @@ A logo carried inside an edits file must be a PNG, WebP, JPEG or SVG, and at mos
 - Changed: 1.10.0
 - Anchors: `CONFIG.overlay.maxBytes`, `"Logo left out; it couldn’t be read."`
 - Source: `js/app/overlay.js` (`overlayFromEdits`, `register`), `js/app/export.js` (`loadEdits`)
-- Ruling: R12. One combined warning, up to three short lines (WORDING). Rich, 2026-11-18: the message stays the warning's usual 5 seconds, however many lines it has. Rich, 2026-11-18: on a phone, choosing an edits file closes Export's options sheet, so the message has the whole photo area. The app does this since 1.10.0. R48. They apply to every load: "Edits loaded." plus each line that applies. A load with no problem shows "Edits loaded." alone, as a white information message (Rich, 2026-11-17). The app does this since 1.10.0. R59. Messages say "logo"; R12's line becomes "Logo left out; it couldn’t be read." Button names are not touched. The app does this since 1.10.0.
+- Ruling: R12. One combined warning, up to three short lines (WORDING). Rich, 2026-11-18: the message stays the warning's usual 5 seconds, however many lines it has. Rich, 2026-11-18: on a phone, choosing an edits file closes Export's options sheet, so the message has the whole photo area. R48. They apply to every load: "Edits loaded." plus each line that applies. A load with no problem shows "Edits loaded." alone, as a white information message (Rich, 2026-11-17). R59. Messages say "logo"; R12's line becomes "Logo left out; it couldn’t be read." Button names are not touched.
 - Cases: 1
 
 ### SEC-07.1 An edits file's logo of the wrong type or over 5 MB is left out   [auto: phone]
@@ -290,7 +290,7 @@ On **Resume**, the stored session is checked like an edits file: its edits are c
 - Changed: 1.10.0
 - Anchors: `#btnResume`, `"The saved pair wasn’t valid, so it was reset. "`, `"[card-finisher] pair not restored:"`
 - Source: `js/app/state.js` (`openFile`, `restoreLevelsDraft`), `js/app/start-screen.js` (`resumeSession`), `js/app/pair.js` (`restorePair`, `isPairRecord`, `finishResume`)
-- Ruling: R23. A Resume whose stored size doesn't match opens the photo fresh with an amber warning, in the wording Rich approved: "Full edit history could not be restored, your photo has been opened fresh." Its case is STA-08.1. The app does this since 1.10.0.
+- Ruling: R23. A Resume whose stored size doesn't match opens the photo fresh with an amber warning, in the wording Rich approved: "Full edit history could not be restored, your photo has been opened fresh." Its case is STA-08.1.
 - Cases: 1
 
 ### SEC-08.1 Resume cleans a damaged field and an unknown step   [auto: phone, webkit]
@@ -381,7 +381,7 @@ A logo file must be a PNG, WebP, JPEG or SVG of at most 5 MB, and an SVG must st
 - Changed: 1.10.0
 - Anchors: `"That file type isn’t supported. Use PNG, WebP, JPG or SVG."`, `"That SVG has no width, height or viewBox, so it can’t be sized. "`, `" MB. The logo limit is "`, `CONFIG.overlay.maxBytes`
 - Source: `js/app/overlay.js` (`imageTypeOf`, `addOverlayFile`, `overlayHint`, `logoLimitText`, `decodeSvg`, `svgSize`, `register`)
-- Ruling: R83. The hint gives the logo size limit in force, which a link can lower. Rich, 2026-11-18: a limit under 1 MB reads in KB ("up to 64 KB."), and one of 1 MB or more in MB with at most one decimal ("5 MB", "1.5 MB"), in the hint and in the too-big refusal alike. The app does this since 1.10.0. R59. Messages say "logo" where they said "overlay"; button names are not touched. The app does this since 1.10.0.
+- Ruling: R83. The hint gives the logo size limit in force, which a link can lower. Rich, 2026-11-18: a limit under 1 MB reads in KB ("up to 64 KB."), and one of 1 MB or more in MB with at most one decimal ("5 MB", "1.5 MB"), in the hint and in the too-big refusal alike. R59. Messages say "logo" where they said "overlay"; button names are not touched.
 - Cases: 3
 
 ### SEC-10.1 An SVG with no size is refused   [auto: phone]
@@ -447,7 +447,7 @@ Names from photos and edits files are shown only as plain text, never as markup,
 - Changed: 1.10.0
 - Anchors: `#resumeName`, `"”; sizes match."`, `.toast-line`
 - Source: `js/app/core.js` (`shortText`), `js/app/start-screen.js` (`resumeName`, `resumeSession`), `js/app/export.js` (`loadEdits`, `shownEditsName`), `js/app/parts/toast.js` (`setToastLines`), `js/app/pair.js` (`restorePair`)
-- Ruling: R12. One combined warning, up to three short lines (WORDING). Rich, 2026-11-18: the message stays the warning's usual 5 seconds, however many lines it has. Rich, 2026-11-18: on a phone, choosing an edits file closes Export's options sheet, so the message has the whole photo area. The app does this since 1.10.0. R48. They apply to every load: "Edits loaded." plus each line that applies. A load with no problem shows "Edits loaded." alone, as a white information message (Rich, 2026-11-17). The app does this since 1.10.0.
+- Ruling: R12. One combined warning, up to three short lines (WORDING). Rich, 2026-11-18: the message stays the warning's usual 5 seconds, however many lines it has. Rich, 2026-11-18: on a phone, choosing an edits file closes Export's options sheet, so the message has the whole photo area. R48. They apply to every load: "Edits loaded." plus each line that applies. A load with no problem shows "Edits loaded." alone, as a white information message (Rich, 2026-11-17).
 - Cases: 3
 
 ### SEC-11.1 A photo's name with markup shows as text on the Resume card, cut to 60   [auto: phone, webkit]

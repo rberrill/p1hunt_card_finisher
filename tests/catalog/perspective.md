@@ -75,7 +75,7 @@ If a new search for the card starts before an older one finishes, or another pho
 - Changed: 1.10.0
 - Anchors: none
 - Source: `js/app/state.js` (`runDetect`, `takeDetection`, `clearRunMessage`, `detectReopenedSide`, `detectReloadedPhoto`, `detectAgain`, `areCornersHandPlaced`); `js/app/pair.js` (`switchSide`, `reloadOpenPhoto`)
-- Ruling: R45. Switching away never leaves a stale message; the search finishes quietly. Its result moves the corners only if no corner on that side was moved by hand; otherwise the hand-placed corners stay and the result becomes the candidates to cycle through. Rich, 2026-11-17: the search cannot finish once the side is left (its photo is closed, one full-size photo in memory at a time), so its result is thrown away and the search runs again when the side is next opened; that run moves the corners only if none on that side was moved by hand. The app does this since 1.10.0.
+- Ruling: R45. Switching away never leaves a stale message; the search finishes quietly. Its result moves the corners only if no corner on that side was moved by hand; otherwise the hand-placed corners stay and the result becomes the candidates to cycle through. Rich, 2026-11-17: the search cannot finish once the side is left (its photo is closed, one full-size photo in memory at a time), so its result is thrown away and the search runs again when the side is next opened; that run moves the corners only if none on that side was moved by hand.
 - Cases: 8
 
 ### PER-03.1 A second photo opened during the search keeps its own corners   [auto: phone]
@@ -366,7 +366,7 @@ Drag a corner handle to move that corner. A press counts when it lands within 24
 - Changed: 1.10.0
 - Anchors: `CONFIG.handle.hitRadius`, "Drag a corner or the middle of an edge."
 - Source: `js/app/input.js` (`hitHandle`, `stepGesture`, `moveHandle`, `endGesture`, `onPointerCancel`)
-- Ruling: R8. A cancelled drag puts the corner back, with no undo step. The app does this since 1.10.0.
+- Ruling: R8. A cancelled drag puts the corner back, with no undo step.
 - Cases: 6
 
 ### PER-07.1 Dragging a corner moves it, as one undo step   [auto: phone, webkit]
@@ -487,7 +487,7 @@ Drag the square at the middle of an edge to slide the whole edge in or out witho
 - Changed: 1.10.0
 - Anchors: `CONFIG.handle.edgeSize`, `CONFIG.handle.hitRadius`
 - Source: `js/app/input.js` (`hitHandle`, `moveHandle`, `edgeNormal`, `moveEdge`, `endGesture`, `onPointerCancel`)
-- Ruling: R8. A cancelled drag puts the edge back, with no undo step. The app does this since 1.10.0.
+- Ruling: R8. A cancelled drag puts the edge back, with no undo step.
 - Cases: 4
 
 ### PER-08.1 Dragging an edge's square slides the whole edge, as one undo step   [auto: phone, webkit]
@@ -681,7 +681,7 @@ Double tap a handle to zoom to 6 times the fitted size, centered on that handle.
 - Changed: none
 - Anchors: `CONFIG.handleZoom`, "Double tap a handle to zoom in on it"
 - Source: `js/app/input.js` (`checkHandleDoubleTap`, `zoomToHandle`, `onPointerUp`)
-- Ruling: R56. A handle's double tap has a 0.35 s window and no distance limit. The app already does this.
+- Ruling: R56. A handle's double tap has a 0.35 s window and no distance limit.
 - Cases: 2
 
 ### PER-11.1 A double tap on a handle zooms in on it, and another zooms back out   [auto: phone, webkit]
@@ -777,7 +777,7 @@ At the right of that line, **Confidence** and a percentage say how sure detectio
 - Changed: 1.10.0
 - Anchors: "Confidence", `#perspectiveLine`
 - Source: `js/app/perspective.js` (`syncPerspectiveReadouts`); `js/app/state.js` (`noteDetectedCorners`)
-- Ruling: R6. Once the corners are moved by hand the confidence is cleared; Undo and Reset perspective bring back the right one. The app does this since 1.10.0. R7. "Nothing detected" clears after the first corner move, so only then can the empty confidence be seen. The app does this since 1.10.0. R85. A message in the line above the controls, and Preview, hide Perspective's confidence figure. The app already does this.
+- Ruling: R6. Once the corners are moved by hand the confidence is cleared; Undo and Reset perspective bring back the right one. R7. "Nothing detected" clears after the first corner move, so only then can the empty confidence be seen. R85. A message in the line above the controls, and Preview, hide Perspective's confidence figure.
 - Cases: 4
 
 ### PER-13.1 Confidence shows at the right of the line, except in Preview   [auto: phone]
@@ -865,7 +865,7 @@ Four arrow buttons move the selected handle one screen pixel per press, and neve
 - Changed: none
 - Anchors: `#perspectiveNudge`, "Nudge the selected handle", "Nudge left"
 - Source: `js/app/perspective.js` (`buildNudgeRow`, `bindHandleNudge`); `js/app/parts/nudge-pad.js` (`bindNudgePad`); `js/app/input.js` (`moveHandleBy`)
-- Ruling: R67. An arrow key moves a corner 1 photo pixel (10 with Shift) with no magnifier; the on-screen arrows move it 1 screen pixel and show the magnifier. The app already does this.
+- Ruling: R67. An arrow key moves a corner 1 photo pixel (10 with Shift) with no magnifier; the on-screen arrows move it 1 screen pixel and show the magnifier.
 - Cases: 2
 
 ### PER-14.1 Each arrow button moves the handle one screen pixel, never less than one photo pixel   [auto: phone]
@@ -1107,7 +1107,7 @@ On a fail, record: the row number, what you saw instead, a screenshot.
 - Changed: none
 - Anchors: `#toolFlatten`, `#perspectiveFlattenRow`
 - Source: `js/app/perspective.js` (`bindPerspectiveTools`, `syncPerspective`, `syncFlattenValue`)
-- Ruling: R86. **Flatten** never shows its icon, only its percentage. The app already does this.
+- Ruling: R86. **Flatten** never shows its icon, only its percentage.
 - Cases: 1
 
 ### PER-19.1 Flatten shows its line and slider, and its button shows the percentage   [auto: phone]
@@ -1229,7 +1229,7 @@ On a fail, record: the row number, what you saw instead, a screenshot.
 - Changed: 1.10.0
 - Anchors: `#toolCandidate`, "Try the next detected candidate", `CONFIG.detect.maxCandidates`
 - Source: `js/app/perspective.js` (`bindPerspectiveTools`, `syncPerspective`); `js/app/state.js` (`useCandidate`, `noteDetectedCorners`)
-- Ruling: R6. Once the corners are moved by hand the count is cleared; Undo and Reset perspective bring back the right number. With no number showing (corners moved by hand, also after Resume), the next tap on Candidate goes to 1/N, the best pick. The app does this since 1.10.0.
+- Ruling: R6. Once the corners are moved by hand the count is cleared; Undo and Reset perspective bring back the right number. With no number showing (corners moved by hand, also after Resume), the next tap on Candidate goes to 1/N, the best pick.
 - Cases: 4
 
 ### PER-21.1 Candidate steps through the three candidates and wraps, one undo step a tap   [auto: phone]
@@ -1418,7 +1418,7 @@ On a fail, record: the row number, what you saw instead, a screenshot.
 - Changed: 1.10.0
 - Anchors: `#toolPreview`, "Show the corrected card", "The corrected card. Handles are hidden.", "Pinch to zoom, drag to pan. Tap Preview again for the corners.", "Fix the corners first."
 - Source: `js/app/perspective.js` (`buildPerspectiveControls`, `bindPerspectiveTools`, `syncPerspective`, `syncPerspectiveReadouts`); `js/app/view.js` (`draw`)
-- Ruling: R82. On Perspective itself the words read "Fix the corners first." (approved wording, tests/catalog/wording.md); elsewhere they stay "Fix the corners in Perspective first." The app does this since 1.10.0.
+- Ruling: R82. On Perspective itself the words read "Fix the corners first." (approved wording, tests/catalog/wording.md); elsewhere they stay "Fix the corners in Perspective first."
 - Cases: 2
 
 ### PER-25.1 Preview shows the corrected card and its two lines   [auto: phone]
@@ -1467,7 +1467,7 @@ While Preview is on, **Nudge** and **Flatten** are off, the arrow buttons and th
 - Changed: 1.10.0
 - Anchors: `#toolPreview`, `#toolNudge`, `#toolFlatten`, `#perspectivePreviewRow`
 - Source: `js/app/perspective.js` (`syncPerspective`, `bindHandleNudge`); `js/app/input.js` (`stepGesture`, `hitsPhotoControl`, `onPhotoKey`)
-- Ruling: R2. While Preview is on, the keyboard's arrow keys and Tab do nothing to the handles. The app does this since 1.10.0. R87. While Preview is on, **Nudge** and **Flatten** are dimmed. The app already does this.
+- Ruling: R2. While Preview is on, the keyboard's arrow keys and Tab do nothing to the handles. R87. While Preview is on, **Nudge** and **Flatten** are dimmed.
 - Cases: 4
 
 ### PER-26.1 While Preview is on, the modes are off and a drag moves the corrected card   [auto: phone, webkit]
@@ -1556,7 +1556,7 @@ Preview shows the applied levels, not an unapplied Levels draft. It turns off fo
 - Changed: 1.10.0
 - Anchors: `#toolPreview`
 - Source: `js/app/levels.js` (`levelsShown`, `previewCanvas`); `js/app/state.js` (`resetPhotoState`); `js/app/pair.js` (`applySide`); `js/app/shell.js` (`setTab`)
-- Ruling: R88. A step change turns **Preview** off. The app does this since 1.10.0.
+- Ruling: R88. A step change turns **Preview** off.
 - Cases: 5
 
 ### PER-27.1 Preview turns off at a change of step   [auto: phone]
@@ -1665,7 +1665,7 @@ In the options sheet, **Tap to find card** (with "then tap the card" under it) a
 - Changed: none
 - Anchors: `#btnFindCard`, "Tap to find card", "then tap the card", "Tap the card in the photo."
 - Source: `js/app/perspective.js` (`buildPerspectiveSheet`, `bindPerspective`, `syncPerspective`, `perspectiveStatus`); `js/app/shell.js` (`closeSheets`)
-- Ruling: R69. Escape closes a phone sheet and nothing else: not **Tap to find card**, not a Levels pick. The app already does this.
+- Ruling: R69. Escape closes a phone sheet and nothing else: not **Tap to find card**, not a Levels pick.
 - Cases: 2
 
 ### PER-28.1 Tap to find card arms and disarms   [auto: both]
@@ -1716,7 +1716,7 @@ While armed, a still tap on the photo, however long it is held, searches for the
 - Changed: 1.10.0
 - Anchors: `#btnFindCard`, `CONFIG.detect.seedMissFactor`
 - Source: `js/app/input.js` (`stepGesture`, `onPointerUp`); `js/app/state.js` (`findCardAt`, `runDetect`)
-- Ruling: R77. When a search the user started finds no card, only the line above the controls says so ("Nothing detected. Drag the corners into place."); the pop-up goes. The app does this since 1.10.0.
+- Ruling: R77. When a search the user started finds no card, only the line above the controls says so ("Nothing detected. Drag the corners into place."); the pop-up goes.
 - Cases: 5
 
 ### PER-29.1 A tap on the card finds it, as one undo step, and disarms   [auto: phone, webkit]
@@ -2017,7 +2017,7 @@ Under **Developer** in the options sheet, the **Debug overlay** switch draws the
 - Changed: 1.10.0
 - Anchors: `#debugOverlay`, "Debug overlay", "Developer"
 - Source: `js/app/perspective.js` (`buildPerspectiveSheet`, `bindPerspective`); `js/app/state.js` (`detectForDebugOverlay`, `detectAgain`, `runDetect`, `takeDetection`); `js/app/view.js` (`drawDebug`, `edgeMapCanvas`, `drawSnapLines`, `drawDebugQuads`)
-- Ruling: R3. Turning the switch on only draws: corners placed by hand stay where they are, and "Nothing detected" that a move by hand has cleared stays away. The app does this since 1.10.0.
+- Ruling: R3. Turning the switch on only draws: corners placed by hand stay where they are, and "Nothing detected" that a move by hand has cleared stays away.
 - Cases: 4
 
 ### PER-34.1 The Debug overlay's drawing, for a person to judge   [eye]
@@ -2157,7 +2157,7 @@ The line above the controls shows at most one message, in this order: Tap to fin
 - Changed: 1.10.0
 - Anchors: `#perspectiveStatus`, "Detecting…", "Low confidence (", "Corrected frame clamped to "
 - Source: `js/app/perspective.js` (`perspectiveStatus`, `faultText`, `asSentences`, `logGeometryNote`, `syncPerspectiveReadouts`); `js/app/state.js` (`noteDetectedCorners`)
-- Ruling: R7. "Low confidence" and "Nothing detected" clear after the first corner move, by drag or with the arrow buttons. Once a move has cleared the message it stays away until detection runs again, even if Undo puts the corners back. The app does this since 1.10.0. R75. A busy line is allowed while the app works, and all three wordings stay ("Loading…", "Opening the front…", "Detecting…"). The app already does this. R76. "Corrected frame clamped to 12000px on the long side." goes from the line; the fact goes to the console. The app does this since 1.10.0.
+- Ruling: R7. "Low confidence" and "Nothing detected" clear after the first corner move, by drag or with the arrow buttons. Once a move has cleared the message it stays away until detection runs again, even if Undo puts the corners back. R75. A busy line is allowed while the app works, and all three wordings stay ("Loading…", "Opening the front…", "Detecting…"). R76. "Corrected frame clamped to 12000px on the long side." goes from the line; the fact goes to the console.
 - Cases: 9
 
 None of the sample photos is found with low confidence, so the cases that need it open the app with a link setting that counts any confidence under 100% as low, and the one that needs a clamped frame with a setting that lowers the largest corrected frame to 1000 px. Low confidence needs a card found and "Nothing detected" needs none, so those two never compete for the line.
@@ -2330,7 +2330,7 @@ The Nudge or Flatten mode, **Snap** and **Debug overlay** stay as set when anoth
 - Changed: none
 - Anchors: `#toolNudge`, `#toolSnap`, `#debugOverlay`
 - Source: `js/app/perspective.js` (`bindPerspectiveTools`, `bindPerspective`); `js/app/core.js` (the `app` object's defaults)
-- Ruling: R89. Snap, Grid, **Debug overlay** and the Perspective and Rotate modes carry over to a new photo, but not over a reload. The app already does this.
+- Ruling: R89. Snap, Grid, **Debug overlay** and the Perspective and Rotate modes carry over to a new photo, but not over a reload.
 - Cases: 2
 
 ### PER-37.1 Flatten, Snap and Debug overlay stay as set for the next photo   [auto: phone]
@@ -2392,7 +2392,7 @@ Selecting a handle, **Next handle**, changing mode, **Snap**, **Preview**, armin
 - Changed: 1.10.0
 - Anchors: `#btnUndo`, `#btnNextHandle`, `#toolSnap`, `#toolPreview`, `#debugOverlay`
 - Source: `js/app/perspective.js` (`bindHandleNudge`, `bindPerspectiveTools`, `bindPerspective`); `js/app/state.js` (`runDetect`, `detectForDebugOverlay`)
-- Ruling: R3. The Debug overlay switch adds no undo step, after a corner placed by hand too. The app does this since 1.10.0.
+- Ruling: R3. The Debug overlay switch adds no undo step, after a corner placed by hand too.
 - Cases: 2
 
 ### PER-38.1 Selecting, Next handle, Flatten, Snap, Preview and Tap to find card add no undo step   [auto: phone]

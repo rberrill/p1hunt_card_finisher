@@ -277,7 +277,7 @@ On a fail, record: the row number, what you saw instead, a screenshot.
 - Changed: none
 - Anchors: `#toolFitToCard`, "Fit to card", "Put the crop back around the card", `CONFIG.crop.fitPaddingPct`
 - Source: `js/app/crop.js` (`fitCropToCard`, `bindCrop`); `js/engine.js` (`cropInRotated`, `fitCrop`)
-- Ruling: R57. **Fit to card** is never dimmed, and a tap that changes nothing adds no undo step. The app already does this.
+- Ruling: R57. **Fit to card** is never dimmed, and a tap that changes nothing adds no undo step.
 - Cases: 2
 
 ### CRP-07.1 Fit to card puts the box back around the card, one undo step   [auto: phone]
@@ -333,7 +333,7 @@ On a fail, record: the row number, what you saw instead, a screenshot.
 - Changed: none
 - Anchors: `#toolSwap`, "Swap", "Swap portrait / landscape"
 - Source: `js/app/crop.js` (`swapCrop`, `bindCrop`, `syncCrop`)
-- Ruling: Rich's settled decision (front and back pairs): **Swap** is an undo step for a single photo but not in a pair. The app already does this.
+- Ruling: Rich's settled decision (front and back pairs): **Swap** is an undo step for a single photo but not in a pair.
 - Cases: 3
 
 ### CRP-08.1 Swap turns the crop between portrait and landscape, one undo step   [auto: phone]
@@ -672,7 +672,7 @@ Any drag of the box makes the crop hand-drawn, and the whole drag is one undo st
 - Changed: 1.10.0
 - Anchors: `#btnUndo`, `#toolFitToCard`
 - Source: `js/app/input.js` (`setCropAbsolute`, `endGesture`, `onPointerCancel`); `js/app/state.js` (`commitFrom`)
-- Ruling: R8. A cancelled drag puts the box back, with no undo step. The app does this since 1.10.0.
+- Ruling: R8. A cancelled drag puts the box back, with no undo step.
 - Cases: 3
 
 ### CRP-13.1 A drag makes the box one drawn by hand, as one undo step   [auto: phone]
@@ -799,7 +799,7 @@ On a fail, record: the row number, what you saw instead, a screenshot.
 - Changed: 1.10.0
 - Anchors: `#cropResetRow`, "Reset crop", `CONFIG.crop.defaultPreset`
 - Source: `js/app/crop.js` (`buildCropResetRow`); `js/app/shell.js` (`resetStep`); `js/app/state.js` (`cropDefaults`); `js/app/adapters.js` (`Prefs.load`); `js/app/pair.js` (`applyPairRules`)
-- Ruling: R4. Reset crop goes back to the remembered preset and leaves the remembered preset unchanged. On a side kept after Unpair, whose crop is still the pair's 5:7, Reset crop also goes to the remembered preset (Rich, 2026-11-17). The app does this since 1.10.0.
+- Ruling: R4. Reset crop goes back to the remembered preset and leaves the remembered preset unchanged. On a side kept after Unpair, whose crop is still the pair's 5:7, Reset crop also goes to the remembered preset (Rich, 2026-11-17).
 - Cases: 4
 
 ### CRP-16.1 Reset crop puts a box drawn by hand back around the card, one undo step   [auto: phone]
@@ -899,7 +899,7 @@ The last preset used is remembered on this device and used for the next photo.
 - Changed: 1.10.0
 - Anchors: `CONFIG.crop.defaultPreset`, `CONFIG.storageKey`
 - Source: `js/app/adapters.js` (`Prefs.load`, `Prefs.save`); `js/app/state.js` (`cropDefaults`, `newState`)
-- Ruling: R4. Reset crop leaves the remembered preset unchanged. The app does this since 1.10.0.
+- Ruling: R4. Reset crop leaves the remembered preset unchanged.
 - Cases: 3
 
 ### CRP-17.1 The next photo starts with the last preset used   [auto: phone]

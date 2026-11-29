@@ -173,7 +173,7 @@ On a fail, record: the row number, what you saw instead, a screenshot, and the e
 - Changed: 1.10.0
 - Anchors: `#btnLoadEdits`, `#editsInput`, "Load edits", "Edits loaded."
 - Source: `js/app/export-controls.js` (`buildEditsGroup`, `bindExport`, `syncExportLock`), `js/app/shell.js` (`syncUI`), `js/app/export.js` (`loadEdits`)
-- Ruling: R17. While an export runs, Load edits is dimmed with the save buttons (as are Size, Format, the options sheet's settings, Undo, Redo and Add back); the tab bar stays live. The app does this since 1.10.0. R12. One combined warning, up to three short lines (WORDING). Rich, 2026-11-18: the message stays the warning's usual 5 seconds, however many lines it has. Rich, 2026-11-18: on a phone, choosing an edits file closes Export's options sheet, so the message has the whole photo area. The app does this since 1.10.0. R48. They apply to every load: "Edits loaded." plus each line that applies. A load with no problem shows "Edits loaded." alone, as a white information message (Rich, 2026-11-17). The app does this since 1.10.0.
+- Ruling: R17. While an export runs, Load edits is dimmed with the save buttons (as are Size, Format, the options sheet's settings, Undo, Redo and Add back); the tab bar stays live. R12. One combined warning, up to three short lines (WORDING). Rich, 2026-11-18: the message stays the warning's usual 5 seconds, however many lines it has. Rich, 2026-11-18: on a phone, choosing an edits file closes Export's options sheet, so the message has the whole photo area. R48. They apply to every load: "Edits loaded." plus each line that applies. A load with no problem shows "Edits loaded." alone, as a white information message (Rich, 2026-11-17).
 - Cases: 4
 
 ### EDT-04.1 Load edits opens a picker for one .json file and applies it   [auto: phone, webkit]
@@ -350,7 +350,7 @@ Edits saved for a photo whose pixel size differs from the open photo's are refus
 - Changed: 1.10.0
 - Anchors: "These edits are for a "
 - Source: `js/app/export.js` (`loadEdits`)
-- Ruling: R58. "W × H" and "N px" in every message. The app does this since 1.10.0.
+- Ruling: R58. "W × H" and "N px" in every message.
 - Cases: 1
 
 ### EDT-06.1 Edits for a photo of another size are refused, naming both sizes   [auto: phone]
@@ -384,7 +384,7 @@ Edits saved for a photo with another name but the same pixel size are applied, w
 - Changed: 1.10.0
 - Anchors: "”; sizes match."
 - Source: `js/app/export.js` (`loadEdits`)
-- Ruling: R12. One combined warning, up to three short lines (WORDING). Rich, 2026-11-18: the message stays the warning's usual 5 seconds, however many lines it has. Rich, 2026-11-18: on a phone, choosing an edits file closes Export's options sheet, so the message has the whole photo area. The app does this since 1.10.0. R48. They apply to every load: "Edits loaded." plus each line that applies. A load with no problem shows "Edits loaded." alone, as a white information message (Rich, 2026-11-17). The app does this since 1.10.0.
+- Ruling: R12. One combined warning, up to three short lines (WORDING). Rich, 2026-11-18: the message stays the warning's usual 5 seconds, however many lines it has. Rich, 2026-11-18: on a phone, choosing an edits file closes Export's options sheet, so the message has the whole photo area. R48. They apply to every load: "Edits loaded." plus each line that applies. A load with no problem shows "Edits loaded." alone, as a white information message (Rich, 2026-11-17).
 - Cases: 2
 
 ### EDT-07.1 Edits for another photo of the same size are applied with a warning   [auto: phone]
@@ -439,7 +439,7 @@ Settings in the file that are not valid are reset to their defaults and named in
 - Changed: 1.10.0
 - Anchors: "Reset, not valid: "
 - Source: `js/app/export.js` (`loadEdits`), `js/app/state.js` (`cleanState`), `js/engine.js` (`sanitizeState`)
-- Ruling: R12. One combined warning, up to three short lines (WORDING). Rich, 2026-11-18: the message stays the warning's usual 5 seconds, however many lines it has. Rich, 2026-11-18: on a phone, choosing an edits file closes Export's options sheet, so the message has the whole photo area. The app does this since 1.10.0. R42. One damaged value resets its whole settings group (one bad Quality resets every export setting), and the warning names the group: a damaged file is untrusted. The app already does this. R48. They apply to every load: "Edits loaded." plus each line that applies. A load with no problem shows "Edits loaded." alone, as a white information message (Rich, 2026-11-17). The app does this since 1.10.0.
+- Ruling: R12. One combined warning, up to three short lines (WORDING). Rich, 2026-11-18: the message stays the warning's usual 5 seconds, however many lines it has. Rich, 2026-11-18: on a phone, choosing an edits file closes Export's options sheet, so the message has the whole photo area. R42. One damaged value resets its whole settings group (one bad Quality resets every export setting), and the warning names the group: a damaged file is untrusted. R48. They apply to every load: "Edits loaded." plus each line that applies. A load with no problem shows "Edits loaded." alone, as a white information message (Rich, 2026-11-17).
 - Cases: 2
 
 ### EDT-08.1 A damaged setting is reset and named; the rest is applied   [auto: phone]
@@ -496,7 +496,7 @@ A logo in the file must be a known image type and at most 5 MB (or the lower lim
 - Changed: 1.10.0
 - Anchors: "Logo left out; it couldn’t be read.", `CONFIG.overlay.maxBytes`
 - Source: `js/app/overlay.js` (`overlayFromEdits`), `js/app/export.js` (`loadEdits`)
-- Ruling: R12. One combined warning, up to three short lines (WORDING). Rich, 2026-11-18: the message stays the warning's usual 5 seconds, however many lines it has. Rich, 2026-11-18: on a phone, choosing an edits file closes Export's options sheet, so the message has the whole photo area. The app does this since 1.10.0. R48. They apply to every load: "Edits loaded." plus each line that applies. A load with no problem shows "Edits loaded." alone, as a white information message (Rich, 2026-11-17). The app does this since 1.10.0. R59. Messages say "logo"; R12's line becomes "Logo left out; it couldn’t be read." Button names are not touched. The app does this since 1.10.0.
+- Ruling: R12. One combined warning, up to three short lines (WORDING). Rich, 2026-11-18: the message stays the warning's usual 5 seconds, however many lines it has. Rich, 2026-11-18: on a phone, choosing an edits file closes Export's options sheet, so the message has the whole photo area. R48. They apply to every load: "Edits loaded." plus each line that applies. A load with no problem shows "Edits loaded." alone, as a white information message (Rich, 2026-11-17). R59. Messages say "logo"; R12's line becomes "Logo left out; it couldn’t be read." Button names are not touched.
 - Cases: 6
 
 ### EDT-09.1 A logo of a type a logo can't be is left out with a warning   [auto: phone]
@@ -904,7 +904,7 @@ Export's options sheet has an **Edits** heading with **Save edits** and **Load e
 - Changed: none
 - Anchors: `#exportSheet`, `#exportEditsRow`, `#editsPairHint`, "Export options"
 - Source: `js/app/export-controls.js` (`buildEditsGroup`, `buildEditsButton`), `js/app/pair.js` (`syncPair`)
-- Ruling: R61. The hint under **Save edits** and **Load edits** stays; Export's last tip, which nearly repeats it, goes. The app does this since 1.10.0.
+- Ruling: R61. The hint under **Save edits** and **Load edits** stays; Export's last tip, which nearly repeats it, goes.
 - Cases: 2
 
 ### EDT-15.1 Export options group Save edits and Load edits under Edits, with a hint   [auto: both]

@@ -265,7 +265,7 @@ On a fail, record: the row number, what you saw instead, a screenshot.
 - Changed: 1.10.0
 - Anchors: `#btnAngleDone`, `key:Enter`
 - Source: `js/app/rotate.js` (`stopTyping`, `readTypedAngle`, `bindTyping`, `setFine`)
-- Ruling: R1. Typed angle empty/garbage + Done: keep the old angle, no undo step (like cancel). The app does this since 1.10.0.
+- Ruling: R1. Typed angle empty/garbage + Done: keep the old angle, no undo step (like cancel).
 - Cases: 4
 
 ### ROT-06.1 Done saves the typed angle as one undo step   [auto: phone]
@@ -358,7 +358,7 @@ Escape closes the text box without saving. A tap anywhere else, choosing **Strai
 - Changed: 1.10.0
 - Anchors: `key:Escape`, `#rotateAngleField`
 - Source: `js/app/rotate.js` (`bindTyping`, `setRotateMode`, `syncRotate`, `startTyping`, `stopTyping`, `readTypedAngle`)
-- Ruling: R92. A tap away from a typed angle saves it, as **Done** and Enter do; Escape still closes the box without saving. The app does this since 1.10.0. R1. Typed angle empty/garbage + Done: keep the old angle, no undo step (like cancel). The app does this since 1.10.0.
+- Ruling: R92. A tap away from a typed angle saves it, as **Done** and Enter do; Escape still closes the box without saving. R1. Typed angle empty/garbage + Done: keep the old angle, no undo step (like cancel).
 - Cases: 9
 
 ### ROT-07.1 Escape closes the box without saving   [auto: desktop]
@@ -560,7 +560,7 @@ The box accepts a hyphen or a true minus sign, a decimal comma and a trailing °
 - Changed: 1.10.0
 - Anchors: `#rotateAngleField`
 - Source: `js/app/rotate.js` (`readTypedAngle`, `stopTyping`)
-- Ruling: R1. Typed angle empty/garbage + Done: keep the old angle, no undo step (like cancel). The app does this since 1.10.0.
+- Ruling: R1. Typed angle empty/garbage + Done: keep the old angle, no undo step (like cancel).
 - Cases: 5
 
 ### ROT-08.1 The box accepts a hyphen or a true minus sign   [auto: desktop]
@@ -738,7 +738,7 @@ On a fail, record: the row number, what you saw instead, a screenshot.
 - Changed: none
 - Anchors: `#btnRotateReset`, "Angle to 0°"
 - Source: `js/app/rotate.js` (`buildStraightenLine`, `bindRotate`, `syncRotate`)
-- Ruling: R93. **Reset** beside the angle clears only the angle; **Reset rotation** clears the whole step (turns, angle, flips and Fill frame); neither changes Grid. The app already does this.
+- Ruling: R93. **Reset** beside the angle clears only the angle; **Reset rotation** clears the whole step (turns, angle, flips and Fill frame); neither changes Grid.
 - Cases: 1
 
 ### ROT-10.1 Reset sets the angle to 0° as one undo step   [auto: phone]
@@ -893,7 +893,7 @@ A flip mirrors the picture exactly as it looks on screen: it reverses the sign o
 - Changed: none
 - Anchors: `#btnFlipHorizontal`, `#btnFlipVertical`, "Flip mirrors the photo as you see it on screen."
 - Source: `js/app/rotate.js` (`flip`)
-- Ruling: R94. A flip changes the sign of the angle shown. The app already does this.
+- Ruling: R94. A flip changes the sign of the angle shown.
 - Cases: 4
 
 ### ROT-15.1 Horizontal mirrors a tilted, turned photo as seen   [auto: phone]
@@ -1237,7 +1237,7 @@ On a fail, record: the row number, what you saw instead, a screenshot.
 - Changed: none
 - Anchors: `#rotateResetRow`, "Reset rotation"
 - Source: `js/app/rotate.js` (`buildResetRow`); `js/app/shell.js` (`bindControls`, `resetStep`)
-- Ruling: R93. **Reset** beside the angle clears only the angle; **Reset rotation** clears the whole step (turns, angle, flips and Fill frame); neither changes Grid. The app already does this.
+- Ruling: R93. **Reset** beside the angle clears only the angle; **Reset rotation** clears the whole step (turns, angle, flips and Fill frame); neither changes Grid.
 - Cases: 2
 
 ### ROT-22.1 Reset rotation clears turns, angle, flips and Fill frame in one step   [auto: phone]
@@ -1294,7 +1294,7 @@ The Straighten or Flip mode and **Grid** stay as set when another photo is opene
 - Changed: none
 - Anchors: `#toolStraighten`, `#toolFlip`, `#rotateGrid`
 - Source: `js/app/rotate.js` (`setRotateMode`, `bindRotate`); `js/app/core.js` (the `app` object's defaults)
-- Ruling: R89. Snap, Grid, **Debug overlay** and the Perspective and Rotate modes carry over to a new photo, but not over a reload. The app already does this.
+- Ruling: R89. Snap, Grid, **Debug overlay** and the Perspective and Rotate modes carry over to a new photo, but not over a reload.
 - Cases: 2
 
 ### ROT-23.1 Flip and Grid stay as set for the next photo   [auto: phone]

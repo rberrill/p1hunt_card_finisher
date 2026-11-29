@@ -13,7 +13,7 @@ decision log has the entries). Lines marked *Claude's call* are working habits, 
 
 | Piece | Where | What it is |
 |---|---|---|
-| The catalog | `tests/catalog/`, one file per area | Every capability of the app, each with its test cases. Its `README.md` is the format and the language standard; `rulings.md`, `wording.md`, `find-out.md`, `retired.md` and `journeys.md` sit beside it |
+| The catalog | `tests/catalog/`, one file per area | Every capability of the app, each with its test cases. Its `README.md` is the format and the language standard; `wording.md`, `find-out.md`, `retired.md` and `journeys.md` sit beside it, with `rulings.md`, a closed record of the decisions up to R106 |
 | The automated cases | `tests/automation/` (Playwright) | One test for each automated case, titled with the case's ID. `tests/README.md` says how to install and run them |
 | The selftest | `node tests/selftest.js` | Engine, security, privacy and style checks, and the catalog check: every entry well formed, every anchor in the code, one test per automated case, and no control or message in the code that no entry claims |
 | The bugs | `tests/bugs.md` | One row per open defect: the case that fails for it, its severity and Rich's decision. No test carries a mark for its bug |
@@ -40,8 +40,12 @@ A feature, an enhancement or a bug fix is finished only when the catalog matches
    `Catalog: EXP-41 added; MSG-27 changed` or `Catalog: none (refactor, no behavior change)`.
 
 New wording on screen needs Rich's approval before it is built (`wording.md`). A behavior
-nobody has ruled on is asked, one question at a time, and recorded in `rulings.md`; things only
-an iPhone can settle go in `find-out.md`, which puts them on the next checklist.
+nobody has ruled on is asked, one question at a time. Rich's answer is written into the
+catalog entry it decides: the description, the cases, and a `Ruling:` field with his name and
+the date (Rich, 2026-11-29: `rulings.md` is closed at R106, gets no new ruling, and nobody
+works from it). The why goes in the decision log, and in a clause of the field where it isn't
+obvious. Things only an iPhone can settle go in `find-out.md`, which puts them on the next
+checklist.
 
 ## Running the cases
 
@@ -169,8 +173,8 @@ until he has reviewed the run's bugs and said which to fix.
 
 - A failed case: a row in `tests/bugs.md` with the checklist's file name, the case, what
   Rich saw and a severity. It joins the bug review above; it is not fixed until he says so.
-- A Part C answer: write it into the case that was waiting, add a ruling if the answer is a
-  decision, and delete the item from `find-out.md`.
+- A Part C answer: write it into the case that was waiting, and into the entry's `Ruling:`
+  field if the answer is a decision; then delete the item from `find-out.md`.
 - Commit the filled-in checklist; it is the record of the round. The release tag's message
   cites it. The next checklist's Part A holds what changed since the build this one was made
   for (the commit in its file name).

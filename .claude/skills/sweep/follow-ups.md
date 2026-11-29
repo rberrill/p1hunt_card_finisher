@@ -18,20 +18,24 @@ Each item says what was found, where, and what the next step would be.
 - Next step: a `case-writer` changes the row to expect the version given with the build.
   Before the next checklist is generated.
 
-### F-04 Retire `rulings.md` as a live file
+### F-11 Ruling fields that disagree with their own entries
 
-- Where: `CLAUDE.md` (step 4), `.claude/skills/test/SKILL.md`, `tests/WRITING-CASES.md`,
-  `.claude/agents/case-writer.md`, `.claude/agents/fixer.md`, `tests/catalog/README.md`; the
-  201 `Ruling:` fields in the catalog's entries, about 90 of which end "The app already does
-  this." or "The app does this since 1.10.0." (the README's definition of the field no longer
-  asks for that); the same sentence inside two cases of `start-and-session.md` (the lines
-  "Ruling R27" and "Ruling R22").
-- Found: Rich ruled on 2026-11-25 that `rulings.md` is a record of triage decisions and the
-  catalog entries are the spec. The file is marked so, but those instructions still send
-  workers to it as the authority, and its wording has drifted from the entries (R12 "up to
-  three short lines" where four show; R49's corner-shots clause, which can't happen).
-- Next step: a proposal for Rich to agree: where a new decision on behavior is written from now
-  on, what the `Ruling:` fields become, and the rewording of each instruction file.
+Found by the reviewer of F-04 (2026-11-29). The `Ruling:` field is now where a decision lives,
+and these fields were copied from `rulings.md` with its drift.
+
+- R12, "One combined warning, up to three short lines (WORDING)", where MSG-38's description
+  says "a file with three problems shows four lines": `tests/catalog/edits-files.md` (four
+  fields), `messages.md` (three) and `security.md` (three).
+- R49, "an export or corner-shots save that fails because the logo's image isn't loaded",
+  where MSG-94's description names only Download, Share and Copy: `front-and-back.md` (one
+  field) and `messages.md` (three).
+- The labels "(AS-IS)" and "(WORDING)" inside fields (`front-and-back.md`, `messages.md` and
+  the ten R12 fields): their meanings are given only in the closed `rulings.md`.
+- Status wording the two removed sentences did not cover: "as it does today" in
+  `keyboard.md` (the line "Ruling R41"), and "which keeps what the app does today" in
+  `links-and-developer.md` (R29) and `storage-and-settings.md` (R5, R22).
+- Next step: Rich rules on each: which wording is right for R12 and R49, and whether the
+  labels and the "today" phrases go. Then a `case-writer` changes the fields.
 
 ### F-07 Trim `CLAUDE.md`
 

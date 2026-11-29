@@ -27,8 +27,9 @@ Rules:
 - Stay in your area's catalog file, its spec and its support file. Shared support files
   (`tests/automation/support/app.js` and any file other specs import): add, never rename or
   remove an export. Say in your report what you added.
-- Never edit `js/`, `css/` or `index.html`. When the app doesn't do what a ruling in
-  `tests/catalog/rulings.md` says, write the case to the ruling and its test like any other:
+- Never edit `js/`, `css/` or `index.html`. When the app doesn't do what its catalog
+  entry says (the description and the `Ruling:` field; `tests/catalog/rulings.md` is a closed
+  record, not the spec; Rich, 2026-11-29), write the case to the entry and its test like any other:
   it fails, and says what failed. Add a row to `tests/bugs.md` in the range you were given,
   with a Severity from the definitions at the top of that file and the Decision "Not
   reviewed". No `test.fail`, and nothing in the case or the test about the bug, a deadline

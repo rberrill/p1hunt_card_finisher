@@ -66,7 +66,7 @@ Tap the angle beside **Straighten** to type a number of degrees; **Done** or Ent
 | Changed | The version it last changed in, or `none` |
 | Anchors | What ties the entry to the code, so a script can tell when either moves. See below. `none` only when the capability has no id, text, setting or key of its own |
 | Source | The file and the function names. No line numbers: they drift |
-| Ruling | Only when Rich has ruled on its behavior: the ruling's number and what it says |
+| Ruling | Only when Rich has ruled on its behavior: the ruling's number (R1 to R106), then what he decided. A decision made since has no number: it reads `Rich, <date>: <what he decided>.`, added after any rulings the field already holds. Where the why isn't obvious, it follows in a clause. The field is where the decision lives: `rulings.md` is a closed record (Rich, 2026-11-29) |
 | Flag | Only for behavior that is consistent but may surprise: `to confirm`, and a sentence saying what |
 | Cases | `none yet`, until its cases are written under it |
 
@@ -144,7 +144,7 @@ On a fail, record: the row number, what you saw instead, a screenshot.
 
 **A flag.** A case under an entry with `Flag: to confirm` carries the line `Flag: to confirm` under its title, with a sentence saying it is written to what the app does today.
 
-**A ruling the app doesn't meet yet.** The case is written to the ruling like any other, and its test fails and says what failed. The bug is a row in `tests/bugs.md`, which names the case. The case and its test say only what they test: nothing about the bug, a deadline or a plan, and no `test.fail` (Rich, 2026-11-25).
+**An entry the app doesn't meet yet** (a decision of Rich's written into it and not built). The case is written to the entry like any other, and its test fails and says what failed. The bug is a row in `tests/bugs.md`, which names the case. The case and its test say only what they test: nothing about the bug, a deadline or a plan, and no `test.fail` (Rich, 2026-11-25).
 
 **An eye case** may also hold results a script decides; only the rows that need a person's judgment are left to the eye. The description given to the judge says exactly what to look for.
 

@@ -58,7 +58,7 @@ On a fail, record: the row number, what you saw instead, a screenshot.
 - Changed: 1.10.0
 - Anchors: `#btnUndo`, "Undo (Ctrl/Cmd+Z)", `CONFIG.keys.undo`
 - Source: `js/app/parts/top-bar.js` (`buildTopBar`, `updateTopBar`); `js/app/shell.js` (`bindNavigation`, `syncUI`, `syncHistoryButtons`); `js/app/state.js` (`undo`)
-- Ruling: R17. While an export runs, **Undo** is dimmed with the save buttons. The app does this since 1.10.0.
+- Ruling: R17. While an export runs, **Undo** is dimmed with the save buttons.
 - Cases: 2
 
 ### TOP-02.1 Undo takes back the last edit and is greyed out when there is none   [auto: phone]
@@ -111,7 +111,7 @@ On a fail, record: the row number, what you saw instead, a screenshot.
 - Changed: 1.10.0
 - Anchors: `#btnRedo`, "Redo (Shift+Ctrl/Cmd+Z)", `CONFIG.keys.redo`
 - Source: `js/app/parts/top-bar.js` (`buildTopBar`, `updateTopBar`); `js/app/shell.js` (`bindNavigation`, `syncUI`, `syncHistoryButtons`); `js/app/state.js` (`redo`)
-- Ruling: R17. While an export runs, **Redo** is dimmed with the save buttons. The app does this since 1.10.0. R66. **Redo**'s tooltip names only Shift+Ctrl/Cmd+Z. The app already does this.
+- Ruling: R17. While an export runs, **Redo** is dimmed with the save buttons. R66. **Redo**'s tooltip names only Shift+Ctrl/Cmd+Z.
 - Cases: 3
 
 ### TOP-03.1 Redo puts back what Undo took back, and is greyed out when there is none   [auto: phone]
@@ -295,7 +295,7 @@ Dragging something on the photo (a corner, an edge, the crop box, the logo) is o
 - Changed: 1.10.0
 - Anchors: `#view`, `#btnUndo`
 - Source: `js/app/input.js` (`onPointerUp`, `onPointerCancel`, `endGesture`); `js/app/state.js` (`commitFrom`)
-- Ruling: R8. A drag the browser cancels puts things back as they were, with no undo step. The app does this since 1.10.0.
+- Ruling: R8. A drag the browser cancels puts things back as they were, with no undo step.
 - Cases: 3
 
 ### TOP-07.1 A drag becomes an undo step when the finger lifts   [auto: phone, webkit]
@@ -508,7 +508,7 @@ Tapping a step tab opens that step; only its controls show. The tabs are dimmed 
 - Changed: none
 - Anchors: `.step-tab`, `#panel`
 - Source: `js/app/shell.js` (`bindNavigation`, `setTab`, `syncUI`)
-- Ruling: R17. While an export runs the step tabs stay live. The app already does this.
+- Ruling: R17. While an export runs the step tabs stay live.
 - Cases: 3
 
 ### TOP-11.1 A step tab opens that step's controls only   [auto: phone]
@@ -622,7 +622,7 @@ Changing step closes any open options sheet, disarms Levels' picker and compare 
 - Changed: 1.10.0
 - Anchors: `.step-tab`, `#btnFindCard`, `#toolPreview`, `.sheet-layer`
 - Source: `js/app/shell.js` (`setTab`, `closeSheets`)
-- Ruling: R88. A step change turns **Preview** off. The app does this since 1.10.0.
+- Ruling: R88. A step change turns **Preview** off.
 - Cases: 8
 
 ### TOP-13.1 Changing step cancels Tap to find card   [auto: phone]
@@ -844,7 +844,7 @@ The top bar's controls run in a fixed order.
 - Changed: none
 - Anchors: `#btnOpen`, `#sideSwitch`, `#btnUnpair`, `#btnFit`
 - Source: `js/app/parts/top-bar.js` (`buildTopBar`); `css/app.css` (the shell's wide block)
-- Ruling: R95. **Fit to screen** comes before **Undo** and **Redo** on a phone, after them on a wide screen. The app already does this.
+- Ruling: R95. **Fit to screen** comes before **Undo** and **Redo** on a phone, after them on a wide screen.
 - Cases: 1
 
 ### TOP-15.1 The top bar's order on a phone and on a wide screen   [auto: both]
@@ -937,7 +937,7 @@ A tab with an up arrow sits on the top edge of the controls, over the bottom of 
 - Changed: 1.10.0
 - Anchors: `.grabber`, "Options", `.handle-tab`, `#perspectiveSheet`, `#rotateSheet`, `#cropSheet`
 - Source: `js/app/parts/adjustment-line.js` (`buildControlArea`); `js/app/parts/sheet.js` (`buildHandleTab`, `bindSheetHandle`, `bindHandleKeys`, `openSheet`); `js/app/shell.js` (`bindNavigation`, `currentSheet`)
-- Ruling: R33. Enter and Space open the sheet. The app does this since 1.10.0.
+- Ruling: R33. Enter and Space open the sheet.
 - Cases: 3
 
 ### TOP-18.1 Each step's options tab opens that step's sheet   [auto: phone]
@@ -1165,7 +1165,7 @@ Where a control in a step's top line (a button, a slider, **Size** and **Format*
 - Changed: 1.10.0
 - Anchors: `.grabber`, `#exportChoices`, `#rotateAngle`, `.label-row`, `.is-arriving`, `.is-entering`, `.is-leaving`
 - Source: `css/app.css` (the adjustment line, with the `area-in`, `line-out` and `line-in` fades; Export's phone block; the shell's phone block); `js/app/parts/adjustment-line.js` (`fadeInControlArea`, `swapLine`, `endAreaAnimation`)
-- Ruling: R40. The controls under the tab take the tap from the moment they are drawn. Rich, 2026-11-18: the same holds after a mode tap (Flip and Straighten, Nudge and Flatten): while the new line fades in, the options tab takes no tap from the control under it. The app does this since 1.10.0.
+- Ruling: R40. The controls under the tab take the tap from the moment they are drawn. Rich, 2026-11-18: the same holds after a mode tap (Flip and Straighten, Nudge and Flatten): while the new line fades in, the options tab takes no tap from the control under it.
 - Cases: 6
 
 ### TOP-22.1 Rotate's angle under the options tab takes the tap   [auto: phone, webkit]
@@ -1479,7 +1479,7 @@ Dragging down on an open sheet's tab or title, or tapping either, closes it.
 - Changed: none
 - Anchors: `.sheet-grabber`, `.sheet-header`
 - Source: `js/app/parts/sheet.js` (`buildSheet`, `bindSheetHandle`)
-- Ruling: R96. A tap on an open sheet's title closes it. The app already does this.
+- Ruling: R96. A tap on an open sheet's title closes it.
 - Cases: 2
 
 ### TOP-27.1 A drag down on the sheet's tab or title closes it   [auto: phone]
@@ -1690,7 +1690,7 @@ Each step's keyboard help sits in its own block under **Tips and keys** (just **
 - Changed: 1.10.0
 - Anchors: "Tips and keys", `.sheet-keys`, `.is-phone-only`
 - Source: `js/app/parts/sheet.js` (`buildTipsRow`); `js/app/levels.js` (`buildLevelsSheet`); `css/app.css` (the shell's wide block)
-- Ruling: R74. On a wide screen Levels shows one heading, "Tips and keys", holding the tips then the keys. The app does this since 1.10.0.
+- Ruling: R74. On a wide screen Levels shows one heading, "Tips and keys", holding the tips then the keys.
 - Cases: 2
 
 ### TOP-32.1 Keyboard help under Tips and keys; touch-only tips left out   [auto: desktop]
@@ -1736,7 +1736,7 @@ While a step has a message to show, it takes the place of the step's top line (t
 - Changed: none
 - Anchors: `#perspectiveStatus`, `#perspectiveStatusAction`, `#overlayStatus`, `.status-line`
 - Source: `js/app/parts/status.js` (`buildStatus`, `updateStatus`)
-- Ruling: R85. A message in the line above the controls, and Preview, hide Perspective's confidence figure. The app already does this. R75. A busy line is allowed while the app works, and all three wordings stay ("Loading…", "Opening the front…", "Detecting…"). The app already does this.
+- Ruling: R85. A message in the line above the controls, and Preview, hide Perspective's confidence figure. R75. A busy line is allowed while the app works, and all three wordings stay ("Loading…", "Opening the front…", "Detecting…").
 - Cases: 2
 
 ### TOP-33.1 A message takes the line's place, its icon colored by kind   [auto: phone]
@@ -1875,7 +1875,7 @@ Tapping a mode tile lights it at once and swaps the controls above it with a sho
 - Changed: none
 - Anchors: `#toolNudge`, `#toolFlatten`, `.is-leaving`, `.is-arriving`
 - Source: `js/app/parts/adjustment-line.js` (`swapLine`, `fadeInControlArea`); `js/app/perspective.js` (`bindPerspectiveTools`); `js/app/rotate.js` (`setRotateMode`)
-- Ruling: R87. While Preview is on, **Nudge** and **Flatten** are dimmed. The app already does this.
+- Ruling: R87. While Preview is on, **Nudge** and **Flatten** are dimmed.
 - Cases: 2
 
 ### TOP-36.1 A mode tap swaps the line with a short fade, for a person to judge   [eye]

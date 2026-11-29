@@ -13,7 +13,7 @@ Tap **1080**, **2000**, **3000** or **Original** to set the long edge of the sav
 - Changed: none
 - Anchors: `#exportSize`, `CONFIG.export.longEdgePresets`, `CONFIG.export.longEdge`
 - Source: `js/app/export-controls.js` (`buildChoiceRow`, `bindExportSettings`, `syncExportControls`)
-- Ruling: R5. Undoing a change to an export setting also puts the remembered setting back. The app already does this.
+- Ruling: R5. Undoing a change to an export setting also puts the remembered setting back.
 - Cases: 1
 
 ### EXP-01.1 The size choices set the long edge, each one undo step   [auto: phone]
@@ -87,7 +87,7 @@ Tap **JPEG**, **PNG** or **WebP** to set the saved file's format. Each change is
 - Changed: none
 - Anchors: `#exportFormat`, `CONFIG.export.format`
 - Source: `js/app/export-controls.js` (`buildChoiceRow`, `bindExportSettings`, `syncExportControls`)
-- Ruling: R5. Undoing a change to an export setting also puts the remembered setting back. The app already does this.
+- Ruling: R5. Undoing a change to an export setting also puts the remembered setting back.
 - Cases: 1
 
 ### EXP-03.1 The format choices set the format, each one undo step   [auto: phone]
@@ -123,7 +123,7 @@ Under the size and format choices, a line reads **Output W × H px · FORMAT**, 
 - Changed: 1.10.0
 - Anchors: `#exportReadout`, `.export-readout-tail`, " · full crop, not upscaled", `CONFIG.export.allowUpscale`
 - Source: `js/app/export-controls.js` (`syncExportReadout`); `css/app.css` (the phone rules for the Export notes)
-- Ruling: R30. The "not upscaled" tail goes when upscaling is on. The app does this since 1.10.0.
+- Ruling: R30. The "not upscaled" tail goes when upscaling is on.
 - Cases: 3
 
 ### EXP-04.1 The size line gives the output size and format   [auto: phone]
@@ -225,7 +225,7 @@ Amber-marked notes under the size line explain an output you might not expect: *
 - Changed: 1.10.0
 - Anchors: `#exportMessage`, "Levels has unapplied changes; export uses the applied levels.", "Scaled down to fit the ", " is scaled down to fit the ", " MP limit.", " px limit.", "JPEG has no transparency; empty areas will be white."
 - Source: `js/app/export-controls.js` (`exportNotes`, `clampNote`, `limitWords`, `limitMegapixels`, `buildNote`, `syncExportReadouts`); `js/app/pair.js` (`pairReadout`); `css/app.css` (the phone rules for the Export notes)
-- Ruling: R15. The clamp note reads 16.7 MP, rounded down. The app does this since 1.10.0. R14. For a pair saved Separately, the clamp note shows when either side is clamped and names the side when it isn't the one on screen. The app does this since 1.10.0. Rich approved the words (wording.md, 16 November 2026): "Scaled down to fit the 16.7 MP limit."; for the side not on screen, "The front is scaled down to fit the 16.7 MP limit." (or "The back…"); for both, "Both sides are scaled down to fit the 16.7 MP limit." R47. The note gives the limit in force: 1 MP under `?maxOutputArea=1000000`, 16.7 MP normally. The app does this since 1.10.0. R102. The note names the limit that applied, "Scaled down to fit the 12000 px limit." with the long-side limit in force; the pair forms follow. For a pair saved Separately whose two sides were scaled down by different limits, the note reads "Both sides are scaled down to fit the size limits." Where the two limits tie exactly, the area limit is named (wording approved by Rich, tests/catalog/wording.md). The app does this since 1.10.0.
+- Ruling: R15. The clamp note reads 16.7 MP, rounded down. R14. For a pair saved Separately, the clamp note shows when either side is clamped and names the side when it isn't the one on screen. Rich approved the words (wording.md, 16 November 2026): "Scaled down to fit the 16.7 MP limit."; for the side not on screen, "The front is scaled down to fit the 16.7 MP limit." (or "The back…"); for both, "Both sides are scaled down to fit the 16.7 MP limit." R47. The note gives the limit in force: 1 MP under `?maxOutputArea=1000000`, 16.7 MP normally. R102. The note names the limit that applied, "Scaled down to fit the 12000 px limit." with the long-side limit in force; the pair forms follow. For a pair saved Separately whose two sides were scaled down by different limits, the note reads "Both sides are scaled down to fit the size limits." Where the two limits tie exactly, the area limit is named (wording approved by Rich, tests/catalog/wording.md).
 - Cases: 4
 
 The note about the size limit is called the clamp note here. EXP-06.1 and EXP-06.2 are about which notes show and in what order; EXP-06.3 and EXP-06.4 are about the clamp note's words.
@@ -562,7 +562,7 @@ On a fail, record: the row number, what you saw instead, a screenshot (press the
 - Changed: 1.10.0
 - Anchors: `#btnCopy`, "Photo copied (PNG)."
 - Source: `js/app/export.js` (`Exporter.copy`, `runExport`)
-- Ruling: R16. With JPEG chosen and a Transparent fill, Copy gives a PNG whose empty areas are white, matching the note and Download. The app already does this.
+- Ruling: R16. With JPEG chosen and a Transparent fill, Copy gives a PNG whose empty areas are white, matching the note and Download.
 - Cases: 2
 
 ### EXP-12.1 Copy puts a PNG on the clipboard though JPEG is chosen   [auto: phone]
@@ -719,7 +719,7 @@ If the browser refuses to share because the tap was too long ago (a slow export)
 - Changed: 1.10.0
 - Anchors: `#btnShare`, "Share now", "Tap Share now to open the share sheet."
 - Source: `js/app/export.js` (`shareFiles`, `shareExport`, `sharePending`, `toastSaved`); `js/app/export-controls.js` (`bindExport`, `syncSaveButtons`)
-- Ruling: R99. Each sentence of a finished message is its own line, and a message of lines is never cut (Rich, 2026-11-18). The app does this since 1.10.0.
+- Ruling: R99. Each sentence of a finished message is its own line, and a message of lines is never cut (Rich, 2026-11-18).
 - Cases: 2
 
 ### EXP-15.1 A refused share leaves Share now, which shares the same file   [auto: phone]
@@ -882,7 +882,7 @@ Only one export runs at a time. While it runs, the save buttons, **Together** | 
 - Changed: 1.10.0
 - Anchors: `#btnDownload`, `#pairOutput`, `#btnUnpair`, `#btnCornerDownload`
 - Source: `js/app/export.js` (`doExport`, `runWithProgress`); `js/app/export-controls.js` (`syncSaveButtons`, `syncExportLock`); `js/app/shell.js` (`syncHistoryButtons`); `js/app/corner-shots.js` (`syncCornerShots`); `js/app/pair.js` (`syncPair`)
-- Ruling: R17. During an export, Size, Format, the options sheet's settings, Load edits, Undo, Redo and Add back are dimmed along with the save buttons; the step tabs stay live. The app does this since 1.10.0.
+- Ruling: R17. During an export, Size, Format, the options sheet's settings, Load edits, Undo, Redo and Add back are dimmed along with the save buttons; the step tabs stay live.
 - Cases: 2
 
 ### EXP-18.1 While an export runs, the other save buttons are dimmed   [auto: both]
@@ -1024,7 +1024,7 @@ On a fail, record: the row number, what you saw instead, a screenshot.
 - Changed: none
 - Anchors: `#btnNextCard`, "Next card shows once these edits are exported."
 - Source: `js/app/export-controls.js` (`syncNextCard`, `bindExport`); `js/app/export.js` (`markExported`)
-- Ruling: R62. The Next card tip need not mention the wait while **Share now** is pending. The app already does this.
+- Ruling: R62. The Next card tip need not mention the wait while **Share now** is pending.
 - Cases: 2
 
 ### EXP-21.1 Next card shows once the edits are exported, and opens the picker   [auto: phone]
@@ -1205,7 +1205,7 @@ The **Quality** slider in **Export options** sets the JPEG or WebP quality from 
 - Changed: none
 - Anchors: `#quality`, `#qualityValue`, `#qualityRow`, `CONFIG.export.quality`
 - Source: `js/app/export-controls.js` (`buildQualityRow`, `bindExportSettings`, `syncExportControls`); `js/app/export.js` (`encodeCanvas`)
-- Ruling: R5. Undoing a change to an export setting also puts the remembered setting back. The app already does this.
+- Ruling: R5. Undoing a change to an export setting also puts the remembered setting back.
 - Cases: 4
 
 In these cases, "open the options" means: tap the options tab (the tab with an up arrow on the top edge of the controls), and wait for **Export options** to rise; "close the options" means: tap the **×** at their top right (while they are up, the top bar and the Size and Format choices can't be reached).
@@ -1310,7 +1310,7 @@ The **Interpolation** row picks **Bilinear** or **Bicubic (sharper, slower)**; t
 - Changed: none
 - Anchors: `#interp`, `#interpValue`, "Bicubic (sharper, slower)", `CONFIG.export.interp`
 - Source: `js/app/export-controls.js` (`buildInterpolationRow`, `bindExportSettings`, `syncExportControls`)
-- Ruling: R5. Undoing a change to an export setting also puts the remembered setting back. The app already does this.
+- Ruling: R5. Undoing a change to an export setting also puts the remembered setting back.
 - Cases: 1
 
 ### EXP-25.1 Interpolation picks Bilinear or Bicubic, one undo step each   [auto: phone]
@@ -1350,7 +1350,7 @@ The **Fill outside photo** row, with a swatch of the color, picks **Transparent*
 - Changed: none
 - Anchors: `#fill`, `#fillSwatch`, `CONFIG.export.fill`, "Fill outside photo"
 - Source: `js/app/export-controls.js` (`buildFillRows`, `bindFill`, `syncFill`)
-- Ruling: R5. Undoing a change to an export setting also puts the remembered setting back. The app already does this.
+- Ruling: R5. Undoing a change to an export setting also puts the remembered setting back.
 - Cases: 1
 
 ### EXP-26.1 Fill outside photo picks a color and shows its swatch   [auto: phone]
@@ -1526,7 +1526,7 @@ On a fail, record: the row number, what you saw instead, a screenshot, and both 
 - Changed: none
 - Anchors: `#exportResetRow`, "Reset export settings", `CONFIG.export.quality`
 - Source: `js/app/export-controls.js` (`buildExportResetRow`); `js/app/shell.js` (`resetStep`)
-- Ruling: R63. **Reset export settings** leaves Together / Separately and the corner-shots output as they are, and in a pair resets both sides. The app already does this.
+- Ruling: R63. **Reset export settings** leaves Together / Separately and the corner-shots output as they are, and in a pair resets both sides.
 - Cases: 1
 
 ### EXP-29.1 Reset export settings puts five settings back in one undo step   [auto: phone]
@@ -1717,7 +1717,7 @@ The saved photo is at most 12000 px on its long side and 16,777,216 px in area; 
 - Changed: 1.10.0
 - Anchors: `CONFIG.maxOutputPx`, `CONFIG.maxOutputArea`
 - Source: `js/engine.js` (`outputSize`); `js/app/export.js` (`offeredUpscale`, `isUpscaleBigger`)
-- Ruling: R37, widened 16 November. The Upscale question is asked only when **Yes** would save a bigger file than **No**: with upscaling already switched on from a link, and the area cap holding the output, it is not asked. The app does this since 1.10.0.
+- Ruling: R37, widened 16 November. The Upscale question is asked only when **Yes** would save a bigger file than **No**: with upscaling already switched on from a link, and the area cap holding the output, it is not asked.
 - Cases: 2
 
 The sample photos are too small to reach 12000 px on a side at their own resolution, and with upscaling on the area cap binds first, so EXP-34.2 lowers the side cap with a link to show the rule.
@@ -1878,7 +1878,7 @@ When the browser can't encode the chosen format (WebP in Safari), the file is sa
 - Changed: 1.10.0
 - Anchors: " isn’t supported by this browser, so it was saved as "
 - Source: `js/app/export.js` (`extensionFor`, `fallbackNote`, `toastSaved`)
-- Ruling: R64. This message explains a result that would otherwise look like a fault, so it needs no next step. The app already does this. R99. Each sentence of a finished message is its own line, and a message of lines is never cut (Rich, 2026-11-18). The app does this since 1.10.0.
+- Ruling: R64. This message explains a result that would otherwise look like a fault, so it needs no next step. R99. Each sentence of a finished message is its own line, and a message of lines is never cut (Rich, 2026-11-18).
 - Cases: 2
 
 Playwright's WebKit can save WebP (a probe on 16 November 2026: its canvas encoded image/webp), so only a real iPhone shows the fallback; EXP-38.2 proves the app's side with a browser made unable to save WebP.

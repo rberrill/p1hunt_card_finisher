@@ -35,6 +35,9 @@ kinds below.
 | B: everything else | The catalog's area files, `tests/checklists/`, and the comments in `js/`, `css/`, `index.html`, `tests/*.js`, `tests/automation/`, `tests/tools/` and the scripts under `.claude/` | Scan: searched by pattern, hits read in context. Full: read in full by agents |
 | Never | `.git/`, `tests/node_modules/`, `tests/runs/`, `tests/test-results/`, `tests/playwright-report/`, `archive/`, `samples/` | |
 
+`tests/catalog/rulings.md` is a closed record (Rich, 2026-11-29): a difference between it and
+a catalog entry is not a finding, and it is not edited.
+
 **A file that isn't there** (in a cloud session: `CLAUDE.local.md`, the decision log, the
 feature requests) does not stop the sweep. The report opens with what could not be read, and a
 finding that needs one of those files to settle (a rule with no source, a superseded decision)
@@ -49,7 +52,7 @@ is listed as **unverified here**, not raised.
 | Blocking rule | A never, don't, must, always or only that has a **concrete cost**: an extra step, a blocked tool, a forced question, work done twice. Inventory every such line; report only those whose cost can be named, with who set it (Rich and the date, Claude's call, or no source). Rich's dated decisions and the hard constraints are included, marked as his |
 | Over-instruction | Text that makes Claude slower or more hesitant than intended: repeated emphasis, one rule restated in several files, a step that forces a question where a sensible default exists, a file so long its important lines get lost |
 | Rule with no source | A line that constrains the product or the process with no decision of Rich's behind it, and not marked as Claude's ("A rule needs a source" in `CLAUDE.md`) |
-| Orphaned to-do or list | A TODO or "not yet", an unticked box, a list with a missing or unfinished item, a "Waiting on" whose blocker is gone, a find-out item whose case is gone, a FIX ruling with no case and no bug, a bug row whose case is gone |
+| Orphaned to-do or list | A TODO or "not yet", an unticked box, a list with a missing or unfinished item, a "Waiting on" whose blocker is gone, a find-out item whose case is gone, a bug row whose case is gone |
 | Stale or superseded | Text about something that is gone or finished, per-version history or counts in a doc, a note overtaken by a later decision, wording two sessions could read two ways |
 | Duplicate or wrong home | One fact stated in two places, or a fact outside the home that "Keeping this current" in `CLAUDE.md` gives it |
 | Dead reference | A named file, folder, skill, agent, command, script, setting, function or catalog ID that doesn't exist |

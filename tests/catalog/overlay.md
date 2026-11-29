@@ -15,7 +15,7 @@ Tap **Add logo** (red) to pick a PNG, WebP, JPEG or SVG file to place on the pho
 - Changed: 1.10.0
 - Anchors: `#btnOverlayAdd`, `#overlayInput`, "Add a logo or watermark: PNG, WebP, JPG or SVG, up to "
 - Source: `js/app/overlay.js` (`buildAddRow`, `overlayHint`, `logoLimitText`, `bindOverlayControls`, `addOverlayFile`); `index.html` (the logo's file input)
-- Ruling: R83. The hint gives the logo size limit in force, which a link can lower. Rich, 2026-11-18: a limit under 1 MB reads in KB ("up to 64 KB."), and one of 1 MB or more in MB with at most one decimal ("5 MB", "1.5 MB"), in the hint and in the too-big refusal alike. The app does this since 1.10.0.
+- Ruling: R83. The hint gives the logo size limit in force, which a link can lower. Rich, 2026-11-18: a limit under 1 MB reads in KB ("up to 64 KB."), and one of 1 MB or more in MB with at most one decimal ("5 MB", "1.5 MB"), in the hint and in the too-big refusal alike.
 - Cases: 4
 
 ### OVL-01.1 Add logo picks a file and places it   [auto: phone, webkit]
@@ -276,7 +276,7 @@ A newly added logo lands in the center of the frame, a quarter of its width, at 
 - Changed: 1.10.0
 - Anchors: `#btnOverlayAdd`, `#overlayOpacityValue`
 - Source: `js/app/overlay.js` (`place`, `defaultPlacement`); `js/engine.js` (`OVERLAY_DEFAULTS`)
-- Ruling: R19. Each add is its own undo step; a drop accepts by extension like the picker (the drops are DND-01 and DND-04). The app does this since 1.10.0.
+- Ruling: R19. Each add is its own undo step; a drop accepts by extension like the picker (the drops are DND-01 and DND-04).
 - Cases: 2
 
 ### OVL-03.1 A new logo lands in the middle, a quarter wide, at 100%   [auto: phone]
@@ -569,7 +569,7 @@ On a fail, record: the row number, what you saw instead, a screenshot.
 - Changed: 1.10.0
 - Anchors: `#toolOverlayReplace`, "Choose another logo"
 - Source: `js/app/overlay.js` (`bindOverlayControls`, `addOverlayFile`, `place`, `setPlacement`, `saveToBrowser`); `js/engine.js` (`clampOverlay`)
-- Ruling: R18. The replacement logo takes the old logo's position, width and opacity; a new logo of another shape keeps the old one's center and width, then is clamped inside the crop; a logo dropped or pasted on Overlay while one is placed is a replacement and does the same. The app does this since 1.10.0.
+- Ruling: R18. The replacement logo takes the old logo's position, width and opacity; a new logo of another shape keeps the old one's center and width, then is clamped inside the crop; a logo dropped or pasted on Overlay while one is placed is a replacement and does the same.
 - Cases: 3
 
 ### OVL-09.1 A replacement logo takes the old one's place, width and opacity   [auto: phone]
@@ -674,7 +674,7 @@ On a fail, record: the row number, what you saw instead, a screenshot.
 - Changed: none
 - Anchors: `#toolOverlayRemove`, "Take the logo off this photo"
 - Source: `js/app/overlay.js` (`removeOverlay`)
-- Ruling: R22. Remove leaves this photo's logo in storage, so Undo still brings it back after a reload and Resume. The app already does this.
+- Ruling: R22. Remove leaves this photo's logo in storage, so Undo still brings it back after a reload and Resume.
 - Cases: 1
 
 ### OVL-11.1 Remove takes the logo off this photo and keeps the saved one   [auto: phone]
@@ -779,7 +779,7 @@ A file that can't be used puts a red message in place of the hint or **Opacity**
 - Changed: 1.10.0
 - Anchors: `#overlayStatus`, "Couldn’t read that image. Try another PNG, WebP, JPG or SVG file.", " MB. The logo limit is "
 - Source: `js/app/overlay.js` (`setMessage`, `addOverlayFile`, `overlayStateChanged`, `syncOverlay`); `js/app/shell.js` (`setTab`); `js/app/pair.js` (`applySide`)
-- Ruling: R59. Messages say "logo" where they said "overlay"; button names are not touched. The app does this since 1.10.0.
+- Ruling: R59. Messages say "logo" where they said "overlay"; button names are not touched.
 - Cases: 4
 
 ### OVL-14.1 A file that isn't a picture gets a red message in place of the hint   [auto: phone]
@@ -873,7 +873,7 @@ On the Overlay step the photo is locked: every press, pinch and wheel turn acts 
 - Changed: none
 - Anchors: "On this step the photo stays framed as set in Crop."
 - Source: `js/app/input.js` (`onPointerDown`, `onWheel`); `js/app/overlay.js` (`overlayPointerDown`)
-- Ruling: R84. On Overlay the photo is locked: with no logo placed, every touch and the wheel do nothing. The app already does this.
+- Ruling: R84. On Overlay the photo is locked: with no logo placed, every touch and the wheel do nothing.
 - Cases: 3
 
 ### OVL-15.1 A drag and a pinch on the photo move the logo, not the photo   [auto: phone, webkit]
@@ -942,7 +942,7 @@ Dragging anywhere on the photo, except on one of the logo's corner handles, move
 - Changed: 1.10.0
 - Anchors: "Tap a ring to snap the logo to that corner, side or the center."
 - Source: `js/app/overlay.js` (`overlayPointerDown`, `gesturePlacement`, `overlayPointerMove`); `js/app/input.js` (`onPointerDown`, `onPointerMove`, `onPointerUp`, `onPointerCancel`)
-- Ruling: R8. A cancelled drag puts the logo back, with no undo step. The app does this since 1.10.0.
+- Ruling: R8. A cancelled drag puts the logo back, with no undo step.
 - Cases: 3
 
 ### OVL-16.1 Dragging the logo moves it, one undo step   [auto: phone, webkit]
@@ -1012,7 +1012,7 @@ A press within 24 px of one of the logo's corner handles, then a drag, resizes t
 - Changed: 1.10.0
 - Anchors: `CONFIG.handle.hitRadius`, "drag a corner or pinch to resize."
 - Source: `js/app/overlay.js` (`hitCorner`, `overlayPointerDown`, `gesturePlacement`); `js/app/input.js` (`onPointerCancel`); `js/engine.js` (`clampOverlay`)
-- Ruling: R8. A cancelled corner drag puts the logo back as it was, with no undo step. The app does this since 1.10.0.
+- Ruling: R8. A cancelled corner drag puts the logo back as it was, with no undo step.
 - Cases: 3
 
 ### OVL-17.1 Dragging a corner resizes the logo, its shape and the far corner kept   [auto: phone, webkit]
@@ -1078,7 +1078,7 @@ A two-finger pinch resizes and moves the logo; if one finger lifts, the other ca
 - Changed: 1.10.0
 - Anchors: "drag a corner or pinch to resize."
 - Source: `js/app/overlay.js` (`overlayPointerDown`, `gesturePlacement`, `overlayPinchEnded`); `js/app/input.js` (`onPointerCancel`)
-- Ruling: R8. A cancelled pinch puts the logo back as it was, with no undo step. The app does this since 1.10.0.
+- Ruling: R8. A cancelled pinch puts the logo back as it was, with no undo step.
 - Cases: 3
 
 ### OVL-18.1 A pinch resizes the logo, one undo step   [auto: phone, webkit]
@@ -1177,7 +1177,7 @@ A still tap on a ring snaps the logo there, 3% of the frame's width in from the 
 - Changed: 1.10.0
 - Anchors: "Tap a ring to snap the logo to that corner, side or the center."
 - Source: `js/app/overlay.js` (`hitSpot`, `overlaySpotTap`); `js/app/input.js` (`onPointerCancel`); `js/engine.js` (`snapOverlay`)
-- Ruling: R8. A press on a ring that the browser cancels does not snap the logo, and makes no undo step. The app does this since 1.10.0.
+- Ruling: R8. A press on a ring that the browser cancels does not snap the logo, and makes no undo step.
 - Cases: 2
 
 ### OVL-20.1 Tapping a corner ring snaps the logo there, one undo step   [auto: phone, webkit]
@@ -1254,7 +1254,7 @@ The rings fade out while a gesture runs and back in after it; a tapped ring ligh
 - Changed: none
 - Anchors: none
 - Source: `js/app/overlay.js` (`aimRings`, `ringAlphaAt`, `areRingsWanted`, `drawnPlacement`, `litSpotAt`)
-- Ruling: R71. Under reduced motion the **Before levels** badge still fades, the snap rings don't, and one fade is 60 ms. The app already does this.
+- Ruling: R71. Under reduced motion the **Before levels** badge still fades, the snap rings don't, and one fade is 60 ms.
 - Cases: 4
 
 ### OVL-22.1 The rings fade during a drag, for a person to judge   [eye]
@@ -1548,7 +1548,7 @@ Adding a logo by the button, a drop or a paste makes it the saved logo. While th
 - Changed: 1.10.0
 - Anchors: `CONFIG.session.saveDelayMs`, "This logo works on this photo, but it can’t be saved in this browser."
 - Source: `js/app/overlay.js` (`addOverlayFile`, `saveToBrowser`, `overlayStateChanged`)
-- Ruling: R64. This message explains a result that would otherwise look like a fault, so it needs no next step. The app already does this. R59. Messages say "logo" where they said "overlay"; button names are not touched. The app does this since 1.10.0. R36. Changes are saved sooner (about 0.1 s after each); the saved logo's position, size and opacity share that wait. The app does this since 1.10.0.
+- Ruling: R64. This message explains a result that would otherwise look like a fault, so it needs no next step. R59. Messages say "logo" where they said "overlay"; button names are not touched. R36. Changes are saved sooner (about 0.1 s after each); the saved logo's position, size and opacity share that wait.
 - Cases: 4
 
 ### OVL-28.1 A change to the saved logo's place is kept in the browser   [auto: phone, webkit]
@@ -1805,7 +1805,7 @@ With invalid corners, **Add logo**, **Use saved overlay** and **Replace logo** a
 - Changed: 1.10.0
 - Anchors: `#btnOverlayAdd`, `#btnUseSaved`, `#toolOverlayReplace`, "Fix the corners in Perspective first."
 - Source: `js/app/overlay.js` (`syncOverlay`, `syncOverlayTools`)
-- Ruling: R11. With invalid corners, **Add logo**, **Use saved overlay** and **Replace logo** are dimmed and the line above the controls reads "Fix the corners in Perspective first." The app does this since 1.10.0.
+- Ruling: R11. With invalid corners, **Add logo**, **Use saved overlay** and **Replace logo** are dimmed and the line above the controls reads "Fix the corners in Perspective first."
 - Cases: 2
 
 ### OVL-31.1 With crossed corners Add logo and Use saved overlay are greyed out   [auto: phone]

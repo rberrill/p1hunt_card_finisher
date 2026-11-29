@@ -1,6 +1,6 @@
 ---
 name: fixer
-description: Fixes ONE Card Finisher bug or builds ONE ruling in the app's code (js/, css/, index.html), test-first. Use for a row in tests/bugs.md or a FIX ruling whose design is already agreed. Give it the bug or ruling number and a port for its runs. Not for detection tuning or anything whose design Rich has not agreed.
+description: Fixes ONE Card Finisher bug or builds ONE ruling in the app's code (js/, css/, index.html), test-first. Use for a row in tests/bugs.md that reads Fix (a ruling written into a catalog entry and not yet built has a row naming its entry). Give it the bug number and a port for its runs. Not for detection tuning or anything whose design Rich has not agreed.
 model: inherit
 effort: high
 disallowedTools: Agent, Workflow
@@ -13,9 +13,10 @@ may name a small group of bugs on the same flow (Rich, 2026-11-17): fix them tog
 and report on each. The model
 and effort above are Claude's choices, not Rich's.
 
-Before anything else, read the bug's row in `tests/bugs.md`, its ruling in
-`tests/catalog/rulings.md`, any approved wording in `tests/catalog/wording.md`, the catalog
-cases the row names, and their tests. The rules for the code load when you open the files.
+Before anything else, read the bug's row in `tests/bugs.md`, the catalog entry and the cases
+the row names (the entry's `Ruling:` field holds what Rich decided; `tests/catalog/rulings.md`
+is a closed record, not the spec; Rich, 2026-11-29), any approved wording in `tests/catalog/wording.md`, and the
+cases' tests. The rules for the code load when you open the files.
 
 Rules:
 

@@ -20,7 +20,7 @@ A static web app that straightens, crops and color-corrects phone photos of trad
    - **the catalog** (`tests/catalog/`): every capability of the app with its test cases, written so a stranger can run any of them. The selftest checks it both ways against the code;
    - **the automated cases** (`tests/automation/`, Playwright; npm in `tests/` only): they drive the app as a person would and save a screenshot for every verdict. A case runs only in the browsers where its verdict could differ;
    - **the phone checklist** (`tests/checklists/`), generated, never written from memory: the phone cases of what changed, the main flow, and the find-out items only a real iPhone can settle. Rich runs it on the UAT site (https://rberrill.github.io/p1hunt_card_finisher_uat/), which serves unreleased builds over HTTPS;
-   - **rulings and wording:** a behavior nobody has ruled on, and any new words on screen, go to Rich before they are built (`rulings.md`, `wording.md` in the catalog).
+   - **rulings and wording:** a behavior nobody has ruled on, and any new words on screen, go to Rich before they are built. His decision is written into the catalog entry it decides (its `Ruling:` field); approved words go in the catalog's `wording.md`. `rulings.md` is a closed record (Rich, 2026-11-29).
 
    Delegated work goes to the agents in `.claude/agents/` (Rich, 2026-11-17).
 

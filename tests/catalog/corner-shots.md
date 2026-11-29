@@ -204,7 +204,7 @@ A line reads **4 photos · N × N px · FORMAT** or **Sheet W × H px · N px co
 - Changed: 1.10.0
 - Anchors: `#cornerReadout`, " px corners · ", " · the card is too small", " · fix the corners in Perspective first"
 - Source: `js/app/corner-shots.js` (`readout`, `syncCornerShots`)
-- Ruling: R20. The line gives the real reason the corner shots can't be made, ending "· the card is too small" when that is the reason and "· fix the corners in Perspective first" for any other, and both save buttons are dimmed. The app does this since 1.10.0.
+- Ruling: R20. The line gives the real reason the corner shots can't be made, ending "· the card is too small" when that is the reason and "· fix the corners in Perspective first" for any other, and both save buttons are dimmed.
 - Cases: 3
 
 ### CNR-04.1 The size line gives the sheet's or each photo's size, and the format   [auto: phone]
@@ -273,7 +273,7 @@ On a fail, record: the row number, what you saw instead, a screenshot.
 - Changed: 1.10.0
 - Anchors: `#btnCornerShare`, "Share corners", "Share the corner shots (Save Image puts them in Photos)"
 - Source: `js/app/corner-shots.js` (`syncCornerShots`, `bindCornerShots`, `saveCornerShots`, `shareCornerShots`)
-- Ruling: R21. Corner shots check again whether Share can show each time the screen updates, as Export does. The app does this since 1.10.0.
+- Ruling: R21. Corner shots check again whether Share can show each time the screen updates, as Export does.
 - Cases: 4
 
 ### CNR-05.1 Share corners opens the iPhone's share sheet with the sheet, or all four photos   [phone]
@@ -439,7 +439,7 @@ After a slow render the share button reads **Share now**: it stays live while th
 - Changed: none
 - Anchors: `#btnCornerShare`, "Share now"
 - Source: `js/app/corner-shots.js` (`shareCornerShots`, `syncCornerShots`, `bindCornerShots`); `js/app/state.js` (`stateChanged`)
-- Ruling: R21. Next card stays independent of corner shots: a corner-shots Share now doesn't hide it. The app already does this.
+- Ruling: R21. Next card stays independent of corner shots: a corner-shots Share now doesn't hide it.
 - Cases: 4
 
 ### CNR-07.1 Share now shares the files already made, without asking again   [auto: phone]
@@ -538,7 +538,7 @@ Both buttons are dimmed while the corner shots can't be made (the corners are in
 - Changed: 1.10.0
 - Anchors: `#btnCornerShare`, `#btnCornerDownload`
 - Source: `js/app/corner-shots.js` (`syncCornerShots`, `saveCornerShots`); `js/engine.js` (`cornerShots`)
-- Ruling: R20. The line gives the real reason the corner shots can't be made, ending "· the card is too small" when that is the reason and "· fix the corners in Perspective first" for any other, and both save buttons are dimmed. The app does this since 1.10.0.
+- Ruling: R20. The line gives the real reason the corner shots can't be made, ending "· the card is too small" when that is the reason and "· fix the corners in Perspective first" for any other, and both save buttons are dimmed.
 - Cases: 4
 
 ### CNR-08.1 Invalid corners dim Share corners and Download corners   [auto: phone]

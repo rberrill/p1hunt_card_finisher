@@ -140,7 +140,7 @@ On a fail, record: the row number, what you saw instead, a screenshot.
 - Changed: none
 - Anchors: `#levelsPicks`, "Pick white", "Tap something white"
 - Source: `js/app/levels.js` (`buildPickRow`, `armDropper`, `levelsHint`, `syncLevels`)
-- Ruling: R69. Escape closes a phone sheet and nothing else: not **Tap to find card**, not a Levels pick. The app already does this.
+- Ruling: R69. Escape closes a phone sheet and nothing else: not **Tap to find card**, not a Levels pick.
 - Cases: 2
 
 ### LEV-05.1 Pick white arms the picker, and a second tap disarms it   [auto: phone]
@@ -255,7 +255,7 @@ With a pick armed, a press on the photo aims, and the color is taken where the f
 - Changed: 1.10.0
 - Anchors: "Tap something white", "Tap something black", `CONFIG.levels.sampleRadiusPx`
 - Source: `js/app/input.js` (`stepGesture`, `onPointerMove`, `startPinch`, `endGesture`); `js/app/levels.js` (`pickAt`)
-- Ruling: R8. A second finger cancels the pick and leaves the color picker armed. The app does this since 1.10.0. R72. While a pick is armed one finger can't pan, and the color is taken where the finger lifts. The app already does this.
+- Ruling: R8. A second finger cancels the pick and leaves the color picker armed. R72. While a pick is armed one finger can't pan, and the color is taken where the finger lifts.
 - Cases: 2
 
 ### LEV-08.1 The color is taken where the finger lifts, and the photo does not move   [auto: phone, webkit]
@@ -359,7 +359,7 @@ A pick reads a small square patch of the full-resolution photo under the point (
 - Changed: none
 - Anchors: `CONFIG.levels.sampleRadiusPx`, `CONFIG.levels.sampleTrim`
 - Source: `js/app/levels.js` (`pickAt`); `js/engine.js` (`meanColor`)
-- Ruling: R55. A pick reads the half of the tapped patch's pixels nearest its median brightness (Claude's design, accepted by Rich). The app already does this.
+- Ruling: R55. A pick reads the half of the tapped patch's pixels nearest its median brightness (Claude's design, accepted by Rich).
 - Cases: 2
 
 ### LEV-10.1 A pick reads the half of its patch nearest the middle brightness   [auto: desktop]
@@ -444,7 +444,7 @@ A pick that can't work shows a warning and leaves the color picker armed: a spot
 - Changed: 1.10.0
 - Anchors: "That spot is outside the photo.", "That spot is darker than the black point. Pick something brighter.", "That spot is too light to be a black point. ", "That spot is brighter than the white point. Pick something darker.", `CONFIG.levels.maxBlackLuma`
 - Source: `js/app/levels.js` (`pickAt`, `isInCrop`, `pickProblem`)
-- Ruling: R38. A tap outside the visible picture is ignored and the pick stays armed. The app does this since 1.10.0 where the tap is over the part of the photo the step hides; where it is past the photo's own edge it still warns (LEV-12.1).
+- Ruling: R38. A tap over the part of the photo the step hides is ignored and the pick stays armed (LEV-12.5); a tap past the photo's own edge shows "That spot is outside the photo." (LEV-12.1).
 - Cases: 5
 
 ### LEV-12.1 A tap outside the photo warns and stays armed   [auto: phone]
@@ -552,7 +552,7 @@ A ring labelled **W** or **B** marks where each point was picked (Auto's points 
 - Changed: 1.10.0
 - Anchors: "W", "B"
 - Source: `js/app/levels.js` (`drawPickMarker`, `drawLevelsOverlay`)
-- Ruling: R39. The W and B are white letters with a dark outline, as the corner outline is drawn, so they can be read on a white spot. The app does this since 1.10.0.
+- Ruling: R39. The W and B are white letters with a dark outline, as the corner outline is drawn, so they can be read on a white spot.
 - Cases: 2
 
 ### LEV-13.1 The pick marks, for a person to judge   [eye]
@@ -610,7 +610,7 @@ On a fail, record: the row number, what you saw instead, the screenshot.
 - Changed: 1.10.0
 - Anchors: `#toolAutoLevels`, `CONFIG.levels.autoBlackMaxSpread`
 - Source: `js/app/levels.js` (`autoLevelsDraft`, `renderSmall`); `js/engine.js` (`autoLevels`)
-- Ruling: R73. Auto's pop-up when it works goes, as a pick shows none; its failure message stays. The app does this since 1.10.0. R64. The failure message, "Couldn’t estimate levels from this image.", explains a result that would otherwise look like a fault, so it needs no next step. The app already does this.
+- Ruling: R73. Auto's pop-up when it works goes, as a pick shows none; its failure message stays. R64. The failure message, "Couldn’t estimate levels from this image.", explains a result that would otherwise look like a fault, so it needs no next step.
 - Cases: 5
 
 ### LEV-14.1 Auto sets both points and removes the pick marks   [auto: phone]
@@ -769,7 +769,7 @@ With no pick armed, press and hold the photo for 250 ms without moving to see it
 - Changed: 1.10.0
 - Anchors: `CONFIG.levels.compareHoldMs`, "Hold the photo to compare"
 - Source: `js/app/input.js` (`panGesture`, `onPointerMove`, `onPointerUp`, `endGesture`); `js/app/levels.js` (`setCompare`, `hasLevelsToCompare`)
-- Ruling: R9. The hold compares only while the photo on screen shows levels: with no draft and no applied levels, or with levels applied and **Clear** tapped but not applied, it does nothing. The app does this since 1.10.0. R10. A press that showed the comparison is never a tap. The app does this since 1.10.0.
+- Ruling: R9. The hold compares only while the photo on screen shows levels: with no draft and no applied levels, or with levels applied and **Clear** tapped but not applied, it does nothing. R10. A press that showed the comparison is never a tap.
 - Cases: 7
 
 ### LEV-16.1 Holding the photo shows it with no levels until it is let go   [auto: phone, webkit]
@@ -919,7 +919,7 @@ While comparing, a badge reading **Before levels** shows at the top left of the 
 - Changed: 1.10.0
 - Anchors: "Before levels"
 - Source: `js/app/levels.js` (`drawCompareBadge`, `drawLevelsOverlay`, `setCompare`, `hasLevelsToCompare`)
-- Ruling: R9. While the photo on screen shows no levels (no draft and no applied levels, or levels applied and **Clear** tapped but not applied) there is no comparison, so no badge. The app does this since 1.10.0. R71. Under reduced motion the **Before levels** badge still fades, the snap rings don't, and one fade is 60 ms. The app already does this.
+- Ruling: R9. While the photo on screen shows no levels (no draft and no applied levels, or levels applied and **Clear** tapped but not applied) there is no comparison, so no badge. R71. Under reduced motion the **Before levels** badge still fades, the snap rings don't, and one fade is 60 ms.
 - Cases: 3
 
 ### LEV-17.1 The Before levels badge, for a person to judge   [eye]
@@ -1230,7 +1230,7 @@ The options sheet, titled **Levels tips** on a phone, holds only the tips: no op
 - Changed: 1.10.0
 - Anchors: `#levelsSheet`, "Levels tips", "Tips and keys"
 - Source: `js/app/levels.js` (`buildLevelsSheet`); `css/app.css` (the Levels step's block; the shell's wide block)
-- Ruling: R74. On a wide screen Levels shows one heading, "Tips and keys", holding the tips then the keys. The app does this since 1.10.0.
+- Ruling: R74. On a wide screen Levels shows one heading, "Tips and keys", holding the tips then the keys.
 - Cases: 2
 
 ### LEV-23.1 The options sheet is the tips alone   [auto: phone]

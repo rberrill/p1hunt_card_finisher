@@ -13,7 +13,7 @@ The app remembers your crop preset, the export settings (Format, Quality, Size, 
 - Changed: 1.10.0
 - Anchors: `CONFIG.storageKey`, `CONFIG.crop.defaultPreset`, `CONFIG.export.longEdge`, `CONFIG.export.format`
 - Source: `js/app/adapters.js` (`Prefs.load`, `Prefs.save`), `js/app/state.js` (`stateChanged`, `exportDefaults`, `cropDefaults`)
-- Ruling: R4. **Reset crop** goes back to the remembered preset and leaves the remembered preset unchanged. The app does this since 1.10.0. R5. Undoing an export setting also rewrites the remembered setting. The app already does this.
+- Ruling: R4. **Reset crop** goes back to the remembered preset and leaves the remembered preset unchanged. R5. Undoing an export setting also rewrites the remembered setting.
 - Cases: 3
 
 That the next photo starts from the settings used last, after a reload too, is STA-19.2; a pair's Together or Separately is PAIR-25.1.
@@ -91,7 +91,7 @@ The open photo and its edits are kept in the browser's database on this device: 
 - Changed: 1.10.0
 - Anchors: `CONFIG.session.dbName`, `CONFIG.session.saveDelayMs`, `#btnResume`
 - Source: `js/app/adapters.js` (`Session.savePhoto`, `Session.flush`, `Session.snapshot`, `Session.put`), `js/app/pair.js` (`savePairSession`), `js/app/overlay.js` (`place`)
-- Ruling: R22. **Remove** leaves this photo's logo in storage, so Undo after Resume can bring it back. The app already does this. R31. A failed open (a file the app can't read) changes nothing: the photo that is open keeps being saved. Its case is STA-22.3.
+- Ruling: R22. **Remove** leaves this photo's logo in storage, so Undo after Resume can bring it back. R31. A failed open (a file the app can't read) changes nothing: the photo that is open keeps being saved. Its case is STA-22.3.
 - Cases: 2
 
 ### STO-02.1 A pair with a logo keeps all six records on the device   [auto: phone, webkit]
@@ -179,7 +179,7 @@ A reload forgets Snap, Grid, **Debug overlay**, the chosen mode on Perspective a
 - Changed: none
 - Anchors: `#debugOverlay`, `#rotateGrid`, `#btnUndo`
 - Source: `js/app/core.js` (`app`), `js/app/state.js` (`History`), `js/app/adapters.js` (`Session.snapshot`)
-- Ruling: R89. Snap, Grid, **Debug overlay** and the Perspective and Rotate modes carry over to a new photo, but not over a reload. The app already does this.
+- Ruling: R89. Snap, Grid, **Debug overlay** and the Perspective and Rotate modes carry over to a new photo, but not over a reload.
 - Cases: 4
 
 That Snap and Flatten go back to their start after a reload is STA-18.9, and that they stay as set for a new photo, STA-18.8.
