@@ -757,7 +757,7 @@ Type the angle 10: tap the angle (**0.0°**, at the right of the line above the 
 | 2 | Tap **Export** in the step tabs (the six tabs Perspective to Export, along the bottom) | Export's controls show, with **Download** |
 | 3 | Tap the options tab | EXPORT OPTIONS rise over the photo; **Fill outside photo** reads White |
 | 4 | Choose **Transparent** for **Fill outside photo** | **Fill outside photo** reads Transparent |
-| 5 | Tap **Close** (the cross at the top right of the options) | The options close |
+| 5 | Tap the **×** at the top right of the options | The options close |
 | 6 | Tap **Rotate** in the step tabs | The four triangles show a grey checkerboard of two greys |
 
 Pass: every row's result is seen.

@@ -18,7 +18,7 @@ A card photo is opened from Photos, straightened, turned, cropped, color-correct
 ### FLOW-01.1 Open a card and frame it   [phone]
 Before you start:
 - Device and browser: an iPhone, Safari, a normal tab (not a private one)
-- Build: the test site, https://rberrill.github.io/p1hunt_card_finisher_uat/
+- Build: the UAT site, https://rberrill.github.io/p1hunt_card_finisher_uat/
 - Photo: one of your own photos of a card, in Photos
 - Browser data: whatever is there; this case does not depend on it
 - Starting screen: the app's start screen. If a box offers to resume a photo, tap **Start fresh** first
@@ -40,7 +40,7 @@ On a fail, record: the row number, what you saw instead, a screenshot.
 ### FLOW-01.2 Correct the color and add a logo   [phone]
 Before you start:
 - Device and browser: an iPhone, Safari
-- Build: the test site, https://rberrill.github.io/p1hunt_card_finisher_uat/
+- Build: the UAT site, https://rberrill.github.io/p1hunt_card_finisher_uat/
 - Photo: the card photo from FLOW-01.1, still open
 - Logo: any PNG picture in Photos to use as a logo
 - Browser data: whatever is there
@@ -63,7 +63,7 @@ On a fail, record: the row number, what you saw instead, a screenshot.
 ### FLOW-01.3 Share the finished card to Photos   [phone]
 Before you start:
 - Device and browser: an iPhone, Safari
-- Build: the test site, https://rberrill.github.io/p1hunt_card_finisher_uat/
+- Build: the UAT site, https://rberrill.github.io/p1hunt_card_finisher_uat/
 - Photo: the card photo from FLOW-01.2, still open, with its logo
 - Browser data: whatever is there
 - Starting screen: the photo open on the **Overlay** step, as FLOW-01.2 leaves it
@@ -71,7 +71,7 @@ Before you start:
 | # | Do this | You should see |
 | --- | --- | --- |
 | 1 | Tap **Export** in the step tabs | Sizes (**1080**, **2000**, **3000**, **Original**) and formats (**JPEG**, **PNG**, **WebP**) show in one row; under them **Share** in red, **Download** and **Copy**; no label is cut off |
-| 2 | Tap the small tab with an up arrow on the top edge of the controls | A panel titled **Export options** rises over the lower part of the picture; near its end a line reads "Card Finisher" and a version that contains "dev" |
+| 2 | Tap the small tab with an up arrow on the top edge of the controls | A panel titled **Export options** rises over the lower part of the picture; near its end a line reads "Card Finisher" and the version given with the build |
 | 3 | Tap the **×** at the top right of the panel | The panel goes down |
 | 4 | Tap **Original** in the row of sizes | **Original** turns white (at this size the app never asks about upscaling) |
 | 5 | Tap **Share** | The iOS share sheet opens, showing one picture |
@@ -96,7 +96,8 @@ Added to the home screen, the app opens full screen under its own icon, fits bet
 
 ### FLOW-02.1 Open, edit and save from the home screen   [phone]
 Before you start:
-- Device and browser: an iPhone. The test site, https://rberrill.github.io/p1hunt_card_finisher_uat/, added to the home screen once (in Safari: the Share button, then Add to Home Screen)
+- Device and browser: an iPhone, the app opened from its home screen icon
+- Build: the UAT site, https://rberrill.github.io/p1hunt_card_finisher_uat/, added to the home screen once (in Safari: the Share button, then Add to Home Screen)
 - Photo: one of your own photos of a card, in Photos
 - Browser data: whatever the home screen app holds
 - Starting screen: the iPhone's home screen. The app was last left with no photo to resume (tap **Start fresh** in it once beforehand)

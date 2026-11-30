@@ -429,9 +429,9 @@ Added to the iPhone's home screen, the app shows its own 180 px icon.
 ### STO-08.1 The home-screen icon on an iPhone   [phone]
 Before you start:
 - Device and browser: an iPhone, Safari
-- Build: the test site, https://rberrill.github.io/p1hunt_card_finisher_uat/
+- Build: the UAT site, https://rberrill.github.io/p1hunt_card_finisher_uat/
 - Browser data: none for this site (the site's data cleared in Settings › Safari), in an ordinary tab
-- Starting screen: the start screen; the test site not yet on the home screen
+- Starting screen: the start screen; the UAT site not yet on the home screen
 
 | # | Do this | You should see |
 | --- | --- | --- |
