@@ -59,7 +59,7 @@ Before you start:
 | 1 | Tap **Open** (the folder at the top left; on a phone it has no label) and choose plain-grey.png | The grey picture opens on the Perspective step |
 | 2 | Look at the white outline over the picture | It is a rectangle centered on the picture, a fifth of the picture's width in from each side and a fifth of its height in from the top and the bottom |
 | 3 | Look over the picture's bottom edge | No pop-up message is showing |
-| 4 | Look at the line above the controls (the one line of text at the top of the controls: the block of buttons and sliders under the photo, or in the panel at the right on a wide screen) | It reads "Nothing detected. Drag the corners into place." |
+| 4 | Look at the line above the controls (the one line of text at the top of the controls: the block of buttons and sliders under the photo, or in the panel at the right on a wide screen) | It reads "Nothing detected. Drag the corners into place." with an amber warning icon |
 
 Pass: every row's result is seen.
 On a fail, record: the row number, what you saw instead, a screenshot.
@@ -1617,16 +1617,13 @@ Before you start:
 - Starting screen: the photo open, on the Perspective step, no levels applied
 - Browser data: none for this site (a private window, or the site's data cleared)
 
-Preview is turned off before each change of step, so the case doesn't depend on whether a step change turns it off (PER-27.1).
-
 | # | Do this | You should see |
 | --- | --- | --- |
-| 1 | Tap **Preview** | The corrected card shows; note its colors |
-| 2 | Tap **Preview** again | It reads Off; the outline and handles show |
-| 3 | Tap **Levels** in the step tabs (the six tabs Perspective to Export: along the bottom on a phone, in the top bar on a wide screen) | The Levels step shows, with **Auto** among its buttons |
-| 4 | Tap **Auto** | The photo brightens: an unapplied draft, with **Apply** lit in the line above the controls (the one line of text at the top of the controls: the block of buttons and sliders under the photo, or in the panel at the right on a wide screen) and a white dot on the **Levels** tab |
-| 5 | Tap **Perspective** in the step tabs | The Perspective step shows, **Preview** reading Off |
-| 6 | Tap **Preview** | The corrected card shows with the colors noted in row 1, not the draft's |
+| 1 | Tap **Preview** | It reads On; the corrected card shows; note its colors |
+| 2 | Tap **Levels** in the step tabs (the six tabs Perspective to Export: along the bottom on a phone, in the top bar on a wide screen) | The Levels step shows, with **Auto** among its buttons |
+| 3 | Tap **Auto** | The photo brightens: an unapplied draft, with **Apply** lit in the line above the controls (the one line of text at the top of the controls: the block of buttons and sliders under the photo, or in the panel at the right on a wide screen) and a white dot on the **Levels** tab |
+| 4 | Tap **Perspective** in the step tabs | The Perspective step shows, with **Preview** reading Off: the change of step turned it off |
+| 5 | Tap **Preview** | The corrected card shows with the colors noted in row 1, not the draft's |
 
 Pass: every row's result is seen.
 On a fail, record: the row number, what you saw instead, a screenshot.
@@ -1639,17 +1636,14 @@ Before you start:
 - Starting screen: the photo open, on the Perspective step, no levels applied
 - Browser data: none for this site (a private window, or the site's data cleared)
 
-Preview is turned off before each change of step, so the case doesn't depend on whether a step change turns it off (PER-27.1).
-
 | # | Do this | You should see |
 | --- | --- | --- |
-| 1 | Tap **Preview** | The corrected card shows; note its colors |
-| 2 | Tap **Preview** again | It reads Off; the outline and handles show |
-| 3 | Tap **Levels** in the step tabs (the six tabs Perspective to Export: along the bottom on a phone, in the top bar on a wide screen) | The Levels step shows, with **Auto** among its buttons |
-| 4 | Tap **Auto** | **Apply** is lit in the line above the controls (the one line of text at the top of the controls: the block of buttons and sliders under the photo, or in the panel at the right on a wide screen) |
-| 5 | Tap **Apply** | The white dot on the **Levels** tab has gone, and **Apply** is greyed out |
-| 6 | Tap **Perspective** in the step tabs | The Perspective step shows, **Preview** reading Off |
-| 7 | Tap **Preview** | The corrected card shows the applied, brighter colors |
+| 1 | Tap **Preview** | It reads On; the corrected card shows; note its colors |
+| 2 | Tap **Levels** in the step tabs (the six tabs Perspective to Export: along the bottom on a phone, in the top bar on a wide screen) | The Levels step shows, with **Auto** among its buttons |
+| 3 | Tap **Auto** | **Apply** is lit in the line above the controls (the one line of text at the top of the controls: the block of buttons and sliders under the photo, or in the panel at the right on a wide screen) |
+| 4 | Tap **Apply** | The white dot on the **Levels** tab has gone, and **Apply** is greyed out |
+| 5 | Tap **Perspective** in the step tabs | The Perspective step shows, with **Preview** reading Off: the change of step turned it off |
+| 6 | Tap **Preview** | The corrected card shows the applied, brighter colors |
 
 Pass: every row's result is seen.
 On a fail, record: the row number, what you saw instead, a screenshot.

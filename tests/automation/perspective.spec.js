@@ -82,6 +82,8 @@ const {
   holdNextOpening,
   releaseOpening,
 } = require('./support/front-and-back.js');
+// The status line's words together with its look (the kind of icon and its color).
+const { expectStatus: expectStatusAndLook } = require('./support/messages.js');
 
 // The plain picture with no card in it (tests/fixtures/plain-grey.png, 1200 × 1600 px) and
 // its fallback corners, 20% in from each edge (CONFIG.defaultInsetPct).
@@ -192,8 +194,9 @@ test('PER-02.1 A picture with no card gets the centered rectangle and a line, no
   await check('no pop-up message is showing', async () => {
     await expect(page.locator('#toast')).not.toHaveClass(/is-shown/);
   });
-  await check(`the line reads "${NOTHING_DETECTED}"`, async () => {
+  await check(`the line reads "${NOTHING_DETECTED}" with an amber warning icon`, async () => {
     await expectStatus(page, NOTHING_DETECTED);
+    await expectStatusAndLook(page, 'perspectiveStatus', NOTHING_DETECTED, 'warn');
   });
 });
 
@@ -2075,7 +2078,7 @@ const colorChange = (first, second) => Math.max(...first.map((value, i) => Math.
 // A redraw of the same picture changes the middle's mean color by less than this (it reads 0).
 // PER-27.5's Preview card changes by more (2.6 in Chromium, 2.35 in WebKit).
 const LEVELS_CHANGE_MIN = 2;
-// PER-27.4's row 4. Levels' Auto on IMG_9136 stretches the picture's contrast: the middle's mean
+// PER-27.4's row 3. Levels' Auto on IMG_9136 stretches the picture's contrast: the middle's mean
 // color hardly moves (by about 2 levels, too close to a threshold to decide on), but its lighter
 // parts brighten. Pixel for pixel against the picture before the tap, about 8% of the middle
 // third's pixels brighten by more than BRIGHTER_BY_MIN levels (0 to 255) in Chromium and in
@@ -2089,7 +2092,7 @@ test('PER-27.4 Preview shows the applied levels, not an unapplied draft [phone]'
   check,
 }, testInfo) => {
   const hand = await startOnPerspective(page, testInfo);
-  const colorsBefore = await previewColorsThenOff(page, hand, check);
+  const colorsBefore = await previewColors(page, hand, check);
   const apply = page.locator('#btnApplyLevels');
   const levelsMark = page.locator('[data-step="levels"]:visible .step-tab-mark');
   await goToLevelsForAuto(page, hand, check);
@@ -2115,7 +2118,7 @@ test('PER-27.5 Preview shows levels once they are applied [phone]', async ({
   check,
 }, testInfo) => {
   const hand = await startOnPerspective(page, testInfo);
-  const colorsBefore = await previewColorsThenOff(page, hand, check);
+  const colorsBefore = await previewColors(page, hand, check);
   const apply = page.locator('#btnApplyLevels');
   const levelsMark = page.locator('[data-step="levels"]:visible .step-tab-mark');
   await goToLevelsForAuto(page, hand, check);
@@ -2135,19 +2138,16 @@ test('PER-27.5 Preview shows levels once they are applied [phone]', async ({
   });
 });
 
-// PER-27.4 and PER-27.5's rows 1 and 2: Preview on, its colors noted, then off again so the
-// step change that follows doesn't depend on ruling R88. Returns the colors.
-async function previewColorsThenOff(page, hand, check) {
+// PER-27.4 and PER-27.5's row 1: Preview on, and its colors noted. Preview stays on for the
+// step change that follows, which turns it off (ruling R88). Returns the colors.
+async function previewColors(page, hand, check) {
+  const topLeft = await handleOnPage(page, TOP_LEFT);
   await hand.tap(page.locator('#toolPreview'));
   await waitForStill(page);
   const colors = await middleColor(page);
-  await check('the corrected card shows; note its colors', async () => {
+  await check('it reads On; the corrected card shows; note its colors', async () => {
     await expect(previewState(page)).toHaveText('On');
-  });
-  await hand.tap(page.locator('#toolPreview'));
-  await check('it reads Off; the outline and handles show', async () => {
-    await expect(previewState(page)).toHaveText('Off');
-    expect(await isHandleAt(page, await handleOnPage(page, TOP_LEFT))).toBe(true);
+    expect(await isHandleAt(page, topLeft)).toBe(false);
   });
   return colors;
 }
@@ -2161,11 +2161,15 @@ async function goToLevelsForAuto(page, hand, check) {
   });
 }
 
-// PER-27.4 and PER-27.5's way back: Perspective, where Preview reads Off, then Preview on.
+// PER-27.4 and PER-27.5's way back: Perspective, where the change of step has turned Preview
+// off (ruling R88), then Preview on again.
 async function backToPerspectiveThenPreview(page, hand, check) {
   await goToStep(page, 'perspective', hand);
-  await check('the Perspective step shows, Preview reading Off', async () => {
+  await check('the Perspective step shows, with Preview reading Off: the change of step turned '
+    + 'it off', async () => {
+    await expect(page.locator('#perspectiveArea')).toBeVisible();
     await expect(previewState(page)).toHaveText('Off');
+    expect(await page.evaluate(() => window.__straightener.app.previewMode)).toBe(false);
   });
   await hand.tap(page.locator('#toolPreview'));
   await waitForStill(page);
