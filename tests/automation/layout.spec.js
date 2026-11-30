@@ -803,8 +803,8 @@ async function checkSpareWidths(page, check, hand, steps) {
   }, steps);
 }
 
-// The rows of LAY-15.2 and LAY-15.3 on the Crop step: a swipe on the row of presets scrolls the
-// row inside itself, and the page still has nothing to scroll sideways.
+// The last two rows of LAY-15.2, on the Crop step: a swipe on the row of presets scrolls the row
+// inside itself, and the page still has nothing to scroll sideways.
 async function swipeThePresets(page, check) {
   const scrolledBefore = await rowScroll(page);
   await swipePresetRow(page, 'left');
@@ -836,14 +836,6 @@ test('LAY-15.2 No step scrolls the page sideways on a 375 px phone [small]', asy
   await checkSpareWidths(page, check, hand, cropLast);
   await swipeThePresets(page, check);
 });
-
-test('LAY-15.3 On a phone the row of presets scrolls inside itself, not the page [phone]',
-  async ({ page, check }, testInfo) => {
-    const hand = await startWith(page, testInfo);
-    await goToStep(page, 'crop', hand);
-    await waitForStill(page);
-    await swipeThePresets(page, check);
-  });
 
 /* ---------------- LAY-16 No button label is cut off ---------------- */
 

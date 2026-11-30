@@ -160,7 +160,7 @@ Before you start:
 
 | # | Do this | You should see |
 | --- | --- | --- |
-| 1 | Look at the top bar | The folder icon at its left (**Open photo**), **Undo** and **Redo** sit below the notch and clear of the rounded corners |
+| 1 | Look at the top bar | **Open** (the folder at the top left; on a phone it has no label), **Undo** and **Redo** sit below the notch and clear of the rounded corners |
 | 2 | Look at the step tabs (the six tabs Perspective to Export, along the bottom) | They sit above the home indicator (the bar at the screen's bottom edge), which doesn't cross their labels |
 | 3 | Tap the options tab (the small tab with an up arrow on the top edge of the controls, the block of buttons under the photo) | PERSPECTIVE OPTIONS rise; the sheet's last row sits above the home indicator |
 | 4 | Tap the **×** at the options' top right | The options go down |
@@ -189,8 +189,6 @@ On a fail, record: the row number, what you measured.
 
 On an iPhone the app fills exactly the visible screen, whether Safari's address bar and toolbar show or not, and the page never bounces or rubber-bands when dragged at its edges. LAY-05.1 checks it on an iPhone with the bars showing; LAY-05.2 checks by script that it fills the window at every height.
 
-- Ruling: R105. The app fits whether Safari's bars show or not; making them hide is not a step any case requires.
-
 - Risk: high
 - Check: phone
 - Layout: phone. A desktop browser has no bars that come and go.
@@ -198,6 +196,7 @@ On an iPhone the app fills exactly the visible screen, whether Safari's address 
 - Changed: none
 - Anchors: `#app`
 - Source: `css/app.css` (`html, body`, `#app`)
+- Ruling: R105. The app fits whether Safari's bars show or not; making them hide is not a step any case requires.
 - Cases: 2
 
 ### LAY-05.1 On an iPhone the app sits just above Safari's bar and never bounces   [phone]
@@ -243,11 +242,11 @@ Every control you can touch on the phone is at least 44 px in both directions. T
 
 - Risk: medium
 - Check: script
-- Layout: phone. On a wide screen a few top-bar controls are 36 px (LAY-03); a mouse does not need the larger target.
+- Layout: phone. On a wide screen a few top-bar controls are 36 px tall; a mouse does not need the larger target.
 - Added: 1.10 baseline
 - Changed: none
 - Anchors: `.grabber`, `.icon-button`, `.step-tab`, `.nudge-key`
-- Source: `css/app.css` (the top bar, tab bar, adjustment line, tool, slider, chip, segmented control, nudge pad and sheet parts)
+- Source: `css/app.css` (the top bar, tab bar, adjustment line, tool, slider, chip, segmented control, nudge pad and sheet parts; the wide block's `#btnOpen` and `.top-bar-steps .step-tab`, 36 px tall)
 - Cases: 3
 
 ### LAY-06.1 Every control on every step is at least 44 px   [auto: phone, webkit]
@@ -720,7 +719,7 @@ On every step, at any window size, the page itself never scrolls sideways. (The 
 - Changed: none
 - Anchors: `#app`, `.chip-row`
 - Source: `css/app.css` (`#app`, `.stage`, the phone block's `.chip-row`)
-- Cases: 3
+- Cases: 2
 
 ### LAY-15.1 No step scrolls the page sideways   [auto: both, webkit]
 Before you start:
@@ -767,24 +766,6 @@ Read the page's spare width: in the Console, type `document.documentElement.scro
 
 Pass: every row's result is seen.
 On a fail, record: the row number, the step, the number printed, a screenshot.
-
-### LAY-15.3 On a phone the row of presets scrolls inside itself, not the page   [auto: phone]
-Before you start:
-- Device and browser: a phone-width window, 390 × 844 px, with touch, and the developer tools open on the Console
-- Build: the build under test
-- Browser data: none for this site (a private window, or the site's data cleared)
-- Photo: IMG_9136.JPEG from samples/
-- Starting screen: the photo open, on the Crop step
-
-Read the page's spare width: in the Console, type `document.documentElement.scrollWidth - innerWidth` and press Enter. 0 means the page is no wider than the window, so it has nothing to scroll sideways.
-
-| # | Do this | You should see |
-| --- | --- | --- |
-| 1 | Put a finger on the row of presets (**Free**, **1:1** and the rest, under the photo) and swipe it to the left | The row moves inside itself: presets further along come into view |
-| 2 | Read the page's spare width | 0: the top bar, the photo and the step tabs haven't moved sideways |
-
-Pass: every row's result is seen.
-On a fail, record: the row number, the number printed, a screenshot.
 
 ## LAY-16 No button label is cut off
 
