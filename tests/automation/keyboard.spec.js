@@ -16,7 +16,13 @@ const {
   waitForStill,
   stepNow,
 } = require('./support/app.js');
-const { choiceButton, selectedChoices, waitForQuestion } = require('./support/export.js');
+const {
+  choiceButton,
+  selectedChoices,
+  waitForQuestion,
+  recordExports,
+  exportStarts,
+} = require('./support/export.js');
 const {
   cornersNow,
   handleOnPage,
@@ -63,6 +69,9 @@ const WHEEL_ZOOM_IN_PX = -400;
 const ZOOMED_IN_FACTOR = 1.5;
 // How long a case waits to be sure nothing happened, in ms.
 const NOTHING_HAPPENS_MS = 500;
+// How long a case waits to be sure nothing was saved, in ms: as long as the Upscale question's
+// own cases wait.
+const NOTHING_SAVED_WAIT_MS = 1500;
 // With no Before levels badge drawn, at most this many device pixels of its box differ between
 // two readings (antialiasing); the badge's white text changes far more.
 const BADGE_SAME_MAX = 5;
@@ -790,6 +799,9 @@ test('KEY-13.1 Shift keeps a Free crop\'s shape [desktop]', async ({
 });
 
 test('KEY-14.1 Escape cancels a question [desktop]', async ({ page, check }, testInfo) => {
+  // Every export the app starts is recorded, so an export Escape set off is seen even when its
+  // file would arrive after the wait below.
+  await recordExports(page);
   const hand = await startOn(page, testInfo);
   let downloads = 0;
   page.on('download', () => {
@@ -801,9 +813,12 @@ test('KEY-14.1 Escape cancels a question [desktop]', async ({ page, check }, tes
     await expect(page.locator('#pairPrompt .alert-title')).toHaveText('Upscale to 2000 px?');
   });
   await page.keyboard.press('Escape');
-  await check('Escape: the question box closes and nothing is saved', async () => {
+  await check('Escape: the question box closes; no progress line crosses the top edge of the '
+    + 'controls, and nothing is saved', async () => {
     await waitForQuestion(page, false);
-    await page.waitForTimeout(NOTHING_HAPPENS_MS);
+    await page.waitForTimeout(NOTHING_SAVED_WAIT_MS);
+    expect(await exportStarts(page)).toEqual([]);
+    expect(await page.evaluate(() => !!window.__straightener.app.exporting)).toBe(false);
     expect(downloads).toBe(0);
   });
 });

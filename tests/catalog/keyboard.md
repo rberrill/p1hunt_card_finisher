@@ -669,7 +669,7 @@ Before you start:
 | # | Do this | You should see |
 | --- | --- | --- |
 | 1 | Click **Download** | The question box (the box over the dimmed photo with a question and two or three buttons) asks "Upscale to 2000 px?" |
-| 2 | Press Escape | The question box closes, and no file is saved to the downloads folder |
+| 2 | Press Escape | The question box closes; no progress line crosses the top edge of the controls, and no file is saved to the downloads folder |
 
 Pass: every row's result is seen.
 On a fail, record: the row number, what you saw instead, a screenshot.
