@@ -355,7 +355,9 @@ On a fail, record: the row number, what you saw instead, a screenshot.
 - Changed: none
 - Anchors: `#btnResume`, "Resumed where you left off.", `#btnNextCard`
 - Source: `js/app/start-screen.js` (`resumeSession`); `js/app/state.js` (`openFile`, `restoreLevelsDraft`); `js/app/pair.js` (`restorePair`, `finishResume`)
-- Cases: 4
+- Cases: 2
+
+That **Next card** shows again after a resume is EXP-23.1's case; that a pair comes back as a pair, with **Unpair**, is PAIR-41.1's.
 
 ### STA-07.1 Resume brings back the edits and the step   [auto: phone, webkit]
 Before you start:
@@ -390,43 +392,6 @@ Before you start:
 | 2 | Tap **Auto** in the row of tools | **Discard** and **Apply**, at the two ends of the line at the top of the controls (the block of buttons under the photo), are no longer greyed out, and a white dot sits on the **Levels** tab |
 | 3 | Wait two seconds, then reload the page | The card offers "Resume IMG_9136.JPEG?" |
 | 4 | Tap **Resume** | The photo opens on the Levels step with **Discard** and **Apply** not greyed out and the white dot on the **Levels** tab: the change is still waiting to be applied |
-
-Pass: every row's result is seen.
-On a fail, record: the row number, what you saw instead, a screenshot.
-
-### STA-07.3 Resume brings back Next card after an export   [auto: phone, webkit]
-Before you start:
-- Device and browser: any; a phone-width or a wide window, in a private window, with downloads saved to a folder
-- Build: the build under test
-- Browser data: none for this site (a private window, or the site's data cleared)
-- Photo: IMG_9136.JPEG from samples/
-- Starting screen: IMG_9136.JPEG open (with **Open photo**), on the Perspective step
-
-| # | Do this | You should see |
-| --- | --- | --- |
-| 1 | Tap **Export** in the step tabs (the six tabs Perspective to Export, along the bottom on a phone, in the top bar on a wide screen) | The Export step shows **Download**, and no **Next card** |
-| 2 | Tap **Download** | A question box (the box over the dimmed photo with a question and buttons) asks "Upscale to 2000 px?" |
-| 3 | Tap **No** | A file is saved, and **Next card** shows |
-| 4 | Wait two seconds, then reload the page | The card offers "Resume IMG_9136.JPEG?" |
-| 5 | Tap **Resume** | The photo opens on the Export step, with **Next card** showing |
-
-Pass: every row's result is seen.
-On a fail, record: the row number, what you saw instead, a screenshot.
-
-### STA-07.4 A pair comes back as a pair   [auto: phone, webkit]
-Before you start:
-- Device and browser: any; a phone-width or a wide window, in a private window
-- Build: the build under test
-- Browser data: none for this site (a private window, or the site's data cleared)
-- Photos: 14_front_portrait_raw_white.JPEG and 14_back_portrait_raw_white.JPEG from samples/
-- Starting screen: 14_front_portrait_raw_white.JPEG open (with **Open photo**), on the Export step
-
-| # | Do this | You should see |
-| --- | --- | --- |
-| 1 | Tap **Add back** and choose 14_back_portrait_raw_white.JPEG | The back opens on the Perspective step; **Front** and **Back** show in the top bar, **Back** selected |
-| 2 | Wait two seconds, then reload the page | The card offers both photos, front + back |
-| 3 | Tap **Resume** | The back opens on the Perspective step; **Front** and **Back** show in the top bar with **Back** selected, and **Unpair** beside them |
-| 4 | Tap **Front** in the top bar | The front photo shows, with **Front** selected |
 
 Pass: every row's result is seen.
 On a fail, record: the row number, what you saw instead, a screenshot.

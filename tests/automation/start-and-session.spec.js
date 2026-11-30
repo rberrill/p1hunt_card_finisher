@@ -23,7 +23,6 @@ const {
 } = require('./support/app.js');
 const {
   pickWith,
-  rememberPhoto,
   waitForPhoto,
   waitForSaved,
   waitForStart,
@@ -625,70 +624,6 @@ test('STA-07.2 Resume brings back an unapplied Levels change [phone] [webkit]', 
       expect(resumed.draft).toEqual(draft);
       expect(resumed.applied).toBeNull();
     });
-});
-
-test('STA-07.3 Resume brings back Next card after an export [phone] [webkit]', async ({
-  page,
-  check,
-}, testInfo) => {
-  const hand = await startWithPhoto(page, testInfo);
-  await goToStep(page, 'export', hand);
-  const nextCard = page.locator('#btnNextCard');
-  await check('the Export step shows Download and no Next card', async () => {
-    await expect(page.locator('#btnDownload')).toBeVisible();
-    await expect(nextCard).toBeHidden();
-  });
-  await tapAndSeeQuestion(page, hand, check, page.locator('#btnDownload'),
-    'a question box asks "Upscale to 2000 px?"');
-  const saved = await answerAndSave(page, hand);
-  await check('a file is saved and Next card shows', async () => {
-    expect(saved.name).toBe('IMG_9136-straight.jpg');
-    await expect(nextCard).toBeVisible();
-  });
-  await waitForSaved(page, { exported: true });
-  await reloadToStart(page);
-  await check('the card offers "Resume IMG_9136.JPEG?"', async () => {
-    await expect(page.locator('#resumeName')).toHaveText(PHOTO);
-  });
-  await resumeAs(page, hand, PHOTO);
-  await check('the photo opens on Export with Next card showing', async () => {
-    expect(await stepNow(page)).toBe('export');
-    await expect(nextCard).toBeVisible();
-  });
-});
-
-test('STA-07.4 A pair comes back as a pair [phone] [webkit]', async ({
-  page,
-  check,
-}, testInfo) => {
-  const hand = await startWithPhoto(page, testInfo, FRONT);
-  await goToStep(page, 'export', hand);
-  await addBack(page, hand, BACK);
-  const segment = side => page.locator(`#sideSwitch .segment[data-value="${side}"]`);
-  await check('the back opens on Perspective; Front and Back show, Back selected', async () => {
-    expect(await stepNow(page)).toBe('perspective');
-    await expect(page.locator('#sideSwitch')).toBeVisible();
-    await expect(segment('back')).toHaveAttribute('aria-pressed', 'true');
-  });
-  await reloadToStart(page);
-  await check('the card offers both photos, front + back', async () => {
-    await expect(page.locator('#resumeName')).toHaveText(`${FRONT} + ${BACK}`);
-  });
-  await resumeAs(page, hand, BACK);
-  await check('the back opens on Perspective, Front | Back with Back selected, and Unpair',
-    async () => {
-      expect(await stepNow(page)).toBe('perspective');
-      await expect(page.locator('#sideSwitch')).toBeVisible();
-      await expect(segment('back')).toHaveAttribute('aria-pressed', 'true');
-      await expect(page.locator('#btnUnpair')).toBeVisible();
-    });
-  await rememberPhoto(page);
-  await hand.tap(segment('front'));
-  await waitForPhoto(page, FRONT);
-  await check('Front shows the front photo, with Front selected', async () => {
-    await expect(segment('front')).toHaveAttribute('aria-pressed', 'true');
-    expect((await editState(page)).source.name).toBe(FRONT);
-  });
 });
 
 // Opens the photo, turns it a quarter on Rotate, waits until that is saved and reloads to the
