@@ -68,7 +68,7 @@ On a fail, record: the row number, what you saw instead, a screenshot.
 - Source: `js/app/parts/alert-card.js` (`buildAlertCard`, `hideAlert`); `js/app/input.js` (`onKeyDown`)
 - Cases: 2
 
-UPS-03.2 and UPS-03.3 show the same for the Upscale question: nothing is saved.
+UPS-03.2 and KEY-14.1 show the same for the Upscale question: nothing is saved.
 
 ### QCD-02.1 Cancel and a tap outside leave the pair and open nothing   [auto: phone]
 Before you start:
@@ -309,7 +309,7 @@ On a fail, record: the row number, what you saw instead, a screenshot.
 
 ## QCD-08 Taken down when it no longer applies
 
-A pair's own question (Unpair, New photo) is taken down when the pair ends while it is up; any photo that comes in takes down whatever question is up.
+Any photo that comes in takes down whatever question is up.
 
 - Risk: low
 - Check: script
@@ -320,7 +320,7 @@ A pair's own question (Unpair, New photo) is taken down when the pair ends while
 - Source: `js/app/pair.js` (`syncPair`, `receivePhoto`, `hidePrompt`)
 - Cases: 2
 
-No control can end a pair while its question is up (the question box takes every tap, and every key but Escape), so the first half can't be brought about today; the cases cover the second.
+The code also takes a pair's own question (Unpair, New photo) down if the pair ends while it is up. No control can end a pair then (the question box takes every tap, and every key but Escape), so no case shows it.
 
 ### QCD-08.1 A photo pasted while the Upscale question is up takes it down and opens   [auto: desktop]
 Before you start:
