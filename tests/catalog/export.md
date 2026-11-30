@@ -915,7 +915,7 @@ On a fail, record: the row number, what you saw instead, a screenshot.
 
 - Risk: medium
 - Check: script
-- Layout: both. On a phone it closes any other sheet and opens the Corner shots sheet. On a wide screen it scrolls the side panel to the Corner shots section only if the section isn't wholly in view, and moves the keyboard focus to its output choice.
+- Layout: both. On a phone it opens the Corner shots sheet. On a wide screen it scrolls the side panel to the Corner shots section only if the section isn't wholly in view, and moves the keyboard focus to its output choice.
 - Added: 1.10 baseline
 - Changed: none
 - Anchors: `#btnCornerShots`, `#cornerShotsSheet`, `#cornerOutput`
@@ -929,8 +929,6 @@ Before you start:
 - Browser data: none for this site (a private window, or the site's data cleared)
 - Photo: IMG_9136.JPEG from samples/
 - Starting screen: the photo open, on the Export step, no sheet open
-
-While another sheet is open, its dimmed backdrop covers the buttons, so a tap on **Corner shots** first closes that sheet; this case starts with none open.
 
 | # | Do this | You should see |
 | --- | --- | --- |
@@ -1883,7 +1881,7 @@ While a save runs, a progress line shows along the top edge of the Corner shots 
 - Source: `js/app/export.js` (`progressLine`, `runWithProgress`); `js/app/parts/progress-line.js` (`updateProgressLine`)
 - Cases: 2
 
-On a phone, an open sheet's dimmed backdrop covers **Share**, **Download** and **Copy** (EXP-20.1), so a person can't start the main export with a sheet open; no case shows the main export's line on a sheet.
+On a phone, an open sheet and its dimmed backdrop cover **Share**, **Download** and **Copy**, so a person can't start the main export with a sheet open; no case shows the main export's line on a sheet.
 
 ### EXP-39.1 The main export's line runs on the top edge of Export's controls   [auto: both]
 Before you start:
