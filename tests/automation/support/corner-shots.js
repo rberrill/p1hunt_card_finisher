@@ -436,8 +436,9 @@ async function chooseFixtureLogo(page, chooser, name) {
   }, before);
 }
 
-// Save the corners, the named action in tests/catalog/corner-shots.md: with the Corner shots
-// sheet closed, taps Corner shots, then Download corners (answering the Upscale question with
+// Save the corners, the named action defined in each of CNR-12.1 to CNR-12.4
+// (tests/catalog/corner-shots.md): with the Corner shots sheet closed, taps Corner shots,
+// then Download corners (answering the Upscale question with
 // `answer` if it is asked), waits for `count` files and for the save to end, and closes the
 // sheet. Returns [{ name, file, atMs }] in the order the files arrived.
 async function saveTheCorners(page, hand, count = 1, answer = 'No') {

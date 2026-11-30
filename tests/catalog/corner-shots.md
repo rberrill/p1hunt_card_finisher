@@ -6,7 +6,6 @@ The cases use 01_chrome_flat_black.JPEG, a raw card on a dark mat: its card is f
 
 Words these cases use, besides those in the catalog's README:
 - **the corner size line**: the line of text under **4 photos** and **1 sheet** in the Corner shots sheet.
-- **Save the corners** (a named action): with the Corner shots sheet closed, tap **Corner shots** in the bottom row of buttons on Export, tap **Download corners**, wait for the file, then tap the **×** at the sheet's top right. The sheet goes down again.
 
 ## CNR-01 The Corner shots sheet
 
@@ -802,7 +801,7 @@ Before you start:
 - Photo: 01_chrome_flat_black.JPEG from samples/
 - Starting screen: the photo open, on the Export step
 
-**Save the corners** is the named action defined at the top of this file: **Corner shots**, **Download corners**, then the sheet's **×**.
+Save the corners (a named action): with the Corner shots sheet closed, tap **Corner shots** in the bottom row of buttons on Export, tap **Download corners**, wait for the file, then tap the **×** at the sheet's top right. The sheet goes down again.
 
 | # | Do this | You should see |
 | --- | --- | --- |
@@ -822,7 +821,7 @@ Before you start:
 - Photo: 01_chrome_flat_black.JPEG from samples/
 - Starting screen: the photo open, on the Export step
 
-**Save the corners** is the named action defined at the top of this file: **Corner shots**, **Download corners**, then the sheet's **×**.
+Save the corners (a named action): with the Corner shots sheet closed, tap **Corner shots** in the bottom row of buttons on Export, tap **Download corners**, wait for the file, then tap the **×** at the sheet's top right. The sheet goes down again.
 
 | # | Do this | You should see |
 | --- | --- | --- |
@@ -846,7 +845,7 @@ Before you start:
 - Photo: 01_chrome_flat_black.JPEG from samples/
 - Starting screen: the photo open, on the Export step
 
-**Save the corners** is the named action defined at the top of this file: **Corner shots**, **Download corners**, then the sheet's **×**.
+Save the corners (a named action): with the Corner shots sheet closed, tap **Corner shots** in the bottom row of buttons on Export, tap **Download corners**, wait for the file, then tap the **×** at the sheet's top right. The sheet goes down again.
 
 | # | Do this | You should see |
 | --- | --- | --- |
@@ -871,7 +870,7 @@ Before you start:
 - Photo: 01_chrome_flat_black.JPEG from samples/; the logo green-logo.png from tests/fixtures/ (a solid green square)
 - Starting screen: the photo open, on the Export step, no logo
 
-**Save the corners** is the named action defined at the top of this file: **Corner shots**, **Download corners**, then the sheet's **×**.
+Save the corners (a named action): with the Corner shots sheet closed, tap **Corner shots** in the bottom row of buttons on Export, tap **Download corners**, wait for the file, then tap the **×** at the sheet's top right. The sheet goes down again.
 
 | # | Do this | You should see |
 | --- | --- | --- |
