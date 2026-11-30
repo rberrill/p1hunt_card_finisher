@@ -42,16 +42,9 @@ const {
   openCornerSheet,
   isCornerSheetOpen,
 } = require('./support/corner-shots.js');
-const {
-  startOnLevels,
-  pickButton,
-  armedPick,
-  levelsDot,
-  levelsNow,
-} = require('./support/levels.js');
+const { startOnLevels, levelsDot } = require('./support/levels.js');
 const { presetChip, selectedChips } = require('./support/crop.js');
 const { GROUND_TRUTH, WITHIN_PCT, cornerErrorPct } = require('./support/detection-baselines.js');
-const { chooseBadLogo, fixtureLogo } = require('./support/overlay.js');
 const { waitForSaved, reloadToStart, resumeAs } = require('./support/start-and-session.js');
 const {
   PHOTO,
@@ -161,11 +154,6 @@ const STILL_AFTER_MS = 500;
 // How long TOP-13.8 waits after the step change before the reload, in ms (the case's two
 // seconds).
 const RESUME_WAIT_MS = 2000;
-// The file TOP-13.7 adds as a logo (tests/fixtures/: a line of text, named like a PNG), and the
-// words Overlay shows (js/app/overlay.js).
-const NOT_A_LOGO = 'not-a-logo.png';
-const CANT_READ = 'Couldn’t read that image. Try another PNG, WebP, JPG or SVG file.';
-const OVERLAY_HINT = 'Add a logo or watermark: PNG, WebP, JPG or SVG, up to 5 MB.';
 // The picture with no card in it that TOP-33.1 starts on (tests/fixtures/).
 const PLAIN_GREY = 'plain-grey.png';
 // The message for corners that cross (MSG-52), and how far TOP-23.2 swipes, in CSS px.
@@ -876,29 +864,6 @@ test('TOP-13.1 Changing step cancels Tap to find card [phone]', async ({
     });
 });
 
-test('TOP-13.2 Leaving Levels disarms the picker [phone]', async ({
-  page,
-  check,
-}, testInfo) => {
-  const hand = await startOnLevels(page, testInfo);
-  const hint = page.locator('#levelsHint');
-  await hand.tap(pickButton(page, 'white'));
-  await check('Pick white is selected; the line reads "Tap something white"', async () => {
-    expect(await armedPick(page)).toBe('white');
-    expect(await hasWhiteFill(pickButton(page, 'white'))).toBe(true);
-    await expect(hint).toHaveText('Tap something white');
-  });
-  await tapStep(page, hand, check, 'export', 'Export');
-  await goToStep(page, 'levels', hand);
-  await check('back on Levels neither pick is selected; the line reads "Pick white, or try Auto"',
-    async () => {
-      expect(await armedPick(page)).toBe('');
-      expect(await hasWhiteFill(pickButton(page, 'white'))).toBe(false);
-      expect(await hasWhiteFill(pickButton(page, 'black'))).toBe(false);
-      await expect(hint).toHaveText('Pick white, or try Auto');
-    });
-});
-
 test('TOP-13.3 Changing step with a key closes the open options [phone]', async ({
   page,
   check,
@@ -946,38 +911,6 @@ test('TOP-13.4 Preview turns off at a step change [phone]', async ({
     });
 });
 
-test('TOP-13.5 Leaving Levels ends a compare [desktop]', async ({
-  page,
-  check,
-}, testInfo) => {
-  const hand = await startOnLevels(page, testInfo);
-  await hand.tap(page.locator('#toolAutoLevels'));
-  await hand.tap(page.locator('#btnApplyLevels'));
-  await check('levels are applied', async () => {
-    expect((await levelsNow(page)).applied).toBeTruthy();
-    await expect(levelsDot(page)).toBeHidden();
-  });
-  await page.keyboard.down('c');
-  await check('holding C shows the photo with no levels, with the "Before levels" badge',
-    async () => {
-      expect((await levelsNow(page)).isComparing).toBe(true);
-    });
-  await page.keyboard.press('6');
-  await check('still holding C, 6 opens the Export step', async () => {
-    await expect(stepTab(page, 'export')).toHaveAttribute('aria-selected', 'true');
-  });
-  await page.keyboard.press('4');
-  await check('still holding C, 4 opens Levels: the levels show, with no badge', async () => {
-    await expect(stepTab(page, 'levels')).toHaveAttribute('aria-selected', 'true');
-    expect((await levelsNow(page)).isComparing).toBe(false);
-  });
-  await page.keyboard.up('c');
-  await check('letting go of C changes nothing: the levels still show', async () => {
-    expect((await levelsNow(page)).isComparing).toBe(false);
-    expect((await levelsNow(page)).applied).toBeTruthy();
-  });
-});
-
 test('TOP-13.6 Changing step hides the nudge magnifier [desktop]', async ({
   page,
   check,
@@ -1001,30 +934,6 @@ test('TOP-13.6 Changing step hides the nudge magnifier [desktop]', async ({
   await check('1 opens Perspective, with no round magnifier', async () => {
     await expect(stepTab(page, 'perspective')).toHaveAttribute('aria-selected', 'true');
     expect(await isNudgeMagnifierUp(page)).toBe(false);
-  });
-});
-
-test('TOP-13.7 Leaving Overlay clears its file message [phone]', async ({
-  page,
-  check,
-}, testInfo) => {
-  const hand = await startOn(page, testInfo, 'overlay');
-  const status = page.locator('#overlayStatus');
-  const chooser = await chooseBadLogo(page, hand, page.locator('#btnOverlayAdd'),
-    fixtureLogo(NOT_A_LOGO));
-  await check('Add logo opens the file picker', () => {
-    expect(chooser.isMultiple()).toBe(false);
-  });
-  await check(`a red message reads "${CANT_READ}"; no logo`, async () => {
-    await expect(status).toHaveText(CANT_READ);
-    expect(await styleOf(status.locator('.status-icon'), 'color')).toBe(P1HUNT_RED);
-    expect((await editState(page)).overlay).toBeFalsy();
-  });
-  await tapStep(page, hand, check, 'rotate', 'Rotate');
-  await goToStep(page, 'overlay', hand);
-  await check(`the message has gone: the line reads "${OVERLAY_HINT}"`, async () => {
-    await expect(status).toBeHidden();
-    await expect(page.locator('#overlayHintLine')).toHaveText(OVERLAY_HINT);
   });
 });
 
@@ -1271,7 +1180,7 @@ test('TOP-18.3 Enter and Space on the options tab open the sheet [phone]', async
   });
   await hand.tap(sheetOf(page, 'rotate').locator('.sheet-close'));
   await waitForSheet(page, 'rotate', false);
-  await check('the cross closes the sheet', async () => {
+  await check('the × closes the sheet', async () => {
     expect(await isSheetOpen(page, 'rotate')).toBe(false);
   });
   const hasFocusAgain = await tabTo(page, tab);
@@ -1694,14 +1603,40 @@ test('TOP-23.2 A swipe inside a tall sheet scrolls its content [phone]', async (
     });
 });
 
-test('TOP-24.1 Opening a sheet puts the focus on its cross; a closed sheet is hidden [phone] '
+// The sheet's × as the cases describe it: on the title's row, right of the title, a round
+// button holding a cross (the close icon's two strokes, js/app/parts/icon.js).
+const CLOSE_ICON_PATH = 'M6 6l12 12M18 6 6 18';
+async function expectSheetCross(page, step, close) {
+  // Both boxes are read in one go: the sheet may still be rising, and two separate reads would
+  // catch it at different heights.
+  const { closeBox, titleBox } = await sheetOf(page, step).evaluate(sheet => {
+    const boxOf = el => {
+      const rect = el.getBoundingClientRect();
+      return { x: rect.x, y: rect.y, width: rect.width, height: rect.height };
+    };
+    return {
+      closeBox: boxOf(sheet.querySelector('.sheet-close')),
+      titleBox: boxOf(sheet.querySelector('.sheet-title')),
+    };
+  });
+  expect(closeBox.x).toBeGreaterThan(titleBox.x + titleBox.width);
+  expect(closeBox.y).toBeLessThan(titleBox.y + titleBox.height);
+  expect(closeBox.y + closeBox.height).toBeGreaterThan(titleBox.y);
+  const radiusPx = parseFloat(await styleOf(close, 'borderTopLeftRadius'));
+  expect(radiusPx).toBeCloseTo(closeBox.width / 2, 0);
+  await expect(close.locator('path')).toHaveAttribute('d', CLOSE_ICON_PATH);
+}
+
+test('TOP-24.1 Opening a sheet puts the focus on its ×; a closed sheet is hidden [phone] '
   + '[webkit]', async ({ page, check }, testInfo) => {
   await startOn(page, testInfo, 'rotate');
   const close = sheetOf(page, 'rotate').locator('.sheet-close');
   await optionsTab(page, 'rotate').click();
   await waitForSheet(page, 'rotate', true);
-  await check('ROTATE OPTIONS rises; the focus is on its cross, named Close', async () => {
+  await check('ROTATE OPTIONS rises; the focus is on the × at its top right (a screen reader '
+    + 'reads it as "Close")', async () => {
     await expect(close).toBeFocused();
+    await expectSheetCross(page, 'rotate', close);
     await expect(close).toHaveAttribute('aria-label', 'Close');
   });
   await close.click();
@@ -1711,17 +1646,16 @@ test('TOP-24.1 Opening a sheet puts the focus on its cross; a closed sheet is hi
   });
 });
 
-test('TOP-25.1 The cross closes the sheet [phone]', async ({ page, check }, testInfo) => {
+test('TOP-25.1 The × closes the sheet [phone]', async ({ page, check }, testInfo) => {
   const hand = await startOn(page, testInfo, 'crop');
   await hand.tap(optionsTab(page, 'crop'));
   await waitForSheet(page, 'crop', true);
   const close = sheetOf(page, 'crop').locator('.sheet-close');
-  await check('CROP OPTIONS rises, with a cross named Close at its top right', async () => {
+  await check('CROP OPTIONS rises, with the × at its top right: a cross in a circle (a screen '
+    + 'reader reads it as "Close")', async () => {
     await expect(close).toBeVisible();
+    await expectSheetCross(page, 'crop', close);
     await expect(close).toHaveAttribute('aria-label', 'Close');
-    const closeBox = await close.boundingBox();
-    const titleBox = await sheetOf(page, 'crop').locator('.sheet-title').boundingBox();
-    expect(closeBox.x).toBeGreaterThan(titleBox.x + titleBox.width);
   });
   await hand.tap(close);
   await waitForSheet(page, 'crop', false);
@@ -1920,7 +1854,7 @@ test('TOP-30.1 On a wide screen each step\'s options are listed in the panel [de
     await expect(sheet.locator('.sheet-close')).toBeHidden();
   };
   await check('under Perspective\'s controls: the grey heading PERSPECTIVE OPTIONS, Tap to find '
-    + 'card first; no options tab, dim or cross', async () => {
+    + 'card first; no options tab, dim or ×', async () => {
     await expectInline('perspective');
     await expect(page.locator('#btnFindCard')).toBeVisible();
   });

@@ -164,7 +164,7 @@ Before you start:
 
 | # | Do this | You should see |
 | --- | --- | --- |
-| 1 | Hold the mouse over **Redo** (the arrow curving right, at the right end of the top bar) | The tooltip reads "Redo (Shift+Ctrl/Cmd+Z)", with no mention of Ctrl+Y |
+| 1 | Hold the mouse over **Redo** (the arrow curving right, second from the right end of the top bar, between **Undo** and **Fit to screen**) | The tooltip reads "Redo (Shift+Ctrl/Cmd+Z)", with no mention of Ctrl+Y |
 | 2 | Click **90° right** | The photo turns a quarter turn clockwise |
 | 3 | Click **Undo** (the arrow curving left, beside **Redo**) | The photo is the right way up; **Redo** is no longer greyed out (shown dim and not answering a click) |
 | 4 | Press Ctrl+Y (Cmd+Y on a Mac) | The photo is turned a quarter turn clockwise again; **Redo** is greyed out |
@@ -384,7 +384,7 @@ Before you start:
 | 3 | Tap **Rotate** in the step tabs | The Rotate step shows, with grid lines over the photo; **Undo** is greyed out |
 | 4 | Tap the options tab | The sheet titled ROTATE OPTIONS rises, **Grid** on |
 | 5 | Tap **Grid** | **Grid** is off; **Undo** is greyed out |
-| 6 | Tap the cross at the sheet's top right (named **Close**) | The sheet closes; the grid lines have gone from the photo |
+| 6 | Tap the **×** at the sheet's top right | The sheet closes; the grid lines have gone from the photo |
 | 7 | Tap **Levels** in the step tabs | The Levels step shows; **Undo** is greyed out |
 | 8 | Tap **Auto** | The photo's colors change and a white dot shows on the **Levels** tab; **Undo** is greyed out |
 | 9 | Tap **Apply** | The dot goes; **Undo** is no longer greyed out |
@@ -613,7 +613,7 @@ On a fail, record: the row number, what you saw instead, a screenshot.
 
 ## TOP-13 What a step change resets
 
-Changing step closes any open options sheet, disarms Levels' picker and compare (when leaving Levels), cancels Tap to find card, turns Perspective's **Preview** off (when leaving Perspective), hides the nudge magnifier, clears Overlay's file error (when leaving Overlay) and saves the edits shortly after, the step with them.
+Changing step closes any open options sheet, disarms Levels' picker and compare (when leaving Levels), cancels Tap to find card, turns Perspective's **Preview** off (when leaving Perspective), hides the nudge magnifier, clears Overlay's file error (when leaving Overlay) and saves the edits shortly after, the step with them. Levels' picker and compare are checked in LEV-18.1 and LEV-18.2, Overlay's file error in OVL-14.3.
 
 - Risk: medium
 - Check: script
@@ -623,7 +623,7 @@ Changing step closes any open options sheet, disarms Levels' picker and compare 
 - Anchors: `.step-tab`, `#btnFindCard`, `#toolPreview`, `.sheet-layer`
 - Source: `js/app/shell.js` (`setTab`, `closeSheets`)
 - Ruling: R88. A step change turns **Preview** off.
-- Cases: 8
+- Cases: 5
 
 ### TOP-13.1 Changing step cancels Tap to find card   [auto: phone]
 Before you start:
@@ -641,25 +641,6 @@ The controls are the block of buttons and sliders under the photo; the line abov
 | 2 | Tap **Tap to find card** | The sheet closes; the line above the controls reads "Tap the card in the photo." with **Cancel** |
 | 3 | Tap **Rotate** in the step tabs | The Rotate step shows |
 | 4 | Tap **Perspective** in the step tabs | The line above the controls reads NUDGE again; "Tap the card in the photo." has gone |
-
-Pass: every row's result is seen.
-On a fail, record: the row number, what you saw instead, a screenshot.
-
-### TOP-13.2 Leaving Levels disarms the picker   [auto: phone]
-Before you start:
-- Device and browser: a phone-width window
-- Build: the build under test
-- Browser data: none for this site (a private window, or the site's data cleared)
-- Photo: IMG_9075.JPEG from samples/
-- Starting screen: the photo open, on the Levels step
-
-The step tabs are the six tabs Perspective to Export along the bottom of the screen.
-
-| # | Do this | You should see |
-| --- | --- | --- |
-| 1 | Tap **Pick white** | **Pick white** is selected (filled white); the line between **Discard** and **Apply** reads "Tap something white" |
-| 2 | Tap **Export** in the step tabs | The Export step shows |
-| 3 | Tap **Levels** in the step tabs | Neither **Pick white** nor **Pick black** is selected; the line between **Discard** and **Apply** reads "Pick white, or try Auto" |
 
 Pass: every row's result is seen.
 On a fail, record: the row number, what you saw instead, a screenshot.
@@ -701,26 +682,6 @@ The step tabs are the six tabs Perspective to Export along the bottom of the scr
 Pass: every row's result is seen.
 On a fail, record: the row number, what you saw instead, a screenshot.
 
-### TOP-13.5 Leaving Levels ends a compare   [auto: desktop]
-Before you start:
-- Device and browser: a wide window with a keyboard and a mouse
-- Build: the build under test
-- Browser data: none for this site (a private window, or the site's data cleared)
-- Photo: IMG_9075.JPEG from samples/
-- Starting screen: the photo open, on the Levels step, with levels applied: click **Auto**, then **Apply**
-
-It runs on a wide screen because the compare is held with the C key while other keys change the step; on a phone the compare is a finger held on the photo, and a step change needs a second finger on a step tab. While C is held, the photo shows with no levels and a small "Before levels" badge sits at the top left of the photo area.
-
-| # | Do this | You should see |
-| --- | --- | --- |
-| 1 | Press and hold C | The photo shows with no levels (its colors as before **Auto**), with the "Before levels" badge |
-| 2 | Still holding C, press 6 | The Export step shows |
-| 3 | Still holding C, press 4 | The Levels step shows; the photo shows with its levels, and no "Before levels" badge |
-| 4 | Let go of C | Nothing changes: the levels still show |
-
-Pass: every row's result is seen.
-On a fail, record: the row number, what you saw instead, a screenshot.
-
 ### TOP-13.6 Changing step hides the nudge magnifier   [auto: desktop]
 Before you start:
 - Device and browser: a wide window with a keyboard and a mouse
@@ -736,27 +697,6 @@ It runs on a wide screen because the step is changed with keys: a click or tap o
 | 1 | Click **Nudge right** | The top-left corner moves right; a round magnifier shows around it |
 | 2 | Press 2 | The Rotate step shows |
 | 3 | Press 1 | The Perspective step shows, with no round magnifier |
-
-Pass: every row's result is seen.
-On a fail, record: the row number, what you saw instead, a screenshot.
-
-### TOP-13.7 Leaving Overlay clears its file message   [auto: phone]
-Before you start:
-- Device and browser: a phone-width window
-- Build: the build under test
-- Browser data: none for this site (a private window, or the site's data cleared)
-- Photo: 01_chrome_flat_black.JPEG from samples/
-- Logo: not-a-logo.png from tests/fixtures/ (a line of text, named like a PNG)
-- Starting screen: the photo open, on the Overlay step, no logo placed
-
-The line above the controls is the one line of text at the top of the block of buttons and sliders under the photo. The step tabs are the six tabs Perspective to Export along the bottom of the screen.
-
-| # | Do this | You should see |
-| --- | --- | --- |
-| 1 | Tap **Add logo** (the red button under the photo) | The file picker opens |
-| 2 | Choose not-a-logo.png | A red message in the line above the controls reads "Couldn’t read that image. Try another PNG, WebP, JPG or SVG file."; no logo |
-| 3 | Tap **Rotate** in the step tabs | The Rotate step shows |
-| 4 | Tap **Overlay** in the step tabs | The message has gone: the line above the controls reads "Add a logo or watermark: PNG, WebP, JPG or SVG, up to 5 MB." |
 
 Pass: every row's result is seen.
 On a fail, record: the row number, what you saw instead, a screenshot.
@@ -950,7 +890,7 @@ Before you start:
 
 The options tab is the small tab with an up arrow on the top edge of the controls (the block of buttons and sliders under the photo), over the bottom of the photo. The step tabs are the six tabs Perspective to Export along the bottom of the screen.
 
-"Open the options on S": tap the cross at the top right of the open sheet (named **Close**), tap S in the step tabs, then tap the options tab.
+"Open the options on S": tap the **×** at the top right of the open sheet, tap S in the step tabs, then tap the options tab.
 
 | # | Do this | You should see |
 | --- | --- | --- |
@@ -990,13 +930,13 @@ Before you start:
 - Photo: 01_chrome_flat_black.JPEG from samples/
 - Starting screen: the photo open, on the Rotate step
 
-It runs at a phone's width, with a keyboard, because the options tab exists only in the phone layout: on a wide screen the options are always shown. The options tab is the small tab with an up arrow on the top edge of the controls (the block of buttons and sliders under the photo). The focus is the control the keyboard acts on, shown with a ring. The script also counts how often the sheet opens and closes: each key press opens it once, and nothing but the cross closes it.
+It runs at a phone's width, with a keyboard, because the options tab exists only in the phone layout: on a wide screen the options are always shown. The options tab is the small tab with an up arrow on the top edge of the controls (the block of buttons and sliders under the photo). The focus is the control the keyboard acts on, shown with a ring. The script also counts how often the sheet opens and closes: each key press opens it once, and nothing but the **×** closes it.
 
 | # | Do this | You should see |
 | --- | --- | --- |
 | 1 | Press Tab until the options tab has the focus ring | The options tab has the focus |
 | 2 | Press Enter | The sheet titled ROTATE OPTIONS rises and stays open |
-| 3 | Tap the cross at the sheet's top right (named **Close**) | The sheet closes |
+| 3 | Tap the **×** at the sheet's top right | The sheet closes |
 | 4 | Press Tab until the options tab has the focus ring again | The options tab has the focus |
 | 5 | Press Space | The sheet titled ROTATE OPTIONS rises again and stays open |
 
@@ -1102,7 +1042,7 @@ Before you start:
 | --- | --- | --- |
 | 1 | Look at the options tab (the small tab on the top edge of the controls, the block of buttons and sliders under the photo) | It holds an up arrow, about 16 × 8 px |
 | 2 | Tap it | The sheet rises; its own tab, on its top edge, holds a flat bar about 36 × 5 px; the options tab can't be seen: only one tab shows |
-| 3 | Tap the cross at the sheet's top right (named **Close**) | The sheet closes; the options tab shows again, with its up arrow |
+| 3 | Tap the **×** at the sheet's top right | The sheet closes; the options tab shows again, with its up arrow |
 
 Pass: every row's result is seen.
 On a fail, record: the row number, what you saw instead, a screenshot.
@@ -1363,7 +1303,7 @@ On a fail, record: the row number, what you saw instead, a screen recording (Con
 
 ## TOP-24 Focus moves into an opened sheet
 
-Opening a sheet moves keyboard focus to its close button. A closed sheet is hidden once its slide down ends.
+Opening a sheet moves keyboard focus to its **×**. A closed sheet is hidden once its slide down ends.
 
 - Risk: low
 - Check: script
@@ -1374,7 +1314,7 @@ Opening a sheet moves keyboard focus to its close button. A closed sheet is hidd
 - Source: `js/app/parts/sheet.js` (`openSheet`, `closeSheet`, `hideWhenSettled`)
 - Cases: 1
 
-### TOP-24.1 Opening a sheet puts the focus on its cross; a closed sheet is hidden   [auto: phone, webkit]
+### TOP-24.1 Opening a sheet puts the focus on its ×; a closed sheet is hidden   [auto: phone, webkit]
 Before you start:
 - Device and browser: a phone-width window with a mouse
 - Build: the build under test
@@ -1386,15 +1326,15 @@ The focus is the control the keyboard acts on.
 
 | # | Do this | You should see |
 | --- | --- | --- |
-| 1 | Click the options tab (the small tab with an up arrow on the top edge of the controls, the block of buttons and sliders under the photo) | The sheet titled ROTATE OPTIONS rises; the focus is on its cross (named **Close**) |
-| 2 | Click the cross | The sheet slides down out of sight and, once it has stopped, is gone from the page: a screen reader no longer finds it |
+| 1 | Click the options tab (the small tab with an up arrow on the top edge of the controls, the block of buttons and sliders under the photo) | The sheet titled ROTATE OPTIONS rises; the focus is on the **×** at its top right (a screen reader reads it as "Close") |
+| 2 | Click the **×** | The sheet slides down out of sight and, once it has stopped, is gone from the page: a screen reader no longer finds it |
 
 Pass: every row's result is seen.
 On a fail, record: the row number, what you saw instead, a screenshot.
 
-## TOP-25 Close a sheet with its close button
+## TOP-25 Close a sheet with its ×
 
-The cross at the top right of a sheet (named **Close**) closes it.
+The **×** at the top right of a sheet closes it.
 
 - Risk: medium
 - Check: script
@@ -1405,7 +1345,7 @@ The cross at the top right of a sheet (named **Close**) closes it.
 - Source: `js/app/parts/sheet.js` (`buildSheet`, `closeSheet`)
 - Cases: 1
 
-### TOP-25.1 The cross closes the sheet   [auto: phone]
+### TOP-25.1 The × closes the sheet   [auto: phone]
 Before you start:
 - Device and browser: a phone-width window
 - Build: the build under test
@@ -1415,8 +1355,8 @@ Before you start:
 
 | # | Do this | You should see |
 | --- | --- | --- |
-| 1 | Tap the options tab (the small tab with an up arrow on the top edge of the controls, the block of buttons and sliders under the photo) | The sheet titled CROP OPTIONS rises, with a cross in a circle at its top right (named **Close**) |
-| 2 | Tap the cross | The sheet closes; Crop's controls are there as before |
+| 1 | Tap the options tab (the small tab with an up arrow on the top edge of the controls, the block of buttons and sliders under the photo) | The sheet titled CROP OPTIONS rises, with the **×** at its top right: a cross in a circle (a screen reader reads it as "Close") |
+| 2 | Tap the **×** | The sheet closes; Crop's controls are there as before |
 
 Pass: every row's result is seen.
 On a fail, record: the row number, what you saw instead, a screenshot.
@@ -1619,7 +1559,7 @@ On a fail, record: the row number, what you saw instead, a screenshot.
 
 ## TOP-30 Options always open on a wide screen
 
-On a wide screen every step's options are always open, listed in the side panel under the step's controls, with no options tab, dim or close button. The sheet's title shows as a grey heading (none where the options are only tips, as on Overlay; Levels is TOP-32's).
+On a wide screen every step's options are always open, listed in the side panel under the step's controls, with no options tab, dim or **×**. The sheet's title shows as a grey heading (none where the options are only tips, as on Overlay; Levels is TOP-32's).
 
 - Risk: medium
 - Check: script
@@ -1640,7 +1580,7 @@ Before you start:
 
 | # | Do this | You should see |
 | --- | --- | --- |
-| 1 | Look at the side panel | Under Perspective's controls: the grey heading PERSPECTIVE OPTIONS and its rows (**Tap to find card** first); no options tab, no dim, no cross |
+| 1 | Look at the side panel | Under Perspective's controls: the grey heading PERSPECTIVE OPTIONS and its rows (**Tap to find card** first); no options tab, no dim, no **×** |
 | 2 | Click **Rotate** in the step tabs (the six tabs Perspective to Export in the top bar) | Rotate's options are listed under its controls, under the grey heading ROTATE OPTIONS |
 | 3 | Click **Crop** in the step tabs | Crop's options are listed under its controls, under the grey heading CROP OPTIONS |
 | 4 | Click **Export** in the step tabs | Export's options are listed under its controls, under the grey heading EXPORT OPTIONS |
@@ -1941,7 +1881,7 @@ Before you start:
 | --- | --- | --- |
 | 1 | Hold the mouse over **90° right** | It takes a lighter grey fill (#3a3a40) |
 | 2 | Hold the mouse over **Straighten** (selected) | It stays solid white |
-| 3 | Hold the mouse over **Redo** (the arrow curving right, at the right end of the top bar; greyed out: shown dim and not answering a click) | It doesn't change: no fill |
+| 3 | Hold the mouse over **Redo** (the arrow curving right, second from the right end of the top bar, between **Undo** and **Fit to screen**; greyed out: shown dim and not answering a click) | It doesn't change: no fill |
 | 4 | Hold the mouse over **Crop** in the step tabs (the six tabs Perspective to Export in the top bar) | It takes the lighter grey fill (#3a3a40) |
 | 5 | Hold the mouse over **Open** (the folder with the word Open, at the left of the top bar) | Its pill turns the lighter grey (#3a3a40) |
 
