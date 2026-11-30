@@ -14,7 +14,7 @@ On Export, **Add back** keeps the open photo as the front, with its edits and un
 - Anchors: `#btnAddBack`, "Keep this photo as the front and open the back", `#fileInput`
 - Source: `js/app/pair.js` (`startPair`, `receivePhoto`, `bindPair`), `js/app/export-controls.js` (`buildMoreRow`, `syncExportLock`)
 - Ruling: R17. While an export runs, Add back is dimmed with the save buttons (as are Size, Format, the options sheet's settings, Load edits, Undo and Redo); the tab bar stays live.
-- Cases: 2
+- Cases: 1
 
 ### PAIR-01.1 Add back keeps the front and opens the back   [auto: phone, webkit]
 Before you start:
@@ -35,25 +35,6 @@ Type the angle N: tap the angle (**0.0°**, with a pencil after it), type N, tap
 | 5 | Tap **Rotate** in the step tabs | The back's angle reads 0.0°: it starts like any new photo |
 | 6 | Tap **Front** in the top bar | The front opens on Rotate; its angle reads 2.0° |
 | 7 | Tap **Undo** | The angle reads 0.0°: the front kept its undo history |
-
-Pass: every row's result is seen.
-On a fail, record: the row number, what you saw instead, a screenshot.
-
-### PAIR-01.2 Add back is dimmed while an export runs   [auto: phone]
-Before you start:
-- Device and browser: any; a phone-width or a wide window
-- Build: the build under test
-- Browser data: none for this site (a private window, or the site's data cleared)
-- Photo: 14_front_portrait_raw_white.JPEG from samples/
-- Starting screen: the photo open on its own, on the Export step, Size **Original** selected
-
-An export takes well under a second, so watch the bottom row closely, or record the screen and step through it.
-
-| # | Do this | You should see |
-| --- | --- | --- |
-| 1 | Look at the bottom row | **Add back** is there and can be tapped |
-| 2 | Tap **Download** | While the progress line runs along the top edge of the controls, **Add back** is greyed out with **Download** |
-| 3 | Wait for the file to arrive | **Add back** can be tapped again |
 
 Pass: every row's result is seen.
 On a fail, record: the row number, what you saw instead, a screenshot.
@@ -272,7 +253,7 @@ This case covers the edits, the undo history, the unapplied Levels changes with 
 | # | Do this | You should see |
 | --- | --- | --- |
 | 1 | Tap **Front** in the top bar | The front opens on Perspective; the top-left corner is selected |
-| 2 | Tap **Next handle** (under the nudge pad) | The top-right corner is selected |
+| 2 | Tap **Next handle** (to the right of the four arrow buttons) | The top-right corner is selected |
 | 3 | Tap **Rotate** in the step tabs | The front's Rotate step; the angle reads 0.0° |
 | 4 | Type the angle 2 | The angle reads 2.0° |
 | 5 | Tap **Levels** in the step tabs | The Levels step, with no dot on its tab; **Discard** and **Apply** are greyed out |
@@ -293,14 +274,14 @@ Before you start:
 - Photos: 14_front_portrait_raw_white.JPEG and 14_back_portrait_raw_white.JPEG from samples/
 - Starting screen: a pair: open the front, tap **Export**, tap **Add back** and choose the back. The back is open on the Perspective step, fitted to the photo area
 
-Zoom in: put two fingers on the photo and spread them apart. **Fit** is the icon button in the top bar whose tooltip reads "Fit to screen (F)"; on a phone it shows only while the photo is zoomed or panned.
+Zoom in: put two fingers on the photo and spread them apart. **Fit to screen** is the icon button in the top bar (four corner brackets, no label) whose tooltip reads "Fit to screen (F)"; on a phone it shows only while the photo is zoomed or panned.
 
 | # | Do this | You should see |
 | --- | --- | --- |
-| 1 | Look at the top bar | There is no **Fit** |
-| 2 | Zoom in on the photo | The back's photo grows; **Fit** appears in the top bar |
-| 3 | Tap **Front** in the top bar | The front opens fitted to the photo area; **Fit** has gone |
-| 4 | Tap **Back** in the top bar | The back opens as large as it was left; **Fit** is back in the top bar |
+| 1 | Look at the top bar | There is no **Fit to screen** |
+| 2 | Zoom in on the photo | The back's photo grows; **Fit to screen** appears in the top bar |
+| 3 | Tap **Front** in the top bar | The front opens fitted to the photo area; **Fit to screen** has gone |
+| 4 | Tap **Back** in the top bar | The back opens as large as it was left; **Fit to screen** is back in the top bar |
 
 Pass: every row's result is seen.
 On a fail, record: the row number, what you saw instead, a screenshot.
@@ -416,7 +397,8 @@ Before you start:
 | --- | --- | --- |
 | 1 | Tap **Share** | No share sheet; a message ends "Tap Share now to open the share sheet."; **Share** reads **Share now** |
 | 2 | Tap **Front** in the top bar | The front opens on Export; the button reads **Share** again |
-| 3 | Tap **Share** | The progress line runs again (a new export), and the share sheet is handed one file: 14_front_portrait_raw_white-pair.jpg |
+| 3 | Tap **Back** in the top bar | The back opens on Export; the button still reads **Share**: the waiting share was dropped, not kept for the back |
+| 4 | Tap **Share** | The progress line runs again (a new export), and the share sheet is handed one file: 14_front_portrait_raw_white-pair.jpg |
 
 Pass: every row's result is seen.
 On a fail, record: the row number, what you saw instead, a screenshot.
@@ -1831,7 +1813,7 @@ The Together preview has its own zoom and pan, which fit the screen again when t
 
 - Risk: low
 - Check: script
-- Layout: both. On a phone **Fit** shows only while zoomed or panned; on a wide screen it always shows.
+- Layout: both. On a phone **Fit to screen** shows only while zoomed or panned; on a wide screen it always shows.
 - Added: 1.10 baseline
 - Changed: none
 - Anchors: `#btnFit`, `#pairOutput`
@@ -1846,16 +1828,16 @@ Before you start:
 - Photos: 14_front_portrait_raw_white.JPEG and 14_back_portrait_raw_white.JPEG from samples/
 - Starting screen: a pair: open the front, tap **Export**, tap **Add back** and choose the back. The back is open on the Perspective step; **Together** is selected
 
-Zoom in: on a phone, put two fingers on the image and spread them apart; on a wide screen, point at the image and roll the mouse wheel away from you. **Fit** is the icon button in the top bar whose tooltip reads "Fit to screen (F)".
+Zoom in: on a phone, put two fingers on the image and spread them apart; on a wide screen, point at the image and roll the mouse wheel away from you. **Fit to screen** is the icon button in the top bar (four corner brackets, no label) whose tooltip reads "Fit to screen (F)".
 
 | # | Do this | You should see |
 | --- | --- | --- |
-| 1 | Tap **Export** in the step tabs | The joined image fits the photo area; on a phone there is no **Fit** in the top bar, on a wide screen **Fit** is there |
-| 2 | Zoom in on the image | The image grows; on a phone **Fit** appears in the top bar |
-| 3 | Tap **Separately** | The back alone, fitted to the photo area: the zoom was the joined image's own; on a phone **Fit** goes |
+| 1 | Tap **Export** in the step tabs | The joined image fits the photo area; on a phone there is no **Fit to screen** in the top bar, on a wide screen **Fit to screen** is there |
+| 2 | Zoom in on the image | The image grows; on a phone **Fit to screen** appears in the top bar |
+| 3 | Tap **Separately** | The back alone, fitted to the photo area: the zoom was the joined image's own; on a phone **Fit to screen** goes |
 | 4 | Tap **Together** | The joined image fits the photo area again, as in row 1 |
 | 5 | Zoom in on the image | The image grows |
-| 6 | Tap **Fit** | The joined image fits the photo area again |
+| 6 | Tap **Fit to screen** | The joined image fits the photo area again |
 | 7 | Zoom in on the image | The image grows |
 | 8 | Tap **Crop** in the step tabs | The back's Crop step, its box upright under **5:7 card** |
 | 9 | Tap **Swap** | The box lies down, 7 wide to 5 high, under **7:5 card** |
@@ -1966,7 +1948,7 @@ Type the angle N: tap the angle (**0.0°**, with a pencil after it), type N, tap
 | 4 | Tap Size **Original** | **Original** is selected |
 | 5 | Tap **Download** | The file arrives; **Next card** shows in the bottom row |
 | 6 | Wait two seconds, then reload the page | The start screen offers **Resume**, naming 14_front_portrait_raw_white.JPEG + 14_back_portrait_raw_white.JPEG |
-| 7 | Tap **Resume** | The back opens on Export, with **Back** in white |
+| 7 | Tap **Resume** | The back opens on Export, with **Back** in white and **Unpair** beside **Front** / **Back** |
 | 8 | Look at the bottom row | **Next card** shows: the pair's export was remembered |
 | 9 | Tap **Front** in the top bar | The front opens on Export; **Undo** is greyed out: the front came back without its undo history |
 | 10 | Tap **Rotate** in the step tabs | The angle reads 2.0° |

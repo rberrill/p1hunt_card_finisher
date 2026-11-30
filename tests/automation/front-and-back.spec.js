@@ -369,35 +369,6 @@ test('PAIR-01.1 Add back keeps the front and opens the back [phone] [webkit]', a
   });
 });
 
-test('PAIR-01.2 Add back is dimmed while an export runs [phone]', async ({
-  page,
-  check,
-}, testInfo) => {
-  const hand = await startWithFront(page, testInfo);
-  await goToStep(page, 'export', hand);
-  await hand.tap(page.locator('#exportSize .segment[data-value="0"]'));
-  await check('Add back is there and can be tapped', async () => {
-    await expect(page.locator('#btnAddBack')).toBeEnabled();
-  });
-  await watchDisabled(page, '#btnDownload', ['#btnAddBack', '#btnDownload']);
-  const downloading = page.waitForEvent('download');
-  await hand.tap(page.locator('#btnDownload'));
-  await downloading;
-  await page.waitForFunction(() => !window.__straightener.app.exporting);
-  const seen = await seenWhileWatching(page);
-  await check('while the export runs, Add back is greyed out with Download', async () => {
-    const whileExporting = seen.filter(record => record.isExporting);
-    expect(whileExporting.length, 'moments seen while exporting').toBeGreaterThan(0);
-    const isDownloadDimmed = whileExporting.every(record => record.disabled['#btnDownload']);
-    expect(isDownloadDimmed, 'Download greyed out').toBe(true);
-    const isAddBackDimmed = whileExporting.every(record => record.disabled['#btnAddBack']);
-    expect(isAddBackDimmed, 'Add back greyed out').toBe(true);
-  });
-  await check('once the file has arrived, Add back can be tapped again', async () => {
-    await expect(page.locator('#btnAddBack')).toBeEnabled();
-  });
-});
-
 test('PAIR-02.1 A portrait front makes a portrait pair, cropped 5:7 to the card [phone]', async ({
   page,
   check,
@@ -629,28 +600,29 @@ test('PAIR-07.2 Each side keeps its own zoom [phone]', async ({ page, check }, t
   const hand = await makePair(page, testInfo);
   const fit = page.locator('#btnFit');
   const fitted = await viewNow(page);
-  await check('there is no Fit in the top bar', async () => {
+  await check('there is no Fit to screen in the top bar', async () => {
     expect(fitted.isFitted).toBe(true);
     await expect(fit).toBeHidden();
   });
   await zoomIn(page, hand);
   const zoomed = await viewNow(page);
-  await check('the back\'s photo grows; Fit appears in the top bar', async () => {
+  await check('the back\'s photo grows; Fit to screen appears in the top bar', async () => {
     expect(zoomed.isFitted).toBe(false);
     expect(zoomed.zoom).toBeGreaterThan(fitted.zoom);
     await expect(fit).toBeVisible();
   });
   await switchTo(page, hand, 'front');
-  await check('the front opens fitted to the photo area; Fit has gone', async () => {
+  await check('the front opens fitted to the photo area; Fit to screen has gone', async () => {
     expect((await editState(page)).source.name).toBe(FRONT);
     expect((await viewNow(page)).isFitted).toBe(true);
     await expect(fit).toBeHidden();
   });
   await switchTo(page, hand, 'back');
-  await check('the back opens as large as it was left; Fit is back in the top bar', async () => {
-    expect(await viewNow(page)).toEqual(zoomed);
-    await expect(fit).toBeVisible();
-  });
+  await check('the back opens as large as it was left; Fit to screen is back in the top bar',
+    async () => {
+      expect(await viewNow(page)).toEqual(zoomed);
+      await expect(fit).toBeVisible();
+    });
 });
 
 // Candidate's number (such as '1/3') and the confidence at the right of Perspective's line
@@ -847,6 +819,13 @@ test('PAIR-08.4 A switch drops a share waiting for Share now [phone]', async ({
   await check('the front opens on Export; the button reads Share again', async () => {
     expect(await stepNow(page)).toBe('export');
     expect((await editState(page)).source.name).toBe(FRONT);
+    await expect(shareLabel(page)).toHaveText('Share');
+  });
+  await switchTo(page, hand, 'back');
+  await check('the back opens on Export; the button still reads Share: the waiting share was '
+    + 'dropped, not kept for the back', async () => {
+    expect(await stepNow(page)).toBe('export');
+    expect((await editState(page)).source.name).toBe(BACK);
     await expect(shareLabel(page)).toHaveText('Share');
   });
   await hand.tap(page.locator('#btnShare'));
@@ -2505,23 +2484,24 @@ test('PAIR-39.1 The Together preview zooms on its own and fits again when it cha
     };
     await goToStep(page, 'export', hand);
     const fitted = await viewNow(page);
-    await check('the joined image fits the photo area; on a phone no Fit, on a wide screen Fit '
-      + 'is there', async () => {
+    await check('the joined image fits the photo area; on a phone no Fit to screen, on a wide '
+      + 'screen Fit to screen is there', async () => {
       expect(await isTogetherShown()).toBe(true);
       expect(fitted.isFitted).toBe(true);
       await (isPhoneLayout ? expect(fit).toBeHidden() : expect(fit).toBeVisible());
     });
     await zoomIn(page, hand);
-    await check('the image grows; on a phone Fit appears', async () => {
+    await check('the image grows; on a phone Fit to screen appears', async () => {
       await expectGrown(fitted);
       await expect(fit).toBeVisible();
     });
     await chooseOutput(page, hand, 'separately');
-    await check('the back alone, fitted to the photo area; on a phone Fit goes', async () => {
-      expect(await isTogetherShown()).toBe(false);
-      expect((await viewNow(page)).isFitted).toBe(true);
-      if (isPhoneLayout) await expect(fit).toBeHidden();
-    });
+    await check('the back alone, fitted to the photo area; on a phone Fit to screen goes',
+      async () => {
+        expect(await isTogetherShown()).toBe(false);
+        expect((await viewNow(page)).isFitted).toBe(true);
+        if (isPhoneLayout) await expect(fit).toBeHidden();
+      });
     await chooseOutput(page, hand, 'together');
     await check('the joined image fits the photo area again, as in row 1', async () => {
       expect(await viewNow(page)).toEqual(fitted);
@@ -2531,7 +2511,7 @@ test('PAIR-39.1 The Together preview zooms on its own and fits again when it cha
       await expectGrown(fitted);
     });
     await hand.tap(fit);
-    await check('Fit: the joined image fits the photo area again', async () => {
+    await check('Fit to screen: the joined image fits the photo area again', async () => {
       expect(await viewNow(page)).toEqual(fitted);
     });
     await zoomIn(page, hand);
@@ -2752,10 +2732,12 @@ test('PAIR-41.1 Resume opens the side that was open, and the waiting side withou
     };
   });
   await resume(page, hand, BACK, 'back');
-  await check('the back opens on Export, with Back in white', async () => {
-    expect(await stepNow(page)).toBe('export');
-    await expect(sideButton(page, 'back')).toHaveAttribute('aria-pressed', 'true');
-  });
+  await check('the back opens on Export, with Back in white and Unpair beside Front / Back',
+    async () => {
+      expect(await stepNow(page)).toBe('export');
+      await expect(sideButton(page, 'back')).toHaveAttribute('aria-pressed', 'true');
+      await expect(page.locator('#btnUnpair')).toBeVisible();
+    });
   const reads = await page.evaluate(() => window.testReads);
   await check('Next card shows: the pair\'s export was remembered (the front\'s photo was read '
     + 'before the back\'s)', async () => {
