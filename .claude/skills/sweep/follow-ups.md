@@ -48,7 +48,10 @@ and these fields were copied from `rulings.md` with its drift.
 
 - Where: `js/config.js`, "The six values above it (bg to muted) are the old layout's and go
   when its last rule does."; `tests/catalog/layout.md` (LAY-11), "code to tidy in the fix pass".
-- Found: the fix pass is over; the values are still there and `css/app.css` still uses four.
+- Found: the fix pass is over and the values are still there. Only `panel2` is used nowhere.
+  `css/app.css` uses `--bg` and `--text` (the page) and `--panel` and `--line` (the wide
+  screen's panel); `js/app/view.js` uses `CONFIG.theme.muted` (the message drawn on the photo's
+  canvas).
 - Next step: a change to the app, so it needs Rich's go-ahead: remove what is unused, and
   correct the two notes.
 
@@ -85,15 +88,15 @@ Entries that promise more than their cases prove:
   case types it;
 - QCD-08: the first half of its description "can't be brought about today".
 
-The same check written in two places (propose to Rich which copy stays, then retire the other):
+The same check written in two places. Rich agreed (2026-11-29) which copy is retired; a
+duplicate that is its entry's only case stays. Retired, with the case that stays and what it
+takes in from the retired one:
 
-- Messages against the home area: MSG-07.1 / STA-21.2, MSG-08.1 / STA-22.1, MSG-09.2 /
-  STA-08.1, MSG-12.1 / STA-11.1, MSG-13.1 / STA-12.1, MSG-51.1 / PER-31.1, MSG-56.1 / PER-36.2,
-  MSG-57.1 / PER-02.1, MSG-62.1 / SEC-10.1, MSG-63.1 / PER-25.1, MSG-72.1 / EXP-06.3,
-  MSG-72.2 / EXP-06.4, MSG-74.1 / CNR-04.3, MSG-74.2 / CNR-08.2, MSG-82.2 / PAIR-37.3;
-- Security against Edits files: SEC-05.1 / EDT-08.1, SEC-06.1 / EDT-05.1 to EDT-05.3,
-  SEC-07.1 / EDT-09.1 and EDT-09.2;
-- Export against Pairs and Start: EXP-13.2 / PAIR-33.1, EXP-16.2 / PAIR-08.4, EXP-18.2 /
-  PAIR-01.2, EXP-19.1 / PAIR-17.1, EXP-23.1 / STA-07.3, STA-07.4 / PAIR-41.1;
-- others: KEY-14.1 / UPS-03.3, UPS-09.3 / STO-04.4, TOP-13.2 / LEV-18.1, TOP-13.5 / LEV-18.2,
-  TOP-13.7 / OVL-14.3, EXP-14.2 / EXP-18.1, LEV-14.2 inside LEV-14.5, LAY-15.3 inside LAY-15.2.
+- MSG-09.2 (STA-08.1 stays); MSG-57.1 (PER-02.1, which takes in the amber warning icon);
+  MSG-72.1 (EXP-06.3, the amber warning mark); MSG-72.2 (EXP-06.4, its last row: on the front,
+  the note names no side); MSG-82.2 (PAIR-37.3);
+- EXP-13.2 (PAIR-33.1); EXP-16.2 (PAIR-08.4, the switch back to **Back** still reads
+  **Share**); PAIR-01.2 (EXP-18.2); STA-07.3 (EXP-23.1); STA-07.4 (PAIR-41.1, **Unpair** shows
+  after Resume);
+- UPS-03.3 (KEY-14.1); UPS-09.3 (STO-04.4); TOP-13.2 (LEV-18.1); TOP-13.5 (LEV-18.2);
+  TOP-13.7 (OVL-14.3); EXP-14.2 (EXP-18.1); LEV-14.2 (LEV-14.5); LAY-15.3 (LAY-15.2).
