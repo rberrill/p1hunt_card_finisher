@@ -45,7 +45,7 @@ On a fail, record: the row number, what you saw instead, a screenshot.
 Drag the ruler to straighten the photo, from −45° to +45° in 0.1° steps. It has a tick per degree, longer every fifth, and follows the finger one to one (11 px per degree; dragging right lowers the angle). One drag is one undo step.
 
 - Risk: high
-- Check: script, touch
+- Check: script, touch; eye (the ruler's scale); phone (Safari's own swipe back, on an iPhone)
 - Layout: both
 - Added: 1.10 baseline
 - Changed: none
@@ -391,7 +391,7 @@ Before you start:
 | --- | --- | --- |
 | 1 | Tap the angle (**0.0°**) | A text box takes the angle's place, with 0.0 in it, selected |
 | 2 | Type 9 | The box shows 9 |
-| 3 | Tap the middle of the photo | The box closes; the angle reads 9.0°; **Undo** is lit |
+| 3 | Tap the middle of the photo | The box closes; the angle reads 9.0°; **Undo** is lit (no longer greyed out) |
 
 Pass: every row's result is seen.
 On a fail, record: the row number, what you saw instead, a screenshot.
@@ -411,7 +411,7 @@ Before you start:
 | 1 | Tap the angle (**0.0°**) | A text box takes the angle's place, with 0.0 in it, selected |
 | 2 | Type 9 | The box shows 9 |
 | 3 | Tap **Flip** in the row of tools (the bottom row of buttons under the photo, or in the panel at the right on a wide screen: **Straighten**, **Flip**, **90° left**, **90° right**, **Fill frame**) | The line above the controls (the one line of text at the top of the controls, the block of buttons and sliders under the photo; on a wide screen, in the panel at the right) reads FLIP and "as you see it on screen" |
-| 4 | Tap **Straighten** in the row of tools | The line reads STRAIGHTEN and 9.0°: the angle typed before **Flip** was saved; **Undo** is lit |
+| 4 | Tap **Straighten** in the row of tools | The line reads STRAIGHTEN and 9.0°: the angle typed before **Flip** was saved; **Undo** is lit (no longer greyed out) |
 | 5 | Tap the angle (**9.0°**) | The text box opens, with 9.0 in it, selected |
 | 6 | Type 3 | The box shows 3 |
 | 7 | Tap **Straighten** in the row of tools | The box closes; the angle reads 3.0° |
@@ -434,7 +434,7 @@ Before you start:
 | 1 | Tap the angle (**0.0°**) | A text box takes the angle's place, with 0.0 in it, selected |
 | 2 | Type 9 | The box shows 9 |
 | 3 | Tap **Crop** in the step tabs (the six tabs Perspective to Export: along the bottom on a phone, in the top bar on a wide screen) | The Crop step shows |
-| 4 | Tap **Rotate** in the step tabs | The box is closed; the angle reads 9.0°; **Undo** is lit |
+| 4 | Tap **Rotate** in the step tabs | The box is closed; the angle reads 9.0°; **Undo** is lit (no longer greyed out) |
 
 Pass: every row's result is seen.
 On a fail, record: the row number, what you saw instead, a screenshot.
@@ -551,7 +551,7 @@ On a fail, record: the row number, what you saw instead, a screenshot.
 
 ## ROT-08 What the box accepts
 
-The box accepts a hyphen or a true minus sign, a decimal comma and a trailing °. An entry with no number in it (letters, a decimal point alone, a minus sign alone) keeps the angle as it was, with no undo step. A typed 0 is an angle like any other: it sets 0.0°, as an undo step.
+The box accepts a hyphen or a true minus sign, a decimal comma and a trailing °. An entry with no number in it (letters, a decimal point alone, a minus sign alone) keeps the angle as it was, with no undo step. A number followed by something else, such as 3.5.2, is saved as the number at its front (3.5°). A typed 0 is an angle like any other: it sets 0.0°, as an undo step.
 
 - Risk: low
 - Check: script
@@ -560,8 +560,8 @@ The box accepts a hyphen or a true minus sign, a decimal comma and a trailing °
 - Changed: 1.10.0
 - Anchors: `#rotateAngleField`
 - Source: `js/app/rotate.js` (`readTypedAngle`, `stopTyping`)
-- Ruling: R1. Typed angle empty/garbage + Done: keep the old angle, no undo step (like cancel).
-- Cases: 5
+- Ruling: R1. Typed angle empty/garbage + Done: keep the old angle, no undo step (like cancel). Rich, 2026-11-18: a number followed by something else ("3.5.2") is saved as the number at its front, as before.
+- Cases: 6
 
 ### ROT-08.1 The box accepts a hyphen or a true minus sign   [auto: desktop]
 Before you start:
@@ -676,12 +676,32 @@ The ruler is the row of ticks under the angle. A drag starts on the ruler and mo
 Pass: every row's result is seen.
 On a fail, record: the row number, what you saw instead, a screenshot.
 
+### ROT-08.6 A number with something after it is saved as the number at its front   [auto: phone]
+Before you start:
+- Device and browser: any; a phone-width or a wide window
+- Build: the build under test
+- Photo: IMG_9136.JPEG from samples/
+- Starting screen: the photo open, on the Rotate step, the angle at 0.0°, nothing changed yet (**Undo** at the top right is greyed out)
+- Browser data: none for this site (a private window, or the site's data cleared)
+
+A phone's number keypad has a decimal point, so it can type two of them.
+
+| # | Do this | You should see |
+| --- | --- | --- |
+| 1 | Tap the angle (**0.0°**) | A text box takes the angle's place, with 0.0 in it, selected |
+| 2 | Type 3.5.2 | The box shows 3.5.2 |
+| 3 | Tap **Done** | The box closes; the angle reads 3.5° |
+| 4 | Tap **Undo** (the arrow curving left, at the top right) | The angle reads 0.0°: the 3.5 was saved as an undo step of its own |
+
+Pass: every row's result is seen.
+On a fail, record: the row number, what you saw instead, a screenshot.
+
 ## ROT-09 The angle rises above the keyboard
 
 While the on-screen keyboard is up, the angle's line rises to sit on top of the keyboard, and a gap holds its place so the ruler doesn't move.
 
 - Risk: medium
-- Check: phone
+- Check: phone; script (on a wide screen the line stays where it is)
 - Layout: phone. On a wide screen the line stays where it is.
 - Added: 1.10 baseline
 - Changed: none
@@ -824,7 +844,7 @@ On a fail, record: the row number, what you saw instead, a screenshot.
 
 ## ROT-13 Horizontal
 
-**Horizontal** mirrors the photo left to right as seen on screen, as one undo step. The button is lit white while that flip is on.
+**Horizontal** mirrors the photo left to right as seen on screen, as one undo step. The button is solid white while that flip is on.
 
 - Risk: medium
 - Check: script
@@ -854,7 +874,7 @@ On a fail, record: the row number, what you saw instead, a screenshot.
 
 ## ROT-14 Vertical
 
-**Vertical** mirrors the photo top to bottom as seen on screen, as one undo step. The button is lit white while that flip is on.
+**Vertical** mirrors the photo top to bottom as seen on screen, as one undo step. The button is solid white while that flip is on.
 
 - Risk: medium
 - Check: script
@@ -1141,7 +1161,7 @@ On a fail, record: the row number, what you saw instead, a screenshot.
 **Grid** in the options sheet lays a 48 px grid over the photo, on this step only. It is on by default and never exported.
 
 - Risk: low
-- Check: eye
+- Check: eye; script, saved file (the grid is never exported)
 - Layout: both
 - Added: 1.10 baseline
 - Changed: none
@@ -1312,9 +1332,10 @@ Before you start:
 | 2 | Open **Rotate options**: on a phone, tap the options tab (the small tab with an up arrow on the top edge of the controls); on a wide screen they are always shown under the controls | The **Grid** switch is on |
 | 3 | Tap the **Grid** switch | It switches off |
 | 4 | Close the options with the **×** at their top right (on a wide screen there is nothing to close) | No grid lines on the photo; **Undo** is still greyed out |
-| 5 | Tap **Open** (the folder at the top left; on a phone it has no label) and choose IMG_9075.JPEG | The new photo opens |
-| 6 | Tap **Rotate** in the step tabs (the six tabs Perspective to Export: along the bottom on a phone, in the top bar on a wide screen) | **Flip** is selected, with the FLIP line; no grid lines on the photo |
-| 7 | Open **Rotate options** | The **Grid** switch is off |
+| 5 | Tap **Open** (the folder at the top left; on a phone it has no label) | The photo picker opens |
+| 6 | Choose IMG_9075.JPEG | The new photo opens |
+| 7 | Tap **Rotate** in the step tabs (the six tabs Perspective to Export: along the bottom on a phone, in the top bar on a wide screen) | **Flip** is selected, with the FLIP line; no grid lines on the photo |
+| 8 | Open **Rotate options** | The **Grid** switch is off |
 
 Pass: every row's result is seen.
 On a fail, record: the row number, what you saw instead, a screenshot.

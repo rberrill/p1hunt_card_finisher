@@ -22,6 +22,7 @@ const {
   hasWhiteFill,
   waitInPage,
   stepNow,
+  samplePath,
 } = require('./support/app.js');
 const { copyImage, allowClipboard, sampleFile } = require('./support/edits-drop-keys.js');
 const {
@@ -75,6 +76,8 @@ const FILL_WHITE_MIN = 250;
 const CROP_DRAG_PX = 30;
 // A quarter-turned photo's top middle lies within this fraction of the picture's edge.
 const EDGE_FRACTION = 0.1;
+// How long a tap on Open has to bring up the photo picker, in ms.
+const PICKER_TIMEOUT_MS = 10000;
 
 // Opens the app with the case's photo and goes to Rotate. Returns the hand for this target.
 async function startOnRotate(page, testInfo) {
@@ -291,7 +294,7 @@ function gridDifference(first, second, twinOf) {
 const isWhiteFill = pixel => pixel.slice(0, 3).every(channel => channel >= FILL_WHITE_MIN);
 
 // Taps Flip in the row of tools (a row of its own) and checks that Horizontal and Vertical
-// show, neither of them lit white.
+// show, neither of them solid white.
 async function flipModeStep(page, hand, check) {
   await hand.tap(page.locator('#toolFlip'));
   await check('Horizontal and Vertical show, neither of them white', async () => {
@@ -623,7 +626,8 @@ async function checkClosedUnsaved(page, check, description) {
 }
 
 // Checks a ROT-07 row written to ruling R92: the box has closed and the typed angle is saved,
-// so the angle reads `angle` ('9.0°') and, when isUndoChecked, Undo is lit.
+// so the angle reads `angle` ('9.0°') and, when isUndoChecked, Undo is lit (no longer greyed
+// out).
 async function checkClosedSaved(page, check, description, angle, isUndoChecked = true) {
   const isOpen = await angleField(page).isVisible();
   const shown = await angleText(page).textContent();
@@ -655,8 +659,8 @@ test('ROT-07.2 A tap on the photo closes the box and saves the angle [phone] [we
   await tapAngleStep(page, hand, check, '0.0');
   await typeStep(page, check, '9');
   await hand.tap(page.locator('#view'));
-  await checkClosedSaved(page, check, 'the box closes; the angle reads 9.0°; Undo is lit',
-    '9.0°');
+  await checkClosedSaved(page, check, 'the box closes; the angle reads 9.0°; Undo is lit (no '
+    + 'longer greyed out)', '9.0°');
 });
 
 test('ROT-07.3 Choosing Flip or Straighten closes the box and saves the angle [phone]', async ({
@@ -676,7 +680,7 @@ test('ROT-07.3 Choosing Flip or Straighten closes the box and saves the angle [p
   await hand.tap(page.locator('#toolStraighten'));
   await page.locator('#rotateStraightenLine').waitFor({ state: 'visible' });
   await checkClosedSaved(page, check, 'the line reads STRAIGHTEN and 9.0°: the angle typed before '
-    + 'Flip was saved; Undo is lit', '9.0°');
+    + 'Flip was saved; Undo is lit (no longer greyed out)', '9.0°');
   await tapAngleStep(page, hand, check, '9.0', 'the text box opens, with 9.0 in it, selected');
   await typeStep(page, check, '3');
   await hand.tap(page.locator('#toolStraighten'));
@@ -695,8 +699,8 @@ test('ROT-07.4 Leaving the step closes the box and saves the angle [phone]', asy
     await expect(page.locator('#cropArea')).toBeVisible();
   });
   await goToStep(page, 'rotate', hand);
-  await checkClosedSaved(page, check, 'the box is closed; the angle reads 9.0°; Undo is lit',
-    '9.0°');
+  await checkClosedSaved(page, check, 'the box is closed; the angle reads 9.0°; Undo is lit (no '
+    + 'longer greyed out)', '9.0°');
 });
 
 test('ROT-07.5 A picture pasted while the box is open opens with no angle saved to it '
@@ -888,6 +892,24 @@ test('ROT-08.5 A typed 0 sets the angle to 0.0° [phone]', async ({ page, check 
     await expect(angleText(page)).toHaveText('5.0°');
   });
 });
+
+test('ROT-08.6 A number with something after it is saved as the number at its front [phone]',
+  async ({ page, check }, testInfo) => {
+    const hand = await startOnRotate(page, testInfo);
+    await tapAngleStep(page, hand, check, '0.0');
+    await typeStep(page, check, '3.5.2');
+    await hand.tap(page.locator('#btnAngleDone'));
+    // Read once, not retried: the app has saved the angle by the time the tap returns.
+    const isOpen = await angleField(page).isVisible();
+    const shown = await angleText(page).textContent();
+    const savedDeg = (await editState(page)).rotation.fine;
+    await check('the box closes; the angle reads 3.5°', () => {
+      expect(isOpen).toBe(false);
+      expect(shown).toBe('3.5°');
+      expect(savedDeg).toBe(3.5);
+    });
+    await undoToZeroStep(page, hand, check, 'the 3.5 was saved as an undo step of its own');
+  });
 
 test('ROT-09.2 On a wide screen the line stays in place while typing [desktop] [webkit]', async ({
   page,
@@ -1536,7 +1558,17 @@ test('ROT-23.1 Flip and Grid stay as set for the next photo [phone]', async ({
 }, testInfo) => {
   const hand = await startOnRotate(page, testInfo);
   await chooseFlipAndHideGridSteps(page, hand, check, 'with Undo');
-  await openPhoto(page, SECOND_PHOTO);
+  const choosing = page.waitForEvent('filechooser', { timeout: PICKER_TIMEOUT_MS });
+  // Held until the check below awaits it, so a picker that never opens fails that row.
+  choosing.catch(() => {});
+  await hand.tap(page.locator('#btnOpen'));
+  let chooser = null;
+  await check('the photo picker opens', async () => {
+    chooser = await choosing;
+    expect(chooser.isMultiple()).toBe(false);
+  });
+  await chooser.setFiles(samplePath(SECOND_PHOTO));
+  await waitForPhoto(page, SECOND_PHOTO);
   await check('the new photo opens', async () => {
     expect((await editState(page)).source.name).toBe(SECOND_PHOTO);
   });
