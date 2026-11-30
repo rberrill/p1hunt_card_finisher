@@ -361,7 +361,7 @@
     section.replaceChildren(area, buildLevelsSheet());
   }
 
-  // The label row: Discard at the left, Apply (the screen's one red action) at the right, and
+  // The label row: Discard at the left, Apply (the step's red main action) at the right, and
   // the one-line instruction between them. The instruction is announced to screen readers, as
   // the toast it replaces was.
   function buildLevelsLine() {

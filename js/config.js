@@ -6,7 +6,7 @@
    ===================================================================== */
 const CONFIG = {
   // See CHANGELOG.md.
-  appVersion: '1.10.0',
+  appVersion: '1.10.1-dev.1',
   debug: false,
   // Long side of the in-memory preview copy (and of the warped preview).
   previewMaxPx: 2048,
@@ -41,17 +41,15 @@ const CONFIG = {
     dim: 'rgba(0,0,0,0.55)',
   },
   theme: {
+    // bg, text and muted: the page's background, its default text, and the message drawn on
+    // the photo's canvas.
     bg: '#161618',
-    panel: '#1f1f22',
-    panel2: '#2a2a2e',
-    line: '#3a3a40',
     text: '#e8e8ea',
     muted: '#9c9ca4',
     accent: '#e5322d',
     stage: '#2b2b2b',
     // The 1.10 redesign's palette, used by the parts in js/app/parts/. Matte black, white and
-    // the one red above; amber only on a warning. The six values above it (bg to muted) are the
-    // old layout's and go when its last rule does.
+    // the red above; amber only on a warning.
     page: '#0b0b0c',
     surface: '#161618',
     raised: '#232326',

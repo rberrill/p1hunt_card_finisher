@@ -44,17 +44,6 @@ and these fields were copied from `rulings.md` with its drift.
 - Next step: propose, line by line, which settled product decisions the catalog already holds
   and could leave the file. Rich approves each.
 
-### F-08 The six old color settings
-
-- Where: `js/config.js`, "The six values above it (bg to muted) are the old layout's and go
-  when its last rule does."; `tests/catalog/layout.md` (LAY-11), "code to tidy in the fix pass".
-- Found: the fix pass is over and the values are still there. Only `panel2` is used nowhere.
-  `css/app.css` uses `--bg` and `--text` (the page) and `--panel` and `--line` (the wide
-  screen's panel); `js/app/view.js` uses `CONFIG.theme.muted` (the message drawn on the photo's
-  canvas).
-- Next step: a change to the app, so it needs Rich's go-ahead: remove what is unused, and
-  correct the two notes.
-
 ### F-10 Catalog work for a case-writer
 
 Three kinds. A `case-writer` does each, then a `reviewer` reads it.

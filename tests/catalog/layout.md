@@ -532,7 +532,7 @@ The app's agreed colors: the P1Hunt red (#e5322d) on its main actions, a solid w
 - Changed: none
 - Anchors: `CONFIG.theme.accent`, `CONFIG.theme.warn`, `CONFIG.theme.ink`, `CONFIG.theme.page`
 - Source: `css/app.css` (`:root`), `js/config.js` (`CONFIG.theme`), `js/app/core.js` (the theme written to the page at load)
-- Ruling: R43. The brand lines are guidance for new design, and a design Rich has agreed stands; so no case here holds the app to the brand lines (the checkerboard behind the saved logo's thumbnail is drawn with a gradient function, and stands). The six colors of the old layout left in the settings, and the comments that still say "one red", are code to tidy in the fix pass, not a behavior: no case checks them.
+- Ruling: R43. The brand lines are guidance for new design, and a design Rich has agreed stands; so no case here holds the app to the brand lines (the checkerboard behind the saved logo's thumbnail is drawn with a gradient function, and stands).
 - Cases: 2
 
 ### LAY-11.1 The brand's colors, for a person to judge   [eye]

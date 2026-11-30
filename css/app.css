@@ -3,13 +3,11 @@
    stay inside it. */
 :root {
   --bg: #161618;
-  --panel: #1f1f22;
-  --line: #3a3a40;
   --text: #e8e8ea;
   --accent: #e5322d;
   --warn: #e3b341;
   --stage: #2b2b2b;
-  /* The 1.10 parts' colors (they mirror CONFIG.theme): matte black, white and the one red
+  /* The 1.10 parts' colors (they mirror CONFIG.theme): matte black, white and the red
      above; amber only on a warning. */
   --page: #0b0b0c;
   --surface: #161618;
@@ -94,8 +92,6 @@ main { flex: 1; display: flex; min-height: 0; }
   display: flex;
   flex-direction: column;
   position: relative;
-  background: var(--panel);
-  border-left: 1px solid var(--line);
 }
 input[type="range"] {
   width: 100%;
