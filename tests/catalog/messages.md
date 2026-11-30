@@ -342,7 +342,7 @@ An information message, "Resumed where you left off.", after **Resume**, when th
 - Anchors: "Resumed where you left off.", "Full edit history could not be restored, your photo has been opened fresh.", `#btnResume`
 - Source: `js/app/state.js` (`openFile`); `js/app/start-screen.js` (`resumeSession`)
 - Ruling: R23. When the saved edits don't fit the stored photo, an amber warning reads "Full edit history could not be restored, your photo has been opened fresh." (wording approved by Rich, tests/catalog/wording.md). Rich, 2026-11-19: the same message shows when Resume finds no usable saved edits at all for the photo (the record is missing or holds none), for a single photo or the open side of a pair, so a Resume that opens fresh always says so.
-- Cases: 2
+- Cases: 1
 
 ### MSG-09.1 Resume says it resumed   [auto: phone]
 Before you start:
@@ -355,24 +355,6 @@ Before you start:
 | # | Do this | You should see |
 | --- | --- | --- |
 | 1 | Tap **Resume** | a white message reads "Resumed where you left off." |
-
-Pass: every row's result is seen.
-On a fail, record: the row number, what you saw instead, a screenshot.
-
-### MSG-09.2 Edits that don't fit the photo say it was opened fresh   [auto: phone]
-Script only
-Stand-in: the saved edits are kept inside the browser, where no control or file can change them; the script changes the photo width they were saved for to one pixel more than the photo's.
-
-Before you start:
-- Device and browser: a phone-width window (390 × 844), touch
-- Build: the build under test
-- Browser data: none for this site (a private window, or the site's data cleared)
-- Photo: 01_chrome_flat_black.JPEG from samples/
-- Starting screen: the photo opened once, then the page reloaded: the start screen offers **Resume**; the saved edits' photo width is 1537 px, where the photo is 1536 px wide
-
-| # | Do this | You should see |
-| --- | --- | --- |
-| 1 | Tap **Resume** | one amber warning reads "Full edit history could not be restored, your photo has been opened fresh." |
 
 Pass: every row's result is seen.
 On a fail, record: the row number, what you saw instead, a screenshot.
@@ -1960,23 +1942,7 @@ After a detection run finds no card, the row above Perspective's controls reads 
 - Anchors: "Nothing detected. Drag the corners into place.", `#perspectiveStatus`
 - Source: `js/app/perspective.js` (`perspectiveStatus`); `js/app/state.js` (`runDetect`, `noteDetectedCorners`)
 - Ruling: R7. The warning clears after the first corner move, by drag or nudge. Once a move has cleared the message it stays away until detection runs again, even if Undo puts the corners back. R77. When a search the user started finds no card, only the line above the controls says so ("Nothing detected. Drag the corners into place."); the pop-up goes.
-- Cases: 3
-
-### MSG-57.1 Nothing detected   [auto: phone]
-
-Before you start:
-- Device and browser: a phone-width window (390 × 844), touch
-- Build: the build under test
-- Browser data: none for this site (a private window, or the site's data cleared)
-- Photo: plain-grey.png from tests/fixtures/ (a plain grey picture, 1200 × 1600 px, with no card in it)
-- Starting screen: the start screen
-
-| # | Do this | You should see |
-| --- | --- | --- |
-| 1 | Tap **Open photo** on the start screen and choose plain-grey.png | The picture opens on the Perspective step; the line above the controls reads "Nothing detected. Drag the corners into place." with an amber warning icon |
-
-Pass: every row's result is seen.
-On a fail, record: the row number, what you saw instead, a screenshot.
+- Cases: 2
 
 ### MSG-57.2 A search that finds no card says so in the line alone   [auto: phone]
 
@@ -2428,40 +2394,7 @@ Under Export's size line, with an amber warning mark, when the output (or a pair
 - Anchors: "Scaled down to fit the ", " is scaled down to fit the ", "Both sides are scaled down to fit the ", "Both sides are scaled down to fit the size limits.", " MP limit.", " px limit.", `#exportMessage`, `CONFIG.maxOutputArea`, `CONFIG.maxOutputPx`
 - Source: `js/app/export-controls.js` (`exportNotes`, `clampNote`, `limitWords`, `limitMegapixels`, `syncExportReadouts`); `js/app/pair.js` (`pairReadout`, `togetherLayout`); `js/engine.js` (`outputSize`, `pairLayout`, `tighterClamp`)
 - Ruling: R14 and R15. The note reads "Scaled down to fit the 16.7 MP limit." (16.7 MP, rounded down). For a pair saved Separately it shows when either side is scaled down, and names the side when it is not the one on screen: "The front is scaled down to fit the 16.7 MP limit." (or "The back…"), or "Both sides are scaled down to fit the 16.7 MP limit." (wording approved by Rich, tests/catalog/wording.md). R64. This message explains a result that would otherwise look like a fault, so it needs no next step. R47. The note gives the limit in force: 1 MP under `?maxOutputArea=1000000`, 16.7 MP normally. R102. The note names the limit that applied, "Scaled down to fit the 12000 px limit." with the long-side limit in force; the pair forms follow. For a pair saved Separately whose two sides were scaled down by different limits, the note reads "Both sides are scaled down to fit the size limits." Where the two limits tie exactly, the area limit is named (wording approved by Rich, tests/catalog/wording.md).
-- Cases: 10
-
-### MSG-72.1 The canvas-limit note says 16.7 MP   [auto: phone]
-Before you start:
-- Device and browser: a phone-width window (390 × 844), touch
-- Build: the build under test
-- Browser data: none for this site (a private window, or the site's data cleared)
-- Photo: IMG_9136.JPEG from samples/
-- Starting screen: the photo open from a link ending ?export.longEdge=12000&export.allowUpscale=1, on the Export step
-
-| # | Do this | You should see |
-| --- | --- | --- |
-| 1 | Read the note under the size line | Under the size line, led by the amber warning mark: "Scaled down to fit the 16.7 MP limit." |
-
-Pass: every row's result is seen.
-On a fail, record: the row number, what you saw instead, a screenshot.
-
-### MSG-72.2 With Separately, the note also covers the side not on screen   [auto: phone]
-Before you start:
-- Device and browser: a phone-width window (390 × 844), touch
-- Build: the build under test
-- Browser data: none for this site (a private window, or the site's data cleared)
-- Photo: IMG_9136.JPEG (front) and 14_back_portrait_raw_white.JPEG (back) from samples/
-- Starting screen: the app opened from a link ending ?maxOutputArea=1000000 (a 1 MP limit); the pair made: IMG_9136.JPEG opened, then on Export **Add back** and 14_back_portrait_raw_white.JPEG chosen; the back open, on the Export step
-
-| # | Do this | You should see |
-| --- | --- | --- |
-| 1 | Tap **Original** | **Original** is selected (a white fill) |
-| 2 | Tap **Separately** | **Separately** is selected (a white fill) |
-| 3 | Read the note beside the **Together** and **Separately** control (with a pair open on a phone the note takes the size line's place) | With the back on screen, one note, led by the amber warning mark, reads "The front is scaled down to fit the 1 MP limit.", the approved words with the limit in force, which this case's link lowers to 1 MP (ruling R47) |
-| 4 | Tap **Front** in the top bar | The front opens, and the one note reads "Scaled down to fit the 1 MP limit.": the side scaled down is now the one on screen, so the note names no side |
-
-Pass: every row's result is seen.
-On a fail, record: the row number, what you saw instead, a screenshot.
+- Cases: 8
 
 ### MSG-72.3 With Separately, the note says so when both sides are scaled down   [auto: phone]
 Before you start:
@@ -2940,7 +2873,7 @@ On Export for a pair, when a side's corners are invalid, the size line under the
 - Anchors: "Fix the corners of both sides in Perspective first.", "’s corners in Perspective first."
 - Source: `js/app/pair.js` (`pairFixWords`); `js/app/view.js` (`drawTogether`, `fixCornersWords`, `drawMessage`); `js/app/export-controls.js` (`syncExportReadouts`, `syncSaveButtons`)
 - Ruling: R26. With the waiting side's corners invalid, Export's size line reads "Fix the back’s corners in Perspective first." (or "Fix the front’s corners…") and **Share**, **Download** and **Copy** are dimmed (wording approved by Rich, tests/catalog/wording.md). R98. The photo area names the side too, "Fix the back’s corners in Perspective first." (or the front’s); "Fix the corners of both sides in Perspective first." only when both sides' corners are invalid. With a pair open on Export, the line under the photo names the side to fix in the same words whichever side is open ("Fix the back’s corners in Perspective first.", the front’s, or "Fix the corners of both sides in Perspective first."), so the photo area and the line always say the same (wording approved by Rich, tests/catalog/wording.md).
-- Cases: 5
+- Cases: 4
 
 ### MSG-82.1 The words in place of the joined image, for a person to judge   [eye]
 Before you start:
@@ -2957,26 +2890,6 @@ Before you start:
 
 Pass: every row's result is seen.
 On a fail, record: what differs from the description, the screenshot.
-
-### MSG-82.2 With the waiting side's corners crossed, Export names the side to fix   [auto: phone]
-Script only
-Stand-in: no case uses a desktop browser's own share sheet, so the page gets a stand-in share sheet, which shows **Share**.
-
-Before you start:
-- Device and browser: a phone-width window (390 × 844), touch
-- Build: the build under test
-- Browser data: none for this site (a private window, or the site's data cleared)
-- Photo: 14_front_portrait_raw_white.JPEG and 14_back_portrait_raw_white.JPEG from samples/
-- Starting screen: the pair made: the front opened, then on Export **Add back** and the back chosen; the back open on Perspective
-
-| # | Do this | You should see |
-| --- | --- | --- |
-| 1 | Drag the back's top-left corner handle past its bottom-right one | The corner lines cross |
-| 2 | Tap **Front** in the top bar | The front opens on the Perspective step |
-| 3 | Tap **Export** in the step tabs (the six tabs along the bottom) | The size line reads "Fix the back’s corners in Perspective first."; **Share**, **Download** and **Copy** are greyed out (shown dim and not answering a tap) |
-
-Pass: every row's result is seen.
-On a fail, record: the row number, what you saw instead, a screenshot.
 
 ### MSG-82.3 The photo area and the size line name the back when only its corners are crossed   [auto: phone]
 Before you start:

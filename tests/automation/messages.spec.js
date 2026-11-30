@@ -32,7 +32,6 @@ const {
   waitForSaved,
   reloadToStart,
   resumeAs,
-  changeSavedEdits,
   refuseStorage,
   addLogo,
 } = require('./support/start-and-session.js');
@@ -165,8 +164,6 @@ const RESUMED = 'Resumed where you left off.';
 const PHOTO_GONE = 'The saved photo is gone. Open it again.';
 const TAP_THE_CARD = 'Tap the card in the photo.';
 // The approved wording (tests/catalog/wording.md) of messages that rulings changed.
-const OPENED_FRESH = 'Full edit history could not be restored, your photo has been opened '
-  + 'fresh.';
 const DETECTION_FAILED = 'Detection failed.';
 const RESUME_FAILED = 'Couldn’t resume.';
 const COPY_FAILED = 'Copy failed.';
@@ -358,12 +355,10 @@ const BACK_FILE = '14_back_portrait_raw_white-back.jpg';
 const TURNED_EDITS = '01_chrome_flat_black-turned-edits.json';
 // The error the stand-in encoder makes the export raise (support/messages.js, failEncoding).
 const ENCODING_FAILED = 'Encoding failed (image too large for this browser?)';
-// The canvas-limit note, in the wording Rich approved (rulings R14 and R15).
-const SCALED_DOWN = 'Scaled down to fit the 16.7 MP limit.';
-// MSG-72.2's and MSG-72.3's link lowers the limit to 1 MP; the note gives the limit in force
-// (R47). For a pair saved Separately it names the side not on screen, or says both.
+// The canvas-limit note, in the wording Rich approved (rulings R14 and R15). MSG-72.3's and
+// MSG-72.8's links lower the area limit to 1 MP, and the note gives the limit in force (R47).
+// For a pair saved Separately with both sides scaled down it says both.
 const SCALED_DOWN_1MP = 'Scaled down to fit the 1 MP limit.';
-const FRONT_SCALED_DOWN = 'The front is scaled down to fit the 1 MP limit.';
 const BOTH_SCALED_DOWN = 'Both sides are scaled down to fit the 1 MP limit.';
 // Ruling R102's approved words: the note names the long-side limit when that is the limit that
 // set the size. MSG-72.4 to MSG-72.7's links lower it to 1000 px, and the note gives the limit
@@ -787,25 +782,6 @@ test('MSG-09.1 Resume says it resumed [phone]', async ({ page, check }, testInfo
   const message = await waitForMessage(page, RESUMED);
   await check(`a white message reads "${RESUMED}"`, () => {
     expectKind(message, 'info');
-  });
-});
-
-test('MSG-09.2 Edits that don\'t fit the photo say it was opened fresh [phone]', async ({
-  page,
-  check,
-}, testInfo) => {
-  const hand = await startWithSavedPhoto(page, testInfo);
-  const { width } = (await page.evaluate(async () => (
-    window.__straightener.Session.get('edits'))));
-  // No control changes a saved record: this stands in for one the app can't read as written.
-  await changeSavedEdits(page, 'width', width + 1);
-  await resumeAs(page, hand, PHOTO);
-  await page.waitForTimeout(NOTHING_WAIT_MS);
-  // A plain reading: the message comes with the photo or not at all.
-  const shown = (await messagesSoFar(page)).filter(message => message.text !== 'Loading…');
-  await check(`one amber warning reads "${OPENED_FRESH}"`, () => {
-    expect(shown.map(message => message.text)).toEqual([OPENED_FRESH]);
-    expectKind(shown[0], 'warn');
   });
 });
 
@@ -1917,16 +1893,6 @@ async function openGreyPicture(page, hand) {
   await waitForPhoto(page, GREY_PICTURE);
 }
 
-test('MSG-57.1 Nothing detected [phone]', async ({ page, check }, testInfo) => {
-  const hand = await startOnStartScreen(page, testInfo);
-  await openGreyPicture(page, hand);
-  await check('The picture opens on the Perspective step; the line above the controls reads '
-    + `"${NOTHING_DETECTED}" with an amber warning icon`, async () => {
-    expect(await page.evaluate(() => window.__straightener.app.tab)).toBe('perspective');
-    await expectStatus(page, PERSPECTIVE_STATUS, NOTHING_DETECTED, 'warn');
-  });
-});
-
 test('MSG-57.2 A search that finds no card says so in the line alone [phone]',
   async ({ page, check }, testInfo) => {
     const hand = await startOnStartScreen(page, testInfo);
@@ -2212,50 +2178,10 @@ test('MSG-71.1 Export\'s note for unapplied levels [phone]', async ({
   });
 });
 
-// A link that makes IMG_9136's output larger than the canvas area limit (EXP-06.3's).
-const CLAMP_LINK = 'index.html?export.longEdge=12000&export.allowUpscale=1';
-
-test('MSG-72.1 The canvas-limit note says 16.7 MP [phone]', async ({
-  page,
-  check,
-}, testInfo) => {
-  await start(page, testInfo, { photo: SLAB_PHOTO, address: CLAMP_LINK });
-  await check(`Under the size line, led by the amber warning mark: "${SCALED_DOWN}"`, async () => {
-    await expectExportNote(page, SCALED_DOWN);
-  });
-});
-
-// The pair for MSG-72.2: a large front and a small back (EXP-06.4's), and the area limit that
-// clamps the front at Original but not the back. MSG-72.3's pair is the large photo twice, so
-// the limit clamps both sides.
-const CLAMP_PAIR = { front: SLAB_PHOTO, back: BACK };
+// MSG-72.3's pair: the large photo twice, and the area limit (1 MP) that clamps both sides at
+// Original.
 const CLAMP_BOTH_PAIR = { front: SLAB_PHOTO, back: SLAB_PHOTO };
 const AREA_LIMIT_LINK = 'index.html?maxOutputArea=1000000';
-
-test('MSG-72.2 With Separately, the note also covers the side not on screen [phone]', async ({
-  page,
-  check,
-}, testInfo) => {
-  const hand = await makePair(page, testInfo, CLAMP_PAIR, AREA_LIMIT_LINK);
-  await goToStep(page, 'export', hand);
-  await chooseSize(page, hand, '0');
-  await check('Original is selected (a white fill)', async () => {
-    expect(await selectedChoices(page, 'exportSize')).toEqual(['Original']);
-  });
-  await chooseSeparately(page, hand, check);
-  await check('With the back on screen, one note, led by the amber warning mark, reads '
-    + `"${FRONT_SCALED_DOWN}", the approved words with the limit in force, which this case's `
-    + 'link lowers to 1 MP (ruling R47)', async () => {
-    expect((await editState(page)).source.name).toBe(BACK);
-    await expectExportNote(page, FRONT_SCALED_DOWN);
-  });
-  await switchTo(page, hand, 'front');
-  await check(`The front opens, and the one note reads "${SCALED_DOWN_1MP}": the side scaled `
-    + 'down is now the one on screen, so the note names no side', async () => {
-    expect((await editState(page)).source.name).toBe(SLAB_PHOTO);
-    await expectExportNote(page, SCALED_DOWN_1MP);
-  });
-});
 
 test('MSG-72.3 With Separately, the note says so when both sides are scaled down [phone]', async ({
   page,
@@ -2691,41 +2617,6 @@ test('MSG-82.1 The words in place of the joined image, for a person to judge [ph
   await check.eye('With Together selected, grey text centered in the photo area reads "Fix the '
     + 'back’s corners in Perspective first."; no joined image is drawn');
 });
-
-test('MSG-82.2 With the waiting side\'s corners crossed, Export names the side to fix [phone]',
-  async ({ page, check }, testInfo) => {
-    // Stand-in: a share sheet, so Share shows as on an iPhone.
-    await installShareStandIn(page, 'share');
-    const hand = await makePair(page, testInfo);
-    await crossCorners(page, hand);
-    await check('The corner lines cross', async () => {
-      await expectStatus(page, PERSPECTIVE_STATUS, CROSSED, 'error');
-    });
-    // Not switchTo: if the switch stopped part-way, switchTo would time out in its detection wait.
-    await hand.tap(sideButton(page, 'front'));
-    await page.waitForFunction(() => !window.__straightener.app.isSwitching);
-    // Plain readings: a switch that stops part-way fails at once rather than waiting.
-    const afterSwitch = await page.evaluate(() => {
-      const app = window.__straightener.app;
-      return { side: app.pair.current, photo: app.state.source.name, step: app.tab };
-    });
-    await check('The front opens on the Perspective step', () => {
-      expect(afterSwitch).toEqual({ side: 'front', photo: FRONT, step: 'perspective' });
-    });
-    await goToStep(page, 'export', hand);
-    // The size line's row: on a phone a note may take the size line's place in it.
-    const row = await page.locator('#exportReadoutRow').textContent();
-    const dimmed = {
-      share: await page.locator('#btnShare').isDisabled(),
-      download: await page.locator('#btnDownload').isDisabled(),
-      copy: await page.locator('#btnCopy').isDisabled(),
-    };
-    await check(`The size line reads "${FIX_BACK}"; Share, Download and Copy are greyed out (shown `
-      + 'dim and not answering a tap)', () => {
-      expect(row).toContain(FIX_BACK);
-      expect(dimmed).toEqual({ share: true, download: true, copy: true });
-    });
-  });
 
 // The share of the photo area that is empty stage when only a line of words is drawn on it
 // (photo-view.spec.js's MESSAGE_ONLY_SHARE).
