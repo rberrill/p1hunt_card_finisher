@@ -427,7 +427,7 @@ Before you start:
 | --- | --- | --- |
 | 1 | Tap **Pick white** | **Pick white** is selected (solid white) |
 | 2 | Tap the white background just left of the slab, halfway down | The color patch at the left of **Pick white** (the small mark that shows the color picked) is filled with the background's off-white |
-| 3 | Look at the spot you tapped | A small ring labelled W marks it (how it looks is LEV-13.1) |
+| 3 | Look at the spot you tapped | A small ring labeled W marks it (how it looks is LEV-13.1) |
 | 4 | Look at the picks and the line between **Discard** and **Apply** | Neither pick is selected; the line reads "Hold the photo to compare"; **Apply** is no longer greyed out (shown dim and not answering a tap) |
 
 Pass: every row's result is seen.
@@ -543,7 +543,7 @@ On a fail, record: the row number, what you saw instead, a screenshot.
 
 ## LEV-13 Pick marks
 
-A ring labelled **W** or **B** marks where each point was picked (Auto's points have none). Each letter is white with a dark outline round it, so it can be read on a white spot as on a dark one. The marks hide while comparing.
+A ring labeled **W** or **B** marks where each point was picked (Auto's points have none). Each letter is white with a dark outline round it, so it can be read on a white spot as on a dark one. The marks hide while comparing.
 
 - Risk: low
 - Check: eye; script (whether the letter has a dark outline)
@@ -568,7 +568,7 @@ Pick white at a spot: tap **Pick white**, then tap that spot on the photo; Pick 
 | # | Do this | You should see |
 | --- | --- | --- |
 | 1 | Pick white at the white background just left of the slab, halfway down | The color patch of **Pick white** is filled |
-| 2 | Pick black at the card's dark background, up and to the left of the driver's head | A small black and white ring labelled W sits on the white background left of the slab, and one labelled B on the card's dark background. Each letter is white with a dark outline round it, and the W can be read easily on the white background |
+| 2 | Pick black at the card's dark background, up and to the left of the driver's head | A small black and white ring labeled W sits on the white background left of the slab, and one labeled B on the card's dark background. Each letter is white with a dark outline round it, and the W can be read easily on the white background |
 | 3 | Press and hold the middle of the photo | The picture shows without levels, the **Before levels** badge at its top left, and no W or B ring |
 | 4 | Let go | The levels show again, with the W and B rings |
 | 5 | Tap **Auto**, at the bottom of the controls (the block of buttons under the photo) | No W or B ring on the photo |
@@ -641,7 +641,7 @@ Whether Auto shows a message is LEV-14.5's (ruling R73); this case doesn't look 
 Before you start:
 - Device and browser: any; a phone-width or a wide window
 - Build: the build under test
-- Photo: 13_front_landscape_onetouch_labeled_white.JPEG from samples/ (a card in a labelled one-touch on white, with no neutral black)
+- Photo: 13_front_landscape_onetouch_labeled_white.JPEG from samples/ (a card in a labeled one-touch on white, with no neutral black)
 - Starting screen: the photo open, on the Levels step, no levels set
 - Browser data: none for this site (a private window, or the site's data cleared)
 
@@ -692,7 +692,7 @@ On a fail, record: the row number, what you saw instead, a screenshot.
 Before you start:
 - Device and browser: any; a phone-width or a wide window
 - Build: the build under test
-- Photo: 13_front_landscape_onetouch_labeled_white.JPEG from samples/ (a card in a labelled one-touch on white, with no neutral black)
+- Photo: 13_front_landscape_onetouch_labeled_white.JPEG from samples/ (a card in a labeled one-touch on white, with no neutral black)
 - Starting screen: the photo open, on the Levels step, no levels set
 - Browser data: none for this site (a private window, or the site's data cleared)
 

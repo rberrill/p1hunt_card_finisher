@@ -2032,7 +2032,7 @@ Before you start:
 | --- | --- | --- |
 | 1 | Tap the options tab (the small tab with an up arrow on the top edge of the controls) | **Perspective options** rise; under DEVELOPER the **Debug overlay** switch is off |
 | 2 | Tap the **Debug overlay** switch | It is on |
-| 3 | Close the options with the **×** at their top right | Drawn over the photo: cyan dots tracing the edges detection found; thin yellow lines running right across the photo along the strongest edges; and magenta outlines of the shapes detection scored, the best one drawn thicker, each of the first eight labelled near its top-left corner with #1, #2 and so on, a score and a percentage |
+| 3 | Close the options with the **×** at their top right | Drawn over the photo: cyan dots tracing the edges detection found; thin yellow lines running right across the photo along the strongest edges; and magenta outlines of the shapes detection scored, the best one drawn thicker, each of the first eight labeled near its top-left corner with #1, #2 and so on, a score and a percentage |
 | 4 | Tap the options tab again | **Perspective options** rise; the **Debug overlay** switch is on |
 | 5 | Tap the **Debug overlay** switch | It is off |
 | 6 | Close the options with the **×** at their top right | The cyan, yellow and magenta drawing has gone; the white outline and its handles are as before |

@@ -2696,7 +2696,7 @@ test('PER-34.1 The Debug overlay\'s drawing, for a person to judge [phone]', asy
   await closeOptions(page, hand, 'perspective');
   await check.eye('cyan dots tracing the edges found; thin yellow lines right across the photo '
     + 'along the strongest edges; magenta outlines of the scored shapes, the best one thicker, '
-    + 'the first eight labelled #1, #2… with a score and a percentage');
+    + 'the first eight labeled #1, #2… with a score and a percentage');
   await openOptions(page, hand, 'perspective');
   await check('Perspective options rise; the Debug overlay switch is on', async () => {
     await expect(debugSwitch(page)).toBeVisible();

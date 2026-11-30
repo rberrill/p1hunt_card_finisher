@@ -96,7 +96,7 @@ Cases are written to the language standard: a capable person who has never seen 
 6. One verdict: the case passes only if every result is seen. No "if", no "may", no "note how long".
 7. Say what to record on a fail.
 8. Ten steps at most.
-9. US spelling, matching the app.
+9. US spelling, matching the app. "Grey" and "greyed out" are the catalog's words and stay (Rich, 2026-11-29).
 
 ```markdown
 ### ROT-04.1 A typed angle turns the photo   [auto: all]

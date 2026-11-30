@@ -70,7 +70,7 @@ const { watchMessages, messagesSoFar } = require('./support/messages.js');
 
 // Another photo, a raw card on white, for the cases that open a second photo.
 const SECOND_PHOTO = '14_front_portrait_raw_white.JPEG';
-// A photo on which Auto finds no clear black: a landscape card in a labelled one-touch, on white.
+// A photo on which Auto finds no clear black: a landscape card in a labeled one-touch, on white.
 const NO_BLACK_PHOTO = '13_front_landscape_onetouch_labeled_white.JPEG';
 // Pictures from tests/fixtures/ (each described in its case):
 //   SPECKLED_GREY  120 x 160 px, grey 100 with 4 pixels in every 10 white (255), in fine dots
@@ -690,7 +690,7 @@ test('LEV-11.1 A pick that works sets the point, marks the spot and disarms [pho
     + 'off-white', async () => {
     expectSameColor(await patchFill(page, 'white'), WHITE_SPOT_COLOR, SPOT_TOLERANCE);
   });
-  await check('a small ring labelled W marks the spot tapped', async () => {
+  await check('a small ring labeled W marks the spot tapped', async () => {
     const { draft } = await levelsNow(page);
     const tapped = await photoPointAt(page, point);
     expect(Math.abs(draft.whiteAt[0] - tapped[0])).toBeLessThanOrEqual(PICK_POINT_TOLERANCE_PX);
@@ -820,8 +820,8 @@ test('LEV-13.1 The pick marks, for a person to judge [phone]', async ({
   });
   await pickSpot(page, hand, 'black', SPOTS.dark);
   await waitForStill(page);
-  await check.eye('a small black and white ring labelled W sits on the white background left of '
-    + 'the slab, and one labelled B on the card\'s dark background; each letter is white with a '
+  await check.eye('a small black and white ring labeled W sits on the white background left of '
+    + 'the slab, and one labeled B on the card\'s dark background; each letter is white with a '
     + 'dark outline round it, and the W can be read easily on the white background (ruling R39)');
   const middle = await spotOnPage(page, [0.5, 0.5]);
   await holdPhoto(page, hand, middle);
