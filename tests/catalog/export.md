@@ -283,7 +283,7 @@ Before you start:
 | # | Do this | You should see |
 | --- | --- | --- |
 | 1 | Look at the size line, under the **Size** and **Format** choices | It begins Output 4096 × 4096 px · JPEG: the output was scaled down to fit |
-| 2 | Look at the note under it | It reads "Scaled down to fit the 16.7 MP limit." |
+| 2 | Look at the note under it | It reads "Scaled down to fit the 16.7 MP limit.", led by an amber warning mark (a triangle) |
 
 Pass: every row's result is seen.
 On a fail, record: the row number, what you saw instead, a screenshot.
@@ -304,6 +304,7 @@ Before you start:
 | 4 | Tap **Export** in the step tabs (the six tabs Perspective to Export, along the bottom on a phone, in the top bar on a wide screen) | **Together** and **Separately** show beside the size line |
 | 5 | Tap **Separately** | **Separately** is selected |
 | 6 | Look beside the **Together** and **Separately** control (with a pair open on a phone the note takes the size line's place) | One note, led by an amber warning mark, reads "The front is scaled down to fit the 1 MP limit.": the front, which is not on screen, is the side scaled down |
+| 7 | Tap **Front** in the top bar | The front opens, and the one note reads "Scaled down to fit the 1 MP limit.": the side scaled down is now the one on screen, so the note names no side |
 
 Pass: every row's result is seen.
 On a fail, record: the row number, what you saw instead, a screenshot.
@@ -619,7 +620,9 @@ On a fail, record: the row number, what you saw instead, a screenshot.
 - Changed: none
 - Anchors: `#btnCopy`, `#pairOutput`
 - Source: `js/app/export.js` (`Exporter.canCopy`); `js/app/export-controls.js` (`syncSaveButtons`)
-- Cases: 2
+- Cases: 1
+
+That a pair set to **Separately** hides **Copy** is PAIR-33.1's case.
 
 ### EXP-13.1 Where the clipboard can't take images, Copy is hidden   [auto: phone]
 Script only
@@ -639,26 +642,6 @@ Before you start:
 Pass: every row's result is seen.
 On a fail, record: the row number, what you saw instead, a screenshot.
 
-### EXP-13.2 A pair set to Separately hides Copy   [auto: phone]
-Before you start:
-- Device and browser: any; a phone-width or a wide window
-- Build: the build under test
-- Browser data: none for this site (a private window, or the site's data cleared)
-- Photos: IMG_9136.JPEG (the front) and 14_back_portrait_raw_white.JPEG (the back) from samples/
-- Starting screen: IMG_9136.JPEG open, on the Export step, not part of a pair
-
-| # | Do this | You should see |
-| --- | --- | --- |
-| 1 | Look at the row of buttons under the size line (the line under the **Size** and **Format** choices) | **Copy** shows |
-| 2 | Tap **Add back** (in the bottom row of buttons) | The file picker opens |
-| 3 | Choose 14_back_portrait_raw_white.JPEG | The back opens; **Front** and **Back** show in the top bar |
-| 4 | Tap **Export** in the step tabs (the six tabs Perspective to Export, along the bottom on a phone, in the top bar on a wide screen) | **Together** and **Separately** show beside the size line; **Copy** shows |
-| 5 | Tap **Separately** | **Copy** is gone from the row, not even greyed out |
-| 6 | Tap **Together** | **Copy** is back |
-
-Pass: every row's result is seen.
-On a fail, record: the row number, what you saw instead, a screenshot.
-
 ## EXP-14 The save buttons are dimmed when they can't run
 
 **Share**, **Download** and **Copy** are dimmed while the corners are invalid, an export runs, or a pair's other side is opening.
@@ -670,7 +653,9 @@ On a fail, record: the row number, what you saw instead, a screenshot.
 - Changed: none
 - Anchors: `#btnShare`, `#btnDownload`, `#btnCopy`
 - Source: `js/app/export-controls.js` (`syncSaveButtons`)
-- Cases: 2
+- Cases: 1
+
+That they are dimmed while an export runs is EXP-18.1's case.
 
 ### EXP-14.1 Invalid corners dim Share, Download and Copy   [auto: phone]
 Before you start:
@@ -687,23 +672,6 @@ Before you start:
 | 3 | Drag the top-left handle down and to the right, past the bottom-right handle, and let go | The outline crosses itself; the line above the controls (the one line of text at the top of the controls: the block of buttons and sliders under the photo, or in the panel at the right on a wide screen) reads "Corners cross or fold inward. Drag them back into a convex shape." |
 | 4 | Tap **Export** in the step tabs | **Share**, **Download** and **Copy** are greyed out (shown dim) |
 | 5 | Tap **Download** | Nothing is saved, and no question box (the box over the dimmed photo with a question and buttons) shows |
-
-Pass: every row's result is seen.
-On a fail, record: the row number, what you saw instead, a screenshot.
-
-### EXP-14.2 Share, Download and Copy are dimmed while an export runs   [auto: phone]
-Before you start:
-- Device and browser: a phone-width or a wide window, in a browser that can share files (Safari on an iPhone over HTTPS, or, for the script, a desktop browser given a stand-in share sheet), with downloads saved to a folder you can open
-- Build: the build under test
-- Browser data: none for this site (a private window, or the site's data cleared)
-- Photo: IMG_9136.JPEG from samples/
-- Starting screen: the photo open, on the Export step, with **2000** selected
-
-| # | Do this | You should see |
-| --- | --- | --- |
-| 1 | Tap **Download** | A question box (the box over the dimmed photo with a question and buttons) asks "Upscale to 2000 px?" |
-| 2 | Tap **No**, and watch the buttons while the thin red progress line runs along the top edge of the controls | While it runs, **Share**, **Download** and **Copy** are greyed out |
-| 3 | Wait for the file to be saved | A file named IMG_9136-straight.jpg is saved; **Share**, **Download** and **Copy** are live again |
 
 Pass: every row's result is seen.
 On a fail, record: the row number, what you saw instead, a screenshot.
@@ -777,7 +745,9 @@ Any edit, or switching a pair's side, drops the files waiting for **Share now**,
 - Changed: none
 - Anchors: `#btnShare`
 - Source: `js/app/state.js` (`stateChanged`); `js/app/pair.js` (`applySide`)
-- Cases: 2
+- Cases: 1
+
+That switching a pair's side drops a waiting **Share now** is PAIR-08.4's case.
 
 ### EXP-16.1 An edit drops a waiting Share now   [auto: phone]
 Script only
@@ -797,26 +767,6 @@ Share without upscaling: tap **Share**, then **No** in the question box (the box
 | 1 | Share without upscaling | The share is refused; the red button reads **Share now** |
 | 2 | Tap **1080** | The red button reads **Share** again |
 | 3 | Tap **Share** | A new export runs, and the share sheet is handed IMG_9136-straight.jpg, now 1080 × 1080 px |
-
-Pass: every row's result is seen.
-On a fail, record: the row number, what you saw instead, a screenshot.
-
-### EXP-16.2 Switching a pair's side drops a waiting Share now   [auto: phone]
-Script only
-Stand-in: as for EXP-15.1, a stand-in share sheet that refuses the first share, as Safari does after a slow export.
-
-Before you start:
-- Device and browser: Chromium, a phone-width window (390 × 844), touch, with the stand-in share sheet
-- Build: the build under test
-- Browser data: none for this site (a private window, or the site's data cleared)
-- Photos: IMG_9136.JPEG (the front) and 14_back_portrait_raw_white.JPEG (the back) from samples/
-- Starting screen: the two photos open as a pair, on the Export step with the back on screen and **Together** selected (open IMG_9136.JPEG, go to Export, tap **Add back** and choose 14_back_portrait_raw_white.JPEG, then tap **Export** in the step tabs (the six tabs Perspective to Export, along the bottom on a phone, in the top bar on a wide screen))
-
-| # | Do this | You should see |
-| --- | --- | --- |
-| 1 | Tap **Share** | No question box asks to upscale (the two cards joined side by side are larger than 2000 px); the share is refused, and the red button reads **Share now** |
-| 2 | Tap **Front** in the top bar | The front, IMG_9136.JPEG's card, is on screen, still on the Export step; the red button reads **Share** |
-| 3 | Tap **Back** in the top bar | The back is on screen again; the red button still reads **Share**: the waiting files were dropped, not kept for the back |
 
 Pass: every row's result is seen.
 On a fail, record: the row number, what you saw instead, a screenshot.
@@ -1600,14 +1550,14 @@ On a fail, record: the row number, what you saw instead, a screenshot.
 ### EXP-31.1 The version line names the app and its version   [auto: phone]
 Before you start:
 - Device and browser: any; a phone-width or a wide window
-- Build: the build under test; note its version number, as given with the build when it was handed over (such as 1.10.0-dev.16)
+- Build: the build under test; note its version number, as given with the build when it was handed over (such as 1.10.0)
 - Browser data: none for this site (a private window, or the site's data cleared)
 - Photo: IMG_9136.JPEG from samples/
 - Starting screen: the photo open, on the Export step
 
 | # | Do this | You should see |
 | --- | --- | --- |
-| 1 | Open **Export options**: on a phone, tap the options tab (the tab with an up arrow on the top edge of the controls); on a wide screen they are always shown under the controls | Under the source line, a line reads Card Finisher and the version, such as Card Finisher 1.10.0-dev.16 |
+| 1 | Open **Export options**: on a phone, tap the options tab (the tab with an up arrow on the top edge of the controls); on a wide screen they are always shown under the controls | Under the source line, a line reads Card Finisher and the version, such as Card Finisher 1.10.0 |
 
 Pass: every row's result is seen.
 On a fail, record: the row number, what you saw instead, a screenshot.

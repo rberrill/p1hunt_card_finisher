@@ -437,11 +437,15 @@ test('EXP-06.1 A wide screen shows every note, each with an amber mark [desktop]
     expect(notes[2]).toBe(JPEG_NOTE);
   });
   await check('each note is led by an amber warning mark', async () => {
-    const colors = await page.locator('#exportMessage .export-note .icon')
-      .evaluateAll(icons => icons.map(icon => getComputedStyle(icon).color));
-    expect(colors).toEqual([WARN_AMBER, WARN_AMBER, WARN_AMBER]);
+    expect(await noteMarkColors(page)).toEqual([WARN_AMBER, WARN_AMBER, WARN_AMBER]);
   });
 });
+
+// The color of the warning mark that leads each note under the size line, in order.
+function noteMarkColors(page) {
+  return page.locator('#exportMessage .export-note .icon')
+    .evaluateAll(icons => icons.map(icon => getComputedStyle(icon).color));
+}
 
 test('EXP-06.2 A phone shows one note at a time, in order [phone]', async ({
   page,
@@ -483,9 +487,11 @@ test('EXP-06.3 The clamp note reads 16.7 MP [phone]', async ({ page, check }, te
   await check('the size line begins Output 4096 × 4096 px · JPEG', async () => {
     expect(await readoutText(page)).toMatch(/^Output 4096 × 4096 px · JPEG/);
   });
-  await check(`the note reads "${APPROVED_CLAMP_NOTE}"`, async () => {
-    expect(await visibleNotes(page)).toEqual([APPROVED_CLAMP_NOTE]);
-  });
+  await check(`the note reads "${APPROVED_CLAMP_NOTE}", led by an amber warning mark`,
+    async () => {
+      expect(await visibleNotes(page)).toEqual([APPROVED_CLAMP_NOTE]);
+      expect(await noteMarkColors(page)).toEqual([WARN_AMBER]);
+    });
 });
 
 // Taps Add back, records the verdict that the file picker opens (the case's row for the tap;
@@ -507,6 +513,14 @@ async function addBack(page, hand, check, name) {
     const isDetected = app.detection.running > 0 && app.detection.message === '';
     return isBackOpen && app.state.source.name === photoName && isDetected;
   }, name);
+}
+
+// Waits until a pair's side `side` ('front' or 'back') is open and the switch has finished.
+function waitForSide(page, side) {
+  return page.waitForFunction(wanted => {
+    const app = window.__straightener.app;
+    return !!app.pair && app.pair.current === wanted && !app.isSwitching && !!app.geometry;
+  }, side);
 }
 
 test('EXP-06.4 For a pair saved Separately, a clamp on the other side shows a note [phone]',
@@ -539,10 +553,15 @@ test('EXP-06.4 For a pair saved Separately, a clamp on the other side shows a no
     await check(`one note, led by an amber warning mark, reads "${APPROVED_FRONT_CLAMP_NOTE}"`,
       async () => {
         expect(await visibleNotes(page)).toEqual([APPROVED_FRONT_CLAMP_NOTE]);
-        const colors = await page.locator('#exportMessage .export-note .icon')
-          .evaluateAll(icons => icons.map(icon => getComputedStyle(icon).color));
-        expect(colors).toEqual([WARN_AMBER]);
+        expect(await noteMarkColors(page)).toEqual([WARN_AMBER]);
       });
+    await hand.tap(choiceButton(page, 'sideSwitch', 'Front'));
+    await waitForSide(page, 'front');
+    await check(`the front opens, and the one note reads "${LOW_LIMIT_CLAMP_NOTE}": the side `
+      + 'scaled down is now the one on screen, so the note names no side', async () => {
+      expect(await page.evaluate(() => window.__straightener.app.state.source.name)).toBe(PHOTO);
+      expect(await visibleNotes(page)).toEqual([LOW_LIMIT_CLAMP_NOTE]);
+    });
   });
 
 // Expects the export note to be whole within its column and to cover none of the buttons of
@@ -776,34 +795,6 @@ test('EXP-13.1 Where the clipboard can\'t take images, Copy is hidden [phone]', 
   });
 });
 
-test('EXP-13.2 A pair set to Separately hides Copy [phone]', async ({
-  page,
-  check,
-}, testInfo) => {
-  const hand = await startOn(page, testInfo);
-  const copy = page.locator('#btnCopy');
-  await check('Copy shows', async () => {
-    await expect(copy).toBeVisible();
-  });
-  await addBack(page, hand, check, PAIR_BACK);
-  await check('the back opens, with Front and Back in the top bar', async () => {
-    await expect(page.locator('#sideSwitch')).toBeVisible();
-  });
-  await goToStep(page, 'export', hand);
-  await check('Together and Separately show; Copy shows', async () => {
-    await expect(page.locator('#pairOutput')).toBeVisible();
-    await expect(copy).toBeVisible();
-  });
-  await hand.tap(choiceButton(page, 'pairOutput', 'Separately'));
-  await check('with Separately, Copy is gone', async () => {
-    await expect(copy).toBeHidden();
-  });
-  await hand.tap(choiceButton(page, 'pairOutput', 'Together'));
-  await check('with Together, Copy is back', async () => {
-    await expect(copy).toBeVisible();
-  });
-});
-
 // How long a case waits for a file or a question box that should not come, in ms.
 const NOTHING_COMES_MS = 1500;
 
@@ -829,30 +820,6 @@ test('EXP-14.1 Invalid corners dim Share, Download and Copy [phone]', async ({
   await check('a tap on Download saves nothing and asks nothing', async () => {
     expect(isSaved).toBe(false);
     await expect(questionCard(page)).toBeHidden();
-  });
-});
-
-test('EXP-14.2 Share, Download and Copy are dimmed while an export runs [phone]', async ({
-  page,
-  check,
-}, testInfo) => {
-  const hand = await startOn(page, testInfo, { isWatched: true });
-  const downloading = page.waitForEvent('download');
-  await hand.tap(page.locator('#btnDownload'));
-  await checkAskedToUpscale(page, check);
-  await hand.tap(questionButton(page, 'No'));
-  const saved = await downloading;
-  await check('while the progress line runs, Share, Download and Copy are greyed out',
-    async () => {
-      const [start] = await exportStarts(page);
-      expect(start.host).toBe('exportArea');
-      const states = SAVE_BUTTONS.map(id => start.controls[id].disabled);
-      expect(states).toEqual([true, true, true]);
-    });
-  await waitForExportEnd(page);
-  await check('the file is saved and the three buttons are live again', async () => {
-    expect(saved.suggestedFilename()).toBe('IMG_9136-straight.jpg');
-    await expectLive(page, SAVE_BUTTONS, true);
   });
 });
 
@@ -954,45 +921,6 @@ test('EXP-16.1 An edit drops a waiting Share now [phone]', async ({
     expect(await sharedImageSize(page, 1)).toEqual({ width: 1080, height: 1080 });
   });
 });
-
-test('EXP-16.2 Switching a pair\'s side drops a waiting Share now [phone]', async ({
-  page,
-  check,
-}, testInfo) => {
-  const hand = await startOn(page, testInfo, { share: 'refuseOnce' });
-  // Before the case: the pair is made as its starting screen says.
-  await addBack(page, hand, null, PAIR_BACK);
-  await goToStep(page, 'export', hand);
-  await hand.tap(page.locator('#btnShare'));
-  await waitForShares(page, 1);
-  await check('no question box asks to upscale; the share is refused; the red button reads '
-    + 'Share now', async () => {
-    await expect(shareLabel(page)).toHaveText('Share now');
-    await expect(questionCard(page)).toBeHidden();
-  });
-  await hand.tap(choiceButton(page, 'sideSwitch', 'Front'));
-  await waitForSide(page, 'front');
-  await check('the front is on screen, still on Export; the red button reads Share', async () => {
-    expect(await page.evaluate(() => window.__straightener.app.state.source.name)).toBe(PHOTO);
-    expect(await page.evaluate(() => window.__straightener.app.tab)).toBe('export');
-    await expect(shareLabel(page)).toHaveText('Share');
-  });
-  await hand.tap(choiceButton(page, 'sideSwitch', 'Back'));
-  await waitForSide(page, 'back');
-  await check('the back is on screen again; the red button still reads Share', async () => {
-    expect(await page.evaluate(() => window.__straightener.app.state.source.name))
-      .toBe(PAIR_BACK);
-    await expect(shareLabel(page)).toHaveText('Share');
-  });
-});
-
-// Waits until a pair's side `side` ('front' or 'back') is open and the switch has finished.
-function waitForSide(page, side) {
-  return page.waitForFunction(wanted => {
-    const app = window.__straightener.app;
-    return !!app.pair && app.pair.current === wanted && !app.isSwitching && !!app.geometry;
-  }, side);
-}
 
 test('EXP-17.1 A cancelled share shows nothing and doesn\'t count [phone]', async ({
   page,
