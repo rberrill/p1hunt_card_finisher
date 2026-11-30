@@ -307,22 +307,6 @@ test('UPS-03.2 Cancel and a tap outside the question box save nothing [phone]', 
   });
 });
 
-test('UPS-03.3 Escape closes the question and saves nothing [desktop]', async ({
-  page,
-  check,
-}, testInfo) => {
-  const hand = await startOnExport(page, testInfo);
-  const collector = collectDownloads(page);
-  await askAndCheck(page, hand, check, downloadButton(page), FIRST_ASK, ASK_2000);
-  await page.keyboard.press('Escape');
-  const count = await downloadsAfterWait(page, collector, NOTHING_SAVED_WAIT_MS);
-  collector.stop();
-  await check('Escape closes the question box; nothing is saved', async () => {
-    expect(await isQuestionUp(page)).toBe(false);
-    expect(count).toBe(0);
-  });
-});
-
 test('UPS-04.1 Original never asks [phone]', async ({ page, check }, testInfo) => {
   const hand = await startOnExport(page, testInfo);
   await chooseAndCheck(page, hand, check, 'exportSize', 'Original');
@@ -627,26 +611,6 @@ test('UPS-09.2 Share now shares the upscaled photo without asking again [phone]'
       expect(await page.evaluate(() => window.testSharedFiles[0][0]
         === window.testSharedFiles[1][0])).toBe(true);
     });
-});
-
-test('UPS-09.3 After Yes and a reload, the resumed photo asks again [phone]', async ({
-  page,
-  check,
-}, testInfo) => {
-  const hand = await startOnExport(page, testInfo);
-  await askAndCheck(page, hand, check, downloadButton(page), FIRST_ASK, ASK_2000);
-  const [saved] = await answerAndCollect(page, hand, 'Yes');
-  await check('a file of 2000 × 2000 px is saved', async () => {
-    await expectSize(page, saved.file, SIZE_PX);
-  });
-  await waitForExportEnd(page);
-  await reopenAndCheck(page, check, null, PHOTO);
-  await resumeAndCheck(page, hand, check, 'the photo opens on the Export step, with 2000 selected',
-    async () => {
-      expect(await selectedSizes(page)).toEqual(['2000']);
-    });
-  await askAndCheck(page, hand, check, downloadButton(page),
-    `the question box asks "${ASK_2000}" again`, ASK_2000);
 });
 
 test('UPS-10.2 Copy after Yes puts the enlarged photo on the clipboard [phone]', async ({

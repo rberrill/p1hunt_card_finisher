@@ -130,7 +130,9 @@ On a fail, record: the row number, what you saw instead, a screenshot, and the s
 - Changed: none
 - Anchors: `#btnPromptSecond`, `#btnPromptCancel`, `key:Escape`
 - Source: `js/app/export.js` (`askUpscale`); `js/app/parts/alert-card.js` (`answerAlert`, `hideAlert`)
-- Cases: 3
+- Cases: 2
+
+That Escape closes the question and saves nothing is KEY-14.1's case (in `keyboard.md`).
 
 ### UPS-03.1 No saves the photo at its own size   [auto: phone]
 Before you start:
@@ -162,22 +164,6 @@ Before you start:
 | 2 | Tap **Cancel** | The question box closes; nothing is saved, and no progress line runs along the top edge of the controls |
 | 3 | Tap **Download** | The question box asks "Upscale to 2000 px?" again |
 | 4 | Tap the dimmed screen above the question box | The question box closes; nothing is saved |
-
-Pass: every row's result is seen.
-On a fail, record: the row number, what you saw instead, a screenshot.
-
-### UPS-03.3 Escape closes the question and saves nothing   [auto: desktop]
-Before you start:
-- Device and browser: a wide window with a keyboard
-- Build: the build under test
-- Browser data: none for this site (a private window, or the site's data cleared)
-- Photo: 01_chrome_flat_black.JPEG from samples/
-- Starting screen: the photo open, on the Export step, **2000** selected
-
-| # | Do this | You should see |
-| --- | --- | --- |
-| 1 | Click **Download** | The question box (the box over the dimmed photo with a question and buttons) asks "Upscale to 2000 px?" |
-| 2 | Press Escape | The question box closes; nothing is saved |
 
 Pass: every row's result is seen.
 On a fail, record: the row number, what you saw instead, a screenshot.
@@ -513,7 +499,9 @@ The answer counts for one export only: it isn't stored, isn't part of the edits,
 - Changed: none
 - Anchors: `#btnShare`, "Share now"
 - Source: `js/app/export.js` (`doExport`, `sharePending`)
-- Cases: 3
+- Cases: 2
+
+That the answer isn't kept over a reload and Resume is STO-04.4's case (in `storage-and-settings.md`).
 
 ### UPS-09.1 After Yes, the next Download asks again, and Undo has nothing to undo   [auto: phone]
 Before you start:
@@ -548,25 +536,6 @@ Before you start:
 | 1 | Tap **Share** | The question box (the box over the dimmed photo with a question and buttons) asks "Upscale to 2000 px?" |
 | 2 | Tap **Yes** | The share is refused; the red button reads **Share now** |
 | 3 | Tap **Share now** | No question is asked; the share sheet is handed the same 2000 × 2000 px file again |
-
-Pass: every row's result is seen.
-On a fail, record: the row number, what you saw instead, a screenshot.
-
-### UPS-09.3 After Yes and a reload, the resumed photo asks again   [auto: phone]
-Before you start:
-- Device and browser: a phone-width window, with downloads saved to a folder you can open
-- Build: the build under test
-- Browser data: none for this site at the start (a private window, or the site's data cleared). The app keeps the open photo and its edits on the device, so the reload offers to resume them; the case checks that the answer is not kept with them
-- Photo: 01_chrome_flat_black.JPEG from samples/
-- Starting screen: the photo open, on the Export step, **2000** selected
-
-| # | Do this | You should see |
-| --- | --- | --- |
-| 1 | Tap **Download** | The question box (the box over the dimmed photo with a question and buttons) asks "Upscale to 2000 px?" |
-| 2 | Tap **Yes** | A file of 2000 × 2000 px is saved |
-| 3 | Wait two seconds, then reload the page | The start screen asks "Resume 01_chrome_flat_black.JPEG?", with **Resume** and **Start fresh** |
-| 4 | Tap **Resume** | The photo opens on the Export step, with **2000** selected |
-| 5 | Tap **Download** | The question box asks "Upscale to 2000 px?" again: the **Yes** was neither stored nor kept with the edits |
 
 Pass: every row's result is seen.
 On a fail, record: the row number, what you saw instead, a screenshot.
