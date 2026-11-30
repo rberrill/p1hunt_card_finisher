@@ -891,20 +891,6 @@ test('LEV-14.1 Auto sets both points and removes the pick marks [phone]', async 
   });
 });
 
-test('LEV-14.2 With no clear black, Auto sets the white point only [phone]', async ({
-  page,
-  check,
-}, testInfo) => {
-  const hand = await startOnLevels(page, testInfo, { photo: NO_BLACK_PHOTO });
-  await hand.tap(page.locator('#toolAutoLevels'));
-  await check('the color patch of Pick white is filled', async () => {
-    await expect.poll(() => patchFill(page, 'white')).not.toBeNull();
-  });
-  await check('the color patch of Pick black is still dashed and empty', async () => {
-    expect(await isPatchEmpty(page, 'black')).toBe(true);
-  });
-});
-
 test('LEV-14.3 Auto on a picture with nothing to go on warns, with no next step [phone]',
   async ({ page, check }, testInfo) => {
     const hand = await startOnLevels(page, testInfo, { picture: PLAIN_WHITE });
@@ -1119,7 +1105,7 @@ test('LEV-16.3 A press that showed the comparison is not also a tap [phone]', as
   const fitted = await viewNow(page);
   await pinchAt(page, middle, PINCH_START_GAP_PX, PINCH_END_GAP_PX);
   const zoomed = await viewNow(page);
-  await check('the photo zooms in; Fit shows in the top bar', async () => {
+  await check('the photo zooms in; Fit to screen shows in the top bar', async () => {
     expect(zoomed.zoom).toBeGreaterThan(fitted.zoom * PINCH_ZOOM_MIN);
     await expect(page.locator('#btnFit')).toBeVisible();
   });
@@ -1231,6 +1217,14 @@ test('LEV-16.7 With levels applied and Clear tapped, holding the photo does noth
       expect(await badgeShown(page)).toBe(false);
     });
     await releasePhoto(page, hand, middle);
+    await afterDraw(page);
+    await check('the photo still looks as it did before Auto, with no Before levels badge',
+      async () => {
+        expect(colorDifference(await drawnColor(page), colors.none)).toBeLessThanOrEqual(
+          SAME_COLOR_TOLERANCE,
+        );
+        expect(await badgeShown(page)).toBe(false);
+      });
     await hand.tap(page.locator('#btnDiscardLevels'));
     await check('the photo has Auto\'s look again', async () => {
       expect(colorDifference(await drawnColor(page), colors.auto)).toBeLessThanOrEqual(

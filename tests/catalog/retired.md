@@ -35,3 +35,4 @@ A case or an entry taken out of the catalog leaves a line here, with the version
 | TOP-13.2 | Leaving Levels disarms the picker | 1.10.1 (before release) | The same check as LEV-18.1 (leaving the step disarms the picker and keeps the unapplied changes), which is the Levels area's own case |
 | TOP-13.5 | Leaving Levels ends a compare | 1.10.1 (before release) | The same check as LEV-18.2 (leaving the step ends a comparison), which is the Levels area's own case |
 | TOP-13.7 | Leaving Overlay clears its file message | 1.10.1 (before release) | The same check as OVL-14.3 (the message goes when the logo is removed or the step is left), which is the Overlay area's own case |
+| LEV-14.2 | With no clear black, Auto sets the white point only | 1.10.1 (before release) | The same check as LEV-14.5 (Auto sets the white point only, with no message), which is the Auto entry's own case and reads both color patches on the same photo |

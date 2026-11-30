@@ -261,7 +261,7 @@ With a pick armed, a press on the photo aims, and the color is taken where the f
 ### LEV-08.1 The color is taken where the finger lifts, and the photo does not move   [auto: phone, webkit]
 
 Before you start:
-- Device and browser: a phone, in its own browser
+- Device and browser: a phone-width window with touch, 390 × 844 px
 - Build: the build under test
 - Photo: IMG_9075.JPEG from samples/
 - Starting screen: the photo open, on the Levels step, no levels set
@@ -278,7 +278,7 @@ On a fail, record: the row number, what you saw instead, a screenshot.
 ### LEV-08.2 A second finger cancels the pick and leaves the picker armed   [auto: phone]
 
 Before you start:
-- Device and browser: a phone, in its own browser (two fingers on the screen)
+- Device and browser: a phone-width window with touch, 390 × 844 px (two fingers on the screen)
 - Build: the build under test
 - Photo: IMG_9075.JPEG from samples/
 - Starting screen: the photo open, on the Levels step, no levels set
@@ -611,7 +611,7 @@ On a fail, record: the row number, what you saw instead, the screenshot.
 - Anchors: `#toolAutoLevels`, `CONFIG.levels.autoBlackMaxSpread`
 - Source: `js/app/levels.js` (`autoLevelsDraft`, `renderSmall`); `js/engine.js` (`autoLevels`)
 - Ruling: R73. Auto's pop-up when it works goes, as a pick shows none; its failure message stays. R64. The failure message, "Couldn’t estimate levels from this image.", explains a result that would otherwise look like a fault, so it needs no next step.
-- Cases: 5
+- Cases: 4
 
 ### LEV-14.1 Auto sets both points and removes the pick marks   [auto: phone]
 Whether Auto shows a message is LEV-14.4's (ruling R73); this case doesn't look at it.
@@ -631,24 +631,6 @@ The color patch is the small mark at the left of **Pick white** or **Pick black*
 | 2 | Tap the white background just left of the slab, halfway down | The color patch of **Pick white** is filled and a W ring marks the spot |
 | 3 | Tap **Auto**, at the bottom of the controls (the block of buttons under the photo; on a wide screen, the panel at the right) | Both color patches are filled |
 | 4 | Look at **Apply** and the photo | **Apply** is no longer greyed out (shown dim and not answering a tap); the W ring has gone |
-
-Pass: every row's result is seen.
-On a fail, record: the row number, what you saw instead, a screenshot.
-
-### LEV-14.2 With no clear black, Auto sets the white point only   [auto: phone]
-Whether Auto shows a message is LEV-14.5's (ruling R73); this case doesn't look at it.
-
-Before you start:
-- Device and browser: any; a phone-width or a wide window
-- Build: the build under test
-- Photo: 13_front_landscape_onetouch_labeled_white.JPEG from samples/ (a card in a labeled one-touch on white, with no neutral black)
-- Starting screen: the photo open, on the Levels step, no levels set
-- Browser data: none for this site (a private window, or the site's data cleared)
-
-| # | Do this | You should see |
-| --- | --- | --- |
-| 1 | Tap **Auto**, at the bottom of the controls (the block of buttons under the photo; on a wide screen, the panel at the right) | The color patch (the small mark at the left of **Pick white** that shows the color picked) of **Pick white** is filled |
-| 2 | Look at the color patch of **Pick black** | It is still dashed and empty |
 
 Pass: every row's result is seen.
 On a fail, record: the row number, what you saw instead, a screenshot.
@@ -774,7 +756,7 @@ With no pick armed, press and hold the photo for 250 ms without moving to see it
 
 ### LEV-16.1 Holding the photo shows it with no levels until it is let go   [auto: phone, webkit]
 Before you start:
-- Device and browser: a phone, in its own browser
+- Device and browser: a phone-width window with touch, 390 × 844 px
 - Build: the build under test
 - Photo: IMG_9075.JPEG from samples/
 - Starting screen: the photo open, on the Levels step, no levels set; note how the photo looks
@@ -791,7 +773,7 @@ On a fail, record: the row number, what you saw instead, a screenshot.
 
 ### LEV-16.2 With no levels, holding the photo does nothing   [auto: phone]
 Before you start:
-- Device and browser: a phone, in its own browser
+- Device and browser: a phone-width window with touch, 390 × 844 px
 - Build: the build under test
 - Photo: IMG_9075.JPEG from samples/
 - Starting screen: the photo open, on the Levels step, no levels set and none applied
@@ -822,7 +804,7 @@ A double tap on the photo fits it to the screen; a single tap does nothing.
 | # | Do this | You should see |
 | --- | --- | --- |
 | 1 | Tap **Auto**, at the bottom of the controls (the block of buttons under the photo) | The photo changes |
-| 2 | Put two fingers on the middle of the photo, 100 px apart, and spread them to 200 px | The photo zooms in; **Fit** shows in the top bar |
+| 2 | Put two fingers on the middle of the photo, 100 px apart, and spread them to 200 px | The photo zooms in; **Fit to screen** (four corner brackets) shows in the top bar |
 | 3 | Press the middle of the photo until the comparison shows, and lift at once (under 0.3 seconds in all) | The comparison started, and the press lasted under 0.3 seconds in all |
 | 4 | Straight away, tap the same place once | The photo stays zoomed in: the press and the tap were not a double tap |
 
@@ -831,7 +813,7 @@ On a fail, record: the row number, what you saw instead, a screenshot.
 
 ### LEV-16.4 A press that moves pans the photo and shows no comparison   [auto: phone]
 Before you start:
-- Device and browser: a phone, in its own browser
+- Device and browser: a phone-width window with touch, 390 × 844 px
 - Build: the build under test
 - Photo: IMG_9075.JPEG from samples/
 - Starting screen: the photo open, on the Levels step, no levels set
@@ -848,7 +830,7 @@ On a fail, record: the row number, what you saw instead, a screenshot.
 
 ### LEV-16.5 Moving the finger during the comparison does not pan   [auto: phone]
 Before you start:
-- Device and browser: a phone, in its own browser
+- Device and browser: a phone-width window with touch, 390 × 844 px
 - Build: the build under test
 - Photo: IMG_9075.JPEG from samples/
 - Starting screen: the photo open, on the Levels step, no levels set
@@ -888,7 +870,7 @@ On a fail, record: the row number, what you saw instead, a screenshot (press the
 
 ### LEV-16.7 With levels applied and Clear tapped, holding the photo does nothing   [auto: phone]
 Before you start:
-- Device and browser: a phone, in its own browser
+- Device and browser: a phone-width window with touch, 390 × 844 px
 - Build: the build under test
 - Photo: IMG_9075.JPEG from samples/
 - Starting screen: the photo open, on the Levels step, no levels set and none applied; note how the photo looks
@@ -902,8 +884,9 @@ Before you start:
 | 2 | Tap **Apply** | The photo keeps Auto's look; **Apply** is greyed out (shown dim and not answering a tap) |
 | 3 | Tap **Clear** | The photo looks as it did before Auto; **Apply** is no longer greyed out |
 | 4 | Press and hold the middle of the photo, still, for half a second | There is no comparison: no **Before levels** badge at the top left of the photo area |
-| 5 | Lift the finger and tap **Discard** | The photo has Auto's look again |
-| 6 | Press and hold the middle of the photo, still, for half a second | The photo looks as it did before Auto, with the **Before levels** badge at the top left of the photo area |
+| 5 | Lift the finger | The photo still looks as it did before Auto, with no **Before levels** badge |
+| 6 | Tap **Discard** | The photo has Auto's look again |
+| 7 | Press and hold the middle of the photo, still, for half a second | The photo looks as it did before Auto, with the **Before levels** badge at the top left of the photo area |
 
 Pass: every row's result is seen.
 On a fail, record: the row number, what you saw instead, a screenshot.
@@ -913,7 +896,7 @@ On a fail, record: the row number, what you saw instead, a screenshot.
 While comparing, a badge reading **Before levels** shows at the top left of the photo. While the photo on screen shows no levels (none set and none applied, or levels applied and **Clear** tapped but not applied) there is no comparison, so no badge.
 
 - Risk: low
-- Check: eye
+- Check: script, touch; eye (how the badge looks)
 - Layout: both
 - Added: 1.10 baseline
 - Changed: 1.10.0
@@ -962,7 +945,7 @@ On a fail, record: the row number, what you saw instead, a screenshot.
 
 ### LEV-17.3 With no levels there is no badge   [auto: phone]
 Before you start:
-- Device and browser: a phone, in its own browser
+- Device and browser: a phone-width window with touch, 390 × 844 px
 - Build: the build under test
 - Photo: IMG_9075.JPEG from samples/
 - Starting screen: the photo open, on the Levels step, no levels set and none applied
