@@ -9,15 +9,6 @@ Each item says what was found, where, and what the next step would be.
 
 ## From the full sweep of 2026-11-25
 
-### F-02 FLOW-01.3 expects a "dev" version
-
-- Where: `tests/catalog/journeys.md`, FLOW-01.3 row 2: "a version that contains "dev""; also
-  the examples "such as 1.10.0-dev.16" in `tests/catalog/export.md` (EXP-34's case).
-- Found: the released build reads "Card Finisher 1.10.0", and no next `-dev` version is started
-  after a release, so this main-flow row fails on the next phone checklist.
-- Next step: a `case-writer` changes the row to expect the version given with the build.
-  Before the next checklist is generated.
-
 ### F-11 Ruling fields that disagree with their own entries
 
 Found by the reviewer of F-04 (2026-11-29). The `Ruling:` field is now where a decision lives,
@@ -34,8 +25,11 @@ and these fields were copied from `rulings.md` with its drift.
 - Status wording the two removed sentences did not cover: "as it does today" in
   `keyboard.md` (the line "Ruling R41"), and "which keeps what the app does today" in
   `links-and-developer.md` (R29) and `storage-and-settings.md` (R5, R22).
-- Next step: Rich rules on each: which wording is right for R12 and R49, and whether the
-  labels and the "today" phrases go. Then a `case-writer` changes the fields.
+- CRP-08's field (`tests/catalog/crop.md`) reads "Rich's settled decision (front and back
+  pairs)" with no ruling number and no date; neither was found in `rulings.md` (from F-10).
+- Next step: Rich rules on each: which wording is right for R12 and R49, whether the labels
+  and the "today" phrases go, and what CRP-08's field cites. Then a `case-writer` changes the
+  fields.
 
 ### F-07 Trim `CLAUDE.md`
 
@@ -44,48 +38,27 @@ and these fields were copied from `rulings.md` with its drift.
 - Next step: propose, line by line, which settled product decisions the catalog already holds
   and could leave the file. Rich approves each.
 
-### F-10 Catalog work for a case-writer
+## Left by the F-10 catalog pass of 2026-11-29
 
-Three kinds. A `case-writer` does each, then a `reviewer` reads it.
+### F-12 STA-21 promises a HEIC photo is decoded
 
-Wording that breaks the catalog's own standard, with no verdict changed:
+- Where: `tests/catalog/start-and-session.md`, STA-21: "A HEIC photo opens where the browser
+  can decode it (Safari)"; its phone case STA-21.1 can no longer fail for that.
+- Found: which fix is right depends on what type a HEIC photo from Files reaches the app as,
+  which only an iPhone can settle: find-out item Q-11 in `tests/catalog/find-out.md`.
+- Next step: after Q-11 is answered on the next phone checklist, a `case-writer` either puts
+  the type check back into STA-21.1 (the app is handed image/heic) or proposes a cut-back
+  description to Rich (iOS converts the photo first).
 
-- the sheet's close button is "the **×**" in `rotate.md`, `storage-and-settings.md`,
-  `upscale-question.md` and `corner-shots.md`, and **Close** in `top-bar-and-navigation.md`
-  and `photo-view.md`;
-- **Open** against **Open photo** (`overlay.md`, `levels.md`, `rotate.md`, `crop.md`,
-  `layout.md`), and **Fit** against **Fit to screen** (`levels.md`, LEV-16.3);
-- TOP-03.3 and TOP-37.1 put Redo "at the right end of the top bar" on a wide screen;
-- PAIR-07.1: Next handle is "under the nudge pad" (it is beside it);
-- two actions in one row: ROT-23.1 row 5, LEV-16.7 row 5;
-- "lit" used for two things in `rotate.md`; "a phone, in its own browser" on automated cases
-  in `levels.md`; "the test site" for the UAT site in `storage-and-settings.md` (STO-08.1) and
-  `journeys.md` (FLOW-02.1, which also has no Build line);
-- Check fields that don't match their cases' marks: ROT-02, ROT-09, ROT-20, LEV-17;
-- LAY-05's Ruling field comes before Risk; CRP-08's Ruling field has no number; CNR-12.1 to
-  CNR-12.4 lean on a named action defined at the top of the file;
-- LAY-06 cites LAY-03 for "36 px", which LAY-03 doesn't hold; EXP-20's Layout line and its
-  case note disagree about what a tap on Corner shots does with another sheet open;
-- PER-27.4 and PER-27.5 still hedge on whether a step change turns Preview off;
-- "grey" and "labelled" against "US spelling" (the README's own term is "greyed out").
+### F-13 Small things the case-writers saw and left
 
-Entries that promise more than their cases prove:
-
-- STA-21: "A HEIC photo opens where the browser can decode it (Safari)"; its phone case can no
-  longer fail;
-- ROT-06 to ROT-08: Rich's ruling that "3.5.2" is saved as 3.5 is not in the entries and no
-  case types it;
-- QCD-08: the first half of its description "can't be brought about today".
-
-The same check written in two places. Rich agreed (2026-11-29) which copy is retired; a
-duplicate that is its entry's only case stays. Retired, with the case that stays and what it
-takes in from the retired one:
-
-- MSG-09.2 (STA-08.1 stays); MSG-57.1 (PER-02.1, which takes in the amber warning icon);
-  MSG-72.1 (EXP-06.3, the amber warning mark); MSG-72.2 (EXP-06.4, its last row: on the front,
-  the note names no side); MSG-82.2 (PAIR-37.3);
-- EXP-13.2 (PAIR-33.1); EXP-16.2 (PAIR-08.4, the switch back to **Back** still reads
-  **Share**); PAIR-01.2 (EXP-18.2); STA-07.3 (EXP-23.1); STA-07.4 (PAIR-41.1, **Unpair** shows
-  after Resume);
-- UPS-03.3 (KEY-14.1); UPS-09.3 (STO-04.4); TOP-13.2 (LEV-18.1); TOP-13.5 (LEV-18.2);
-  TOP-13.7 (OVL-14.3); EXP-14.2 (EXP-18.1); LEV-14.2 (LEV-14.5); LAY-15.3 (LAY-15.2).
+- CNR-16.1 rows 5 and 6 (`tests/catalog/corner-shots.md`) lean on "the corner size line" as
+  defined at the top of the file; the other cases define it in place.
+- PER-02.1 row 1 (`tests/catalog/perspective.md`) has no `check(...)` in its test: three
+  verdicts for four rows.
+- Tests that failed once and passed on re-run, all in WebKit at phone size, each on a wait of
+  the test's own: TOP-22.3 and TOP-22.4 (the check that the tap landed while the controls
+  were fading in; one failure in each of two double runs of four), and STA-10.2 (waiting for
+  **Resume** to be still; once, then five passes alone).
+- Next step: a `case-writer` for the first two; a `triage-tester` for the third if a complete
+  run shows them again.

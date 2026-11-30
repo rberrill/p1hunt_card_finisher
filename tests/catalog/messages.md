@@ -332,7 +332,7 @@ On a fail, record: the row number, what you saw instead, a screenshot.
 
 ## MSG-09 "Resumed where you left off."
 
-An information message, "Resumed where you left off.", after **Resume**, when the stored photo is the same size as the saved edits. When the sizes differ, or no edits are saved for the photo, it opens with fresh edits and an amber warning: "Full edit history could not be restored, your photo has been opened fresh." The cases with no saved edits are STA-08.3 and STA-08.4.
+An information message, "Resumed where you left off.", after **Resume**, when the stored photo is the same size as the saved edits. When the sizes differ, or no edits are saved for the photo, it opens with fresh edits and an amber warning: "Full edit history could not be restored, your photo has been opened fresh." The case where the sizes differ is STA-08.1; the cases with no saved edits are STA-08.3 and STA-08.4.
 
 - Risk: low
 - Check: script

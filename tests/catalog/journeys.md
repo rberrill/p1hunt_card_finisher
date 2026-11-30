@@ -96,7 +96,7 @@ Added to the home screen, the app opens full screen under its own icon, fits bet
 
 ### FLOW-02.1 Open, edit and save from the home screen   [phone]
 Before you start:
-- Device and browser: an iPhone, the app opened from its home screen icon
+- Device and browser: an iPhone
 - Build: the UAT site, https://rberrill.github.io/p1hunt_card_finisher_uat/, added to the home screen once (in Safari: the Share button, then Add to Home Screen)
 - Photo: one of your own photos of a card, in Photos
 - Browser data: whatever the home screen app holds

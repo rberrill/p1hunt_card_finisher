@@ -613,7 +613,7 @@ On a fail, record: the row number, what you saw instead, a screenshot.
 
 ## TOP-13 What a step change resets
 
-Changing step closes any open options sheet, disarms Levels' picker and compare (when leaving Levels), cancels Tap to find card, turns Perspective's **Preview** off (when leaving Perspective), hides the nudge magnifier, clears Overlay's file error (when leaving Overlay) and saves the edits shortly after, the step with them. Levels' picker and compare are checked in LEV-18.1 and LEV-18.2, Overlay's file error in OVL-14.3.
+Changing step closes any open options sheet, disarms Levels' picker and compare (when leaving Levels), cancels Tap to find card, turns Perspective's **Preview** off (when leaving Perspective), hides the nudge magnifier, clears Overlay's file error (when leaving Overlay) and saves the edits shortly after, the step with them.
 
 - Risk: medium
 - Check: script
@@ -624,6 +624,8 @@ Changing step closes any open options sheet, disarms Levels' picker and compare 
 - Source: `js/app/shell.js` (`setTab`, `closeSheets`)
 - Ruling: R88. A step change turns **Preview** off.
 - Cases: 5
+
+That a step change disarms Levels' picker and compare is LEV-18.1's and LEV-18.2's case; that it clears Overlay's file error is OVL-14.3's.
 
 ### TOP-13.1 Changing step cancels Tap to find card   [auto: phone]
 Before you start:
