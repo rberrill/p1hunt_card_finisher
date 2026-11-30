@@ -425,7 +425,7 @@ Before you start:
 | --- | --- | --- |
 | 1 | The script changes the width saved with the edits to 1499 | The saved edits hold the width 1499 |
 | 2 | Tap **Resume** | The photo opens upright, on the Perspective step: the saved turn was not applied |
-| 3 | Look at the message over the photo | An amber message reads "Full edit history could not be restored, your photo has been opened fresh." |
+| 3 | Watch the messages over the photo for three seconds | Apart from "Loading…" while the photo opened, one message has shown since the tap on **Resume**: an amber one that reads "Full edit history could not be restored, your photo has been opened fresh." |
 
 Pass: every row's result is seen.
 On a fail, record: the row number, what you saw instead, a screenshot.

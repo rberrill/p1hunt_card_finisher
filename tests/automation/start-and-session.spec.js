@@ -51,6 +51,7 @@ const {
   pageNowMs,
 } = require('./support/start-and-session.js');
 const { holdNextSearch } = require('./support/perspective.js');
+const { watchMessages, messagesSoFar, expectKind } = require('./support/messages.js');
 
 const PHOTO = 'IMG_9136.JPEG';
 const SECOND_PHOTO = 'IMG_9075.JPEG';
@@ -145,6 +146,11 @@ const EXPORT_LONG_EDGE_PX = 2000;
 // photo opened last stays open: longer, so the first photo's load has ended by then.
 const SLOW_LOAD_MS = 2000;
 const STILL_OPEN_WAIT_MS = 3000;
+// How long STA-08.1 watches the messages after Resume, in ms, so a message that follows the
+// warning is seen too.
+const MESSAGES_WATCH_MS = 3000;
+// The busy message while a photo opens (MSG-06), which every Resume shows first.
+const LOADING_MESSAGE = 'Loading…';
 // Where a pan of the photo starts, in from the photo area's top-left corner, and how far it
 // goes each way, in CSS px: away from every handle.
 const PAN_INSET_PX = 40;
@@ -641,24 +647,30 @@ test('STA-08.1 A size mismatch says the photo was opened fresh [phone]', async (
   page,
   check,
 }, testInfo) => {
+  // Every message the toast shows is recorded, from each page load on.
+  await watchMessages(page);
   const hand = await startWithSavedTurn(page, testInfo);
   // Script only: no control changes a saved record.
   await changeSavedEdits(page, 'width', PHOTO_WIDTH + 1);
   await check('the saved edits hold the width 1499', async () => {
     expect((await storedRecord(page, 'edits')).width).toBe(PHOTO_WIDTH + 1);
   });
+  const before = (await messagesSoFar(page)).length;
   await resumeAs(page, hand, PHOTO);
   await check('the photo opens upright on Perspective: the saved turn was not applied',
     async () => {
       expect((await editState(page)).rotation.quarter).toBe(0);
       expect(await stepNow(page)).toBe('perspective');
     });
-  // A plain reading, not a retrying one: the message comes with the photo or not at all.
-  const toast = await toastNow(page);
-  await check(`an amber message reads "${SIZE_MISMATCH_MESSAGE}"`, async () => {
-    expect(toast.isShown).toBe(true);
-    expect(toast.kind).toBe('warn');
-    expect(toast.text).toBe(SIZE_MISMATCH_MESSAGE);
+  await page.waitForTimeout(MESSAGES_WATCH_MS);
+  // A plain reading of everything shown since the tap: one message replaced by another at once
+  // is two records, so a "Resumed where you left off." under the warning is seen.
+  const shown = (await messagesSoFar(page)).slice(before)
+    .filter(message => message.text !== LOADING_MESSAGE);
+  await check(`apart from "${LOADING_MESSAGE}" while the photo opened, one message has shown `
+    + `since the tap on Resume: an amber one that reads "${SIZE_MISMATCH_MESSAGE}"`, () => {
+    expect(shown.map(message => message.text)).toEqual([SIZE_MISMATCH_MESSAGE]);
+    expectKind(shown[0], 'warn');
   });
 });
 
